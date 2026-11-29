@@ -267,3 +267,12 @@ Sale de `feat/404-v2` (9fa3d42); no modifica esa rama. Referencias: #86 (desktop
 ### Respuestas de Oscar (28 nov 2026, 9:35 pm) aplicadas aquí
 - **Texto EN de la 404: aprobado** tal cual («Looks like we went off the route.»).
 - **Botón de WhatsApp visible** en ES («Escríbeme por WhatsApp») y EN («Message me on WhatsApp»), junto a los otros dos CTA, con el enlace corto de siempre (`whatsappUrl`) y medido: `data-event="whatsapp_click" data-event-location="404_cta"` (el icono del pie sigue midiendo con `location=404`). Copys reutilizados de la página de contacto, no inventados. `scripts/check-404-dist.mjs` exige ahora el CTA medido en las dos 404.
+
+## fix/integracion-lanzamiento (29 nov 2026, 12:55 am, opción B aprobada por Oscar vía NEXUS: solo vista previa, sin merge a main)
+Rama creada desde main 714d664. Integra, en este orden, fix/og-y-seo-por-pagina 3269ac6 (fast-forward), fix/medicion-cta d2894fa, fix/hero-contraste 89b3e11 y feat/404-ajustes 11db968 (que contiene feat/404-v2). Cada conflicto se resolvió combinando los dos lados, sin quitar nada:
+- `package.json`: `validate` = `pnpm check && pnpm test && pnpm build && pnpm test:dist && pnpm test:404`. Se conservan `test` (cta y hero), `test:cta-e2e` (cta), `test:dist` (og) y `test:404` (404).
+- `src/components/Analytics.astro`: se mantiene la lógica de cta (`cta-event.js?raw` incrustado; payload sin correo, con `destination_type`) y el comentario de og dentro del frontmatter, para que el HTML no lleve comentarios.
+- `astro.config.mjs`: se unen los imports (`execSync` de og; `cpSync`, `rmSync`, `existsSync` y `fileURLToPath` de la 404). Quedan juntos `lastmod` (og) y la integración `nested-404-html` para `en/404.html`.
+- `docs/PROGRESS.md`: se conservan todas las secciones de las 4 ramas.
+- Validate completo en verde: astro check 0 errores, tests 11/11, build de 40 páginas, check-seo-dist y check-404-dist.
+- Sin corregir en esta rama (van en el pulido, todavía no aprobado): el canonical de la 404 apunta a /404/ y /en/404/.

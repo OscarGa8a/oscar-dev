@@ -166,3 +166,19 @@ Referencia: `BRIEF_DEV_MOCKUPS.md` §3.1 y la maqueta maestra #5 (`Oscar_Dev_Hom
 
 ### Conflictos esperados
 - `package.json` (script `test`) choca de forma trivial con `fix/medicion-cta` y `feat/404-v2`, que también añaden scripts. `docs/PROGRESS.md`: cada rama añade su sección al final.
+
+## feat/home-servicios-oscuro — rama 4 del brief (2026-11-28, sin merge)
+
+Sale de `feat/home-ritmo-fondos` (rama 1), porque 04 Servicios ya es oscuro allí. Referencias: #71 (desktop), #8/#101 (móvil).
+
+### Hecho
+- Titular partido como en el mockup: «Lo que puedo construir *contigo.*» (mismo texto; antes la cursiva era «construir contigo.»). EN: «What I can build *with you.*».
+- Filas: «01 /» en sans naranja, título con la segunda parte en cursiva naranja y punto final («Sitios web *profesionales.*», «Tiendas *online.*», «Aplicaciones *web y móviles.*», «Plataformas *a medida.*»; en desktop la cursiva baja a una segunda línea como en #71), línea vertical entre título y descripción y micro-etiqueta en mayúsculas espaciadas.
+- Micro-etiquetas = las de la maqueta maestra #5 (Presencia digital · Comercio electrónico · Productos digitales · Gestión y operación). **No** se usan las de #71 («SEO», «PWA», «Integraciones», «Automatizaciones») porque no son servicios publicados.
+- Intro a la derecha con raya naranja (#71). La columna «Soluciones / Estrategia / Resultados» deja de mostrarse en esta sección (no está en el mockup; el texto sigue en `home.ts`).
+- Pie de sección «Diseño y desarrollo digital · Oscar Dev» + enlace «Hablemos de tu proyecto ↗» a WhatsApp (`data-event="whatsapp_click"`, `data-event-location="services_footer"`).
+- Descripciones: se mantienen las de producción (más concretas que las del mockup).
+- Test ampliado (`tests/home-rhythm.test.mjs`); auditoría de contraste con Playwright de la sección: 0 textos bajo AA en 390 y 1280.
+
+### Dudas
+- ¿Se quiere medir el nuevo enlace del pie (`services_footer`) como un CTA más en GA4? Ya lleva `data-event`.

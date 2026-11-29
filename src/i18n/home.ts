@@ -33,14 +33,15 @@ const es = {
   },
   services: {
     eyebrow: 'Servicios',
-    h2a: 'Lo que puedo', h2b: 'construir contigo.',
+    h2a: 'Lo que puedo construir', h2b: 'contigo.',
     intro: 'Webs, tiendas y plataformas digitales pensadas para resolver necesidades reales de tu negocio.',
     meta: ['Soluciones', 'Estrategia', 'Resultados'],
+    close: 'Diseño y desarrollo digital · Oscar Dev', closeCta: 'Hablemos de tu proyecto',
     linkLabel: 'Hablemos de', items: [
-      { id: 'sitios-web', title: 'Sitios web profesionales', desc: 'Presenta tu negocio con claridad, genera confianza y facilita el siguiente paso.' },
-      { id: 'tiendas-online', title: 'Tiendas online', desc: 'Catálogo, carrito y pedidos por WhatsApp o pagos en línea, según cómo opera tu negocio.' },
-      { id: 'aplicaciones', title: 'Aplicaciones web y móviles', desc: 'Apps multiplataforma con panel administrativo, pensadas según el problema de tu negocio.' },
-      { id: 'plataformas', title: 'Plataformas a medida', desc: 'Ordena reservas, pagos, usuarios y procesos que hoy viven en Excel o WhatsApp.' },
+      { id: 'sitios-web', title: 'Sitios web profesionales', accent: 'profesionales', tag: 'Presencia digital', desc: 'Presenta tu negocio con claridad, genera confianza y facilita el siguiente paso.' },
+      { id: 'tiendas-online', title: 'Tiendas online', accent: 'online', tag: 'Comercio electrónico', desc: 'Catálogo, carrito y pedidos por WhatsApp o pagos en línea, según cómo opera tu negocio.' },
+      { id: 'aplicaciones', title: 'Aplicaciones web y móviles', accent: 'web y móviles', tag: 'Productos digitales', desc: 'Apps multiplataforma con panel administrativo, pensadas según el problema de tu negocio.' },
+      { id: 'plataformas', title: 'Plataformas a medida', accent: 'a medida', tag: 'Gestión y operación', desc: 'Ordena reservas, pagos, usuarios y procesos que hoy viven en Excel o WhatsApp.' },
     ],
   },
   signature: {
@@ -139,14 +140,15 @@ const en: HomeCopy = {
   },
   services: {
     eyebrow: 'Services',
-    h2a: 'What I can', h2b: 'build with you.',
+    h2a: 'What I can build', h2b: 'with you.',
     intro: 'Websites, stores and digital platforms designed to solve the real needs of your business.',
     meta: ['Solutions', 'Strategy', 'Results'],
+    close: 'Digital design & development · Oscar Dev', closeCta: 'Let’s talk about your project',
     linkLabel: 'Let’s talk about', items: [
-      { id: 'sitios-web', title: 'Professional websites', desc: 'Present your business clearly, build trust and make the next step easy.' },
-      { id: 'tiendas-online', title: 'Online stores', desc: 'Clear catalogs and a fast mobile purchase flow, adapted to how you take orders and payments.' },
-      { id: 'aplicaciones', title: 'Web & mobile apps', desc: 'Cross-platform apps with an admin dashboard, scoped around your business problem.' },
-      { id: 'plataformas', title: 'Custom platforms', desc: 'Real-time bookings, payments, users and admin dashboards for processes that live in spreadsheets or chats.' },
+      { id: 'sitios-web', title: 'Professional websites', accent: 'websites', tag: 'Digital presence', desc: 'Present your business clearly, build trust and make the next step easy.' },
+      { id: 'tiendas-online', title: 'Online stores', accent: 'stores', tag: 'E-commerce', desc: 'Clear catalogs and a fast mobile purchase flow, adapted to how you take orders and payments.' },
+      { id: 'aplicaciones', title: 'Web & mobile apps', accent: 'apps', tag: 'Digital products', desc: 'Cross-platform apps with an admin dashboard, scoped around your business problem.' },
+      { id: 'plataformas', title: 'Custom platforms', accent: 'platforms', tag: 'Management & operations', desc: 'Real-time bookings, payments, users and admin dashboards for processes that live in spreadsheets or chats.' },
     ],
   },
   signature: {

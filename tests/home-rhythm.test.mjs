@@ -11,7 +11,7 @@ export const ratio = (a, b) => { const [x, y] = [lum(hex(a)), lum(hex(b))].sort(
 const token = (name) => css.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{3,6})`))?.[1];
 
 test('section backgrounds follow mockup #5', () => {
-  assert.match(read('Services.astro'), /class="section surface-dark"[^>]*id="servicios"/);
+  assert.match(read('Services.astro'), /class="section surface-dark[^"]*"[^>]*id="servicios"/);
   assert.match(read('Signature.astro'), /class="section surface-paper"[^>]*id="experiencia"/);
   assert.match(read('Method.astro'), /class="section surface-warm[^"]*"[^>]*id="metodo"/);
   assert.match(read('Manifesto.astro'), /surface-paper/);
@@ -31,4 +31,13 @@ test('text colours used on the light sections pass AA on paper', () => {
     const r = ratio(c, paper);
     assert.ok(r >= 4.5, `${c} on --paper = ${r.toFixed(2)}:1`);
   }
+});
+
+test('services rows (rama 4): accent part, micro-tag and footer CTA', () => {
+  const svc = read('Services.astro');
+  assert.match(svc, /class="accent"/);
+  assert.match(svc, /class="tag"/);
+  assert.match(svc, /data-event-location="services_footer"/);
+  const ink = token('--ink');
+  for (const c of ['#9A9083', '#FBF6EE']) assert.ok(ratio(c, ink) >= 4.5, `${c} on ink = ${ratio(c, ink).toFixed(2)}`);
 });

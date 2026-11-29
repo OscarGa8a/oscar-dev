@@ -220,3 +220,50 @@ Rama: `feat/home-v2`. No se hace merge a main ni se despliega a producción desd
 
 ### Dudas abiertas
 - ¿Prefiere negro puro (8,41:1) en vez de marrón (5,43:1)? Es un cambio de una variable.
+
+## feat/404-v2 (2026-11-28, aprobado por Oscar vía NEXUS: rama + preview, sin merge)
+
+### Hecho
+- 404 nueva según el mockup `oscar_dev_fuera_de_ruta_404.png`: fondo oscuro, «ERROR / 404», «Parece que nos salimos **de la ruta.**», párrafo del mockup, «404.» gigante en naranja con arco y cruz, botones «Volver al inicio» y «Explorar proyectos», y pie con «Oscar Dev.» + «Diseño, desarrollo y contenido digital.» + redes.
+  - Se usan las fuentes y tokens del sitio (Inter Tight / Instrument Serif, `--ink`, `--orange`, `--ivory`) y el `SiteHeader` existente (nav, cambio de idioma y menú móvil).
+  - Las redes son las del sitio (Instagram, TikTok, Facebook, LinkedIn, GitHub, WhatsApp). **Sin YouTube**: el mockup lo trae pero no hay canal.
+  - El WhatsApp del 404 anterior pasa al icono del pie (conserva `data-event`).
+- Versión EN en `src/pages/en/404.astro` («Looks like we went **off the route.**», «Back to home», «Explore projects»). Ambas páginas comparten `src/components/pages/NotFound.astro`.
+  - El texto EN es una traducción mía del mockup; conviene que Oscar la apruebe.
+- **/en/xx muestra la 404 EN**: Cloudflare Pages sirve el `404.html` más cercano subiendo por el árbol de directorios (doc oficial «Serving Pages › Not Found behavior»). Astro emite `en/404/index.html`, y Pages solo reconoce un archivo llamado `404.html`, así que una mini-integración en `astro.config.mjs` (hook `astro:build:done`) lo mueve a `dist/en/404.html` y elimina `dist/en/404/`. Verificado en el preview: `/en/no-existe-xyz` y `/en/projects/xx/` responden 404 real con la página EN; las rutas no `/en/` responden 404 con la ES. La URL literal `/en/404` responde 200 (con noindex), igual que `/404` hoy en producción.
+- Se mantiene 404 real (HTTP 404, lo sirve Pages para rutas inexistentes), `noindex, follow` y fuera del sitemap (el filtro existente `!page.includes('/404')`).
+- Test `pnpm test:404` (`scripts/check-404-dist.mjs`; entra en `pnpm validate`/CI): existen `404.html` y `en/404.html`, `lang` correcto, noindex, un solo `<h1>`, landmark main, sin enlaces a YouTube, no existe `en/404/index.html` (queda `en/404.html`), el sitemap no contiene /404.
+- `astro check` 0 errores; build OK.
+
+### Pendiente
+- Nada técnico; falta la revisión visual de Oscar.
+- `/404` (la URL literal) sigue respondiendo 200 con noindex, como hoy; no es una ruta enlazada ni está en el sitemap. No se fuerza para no depender de reglas del hosting.
+
+### Decisiones
+- Un solo componente para ES y EN en vez de detección de idioma por JavaScript: el HTML ya sale en el idioma correcto y funciona sin JS.
+- Se conservan las fuentes del sitio en vez de la tipografía geométrica del mockup.
+
+### Dudas abiertas
+- ¿Se aprueba la traducción EN del mockup?
+- ¿Se quiere un botón de WhatsApp visible (como en la 404 anterior) además de los dos del mockup?
+
+## feat/404-ajustes — rama 15 del brief (2026-11-28, sin merge)
+
+Sale de `feat/404-v2` (9fa3d42); no modifica esa rama. Referencias: #86 (desktop), #103 (móvil).
+
+### Hecho
+- «404.» más grande (móvil hasta ~33vw; desktop ~19vw, máx. 16rem, sin cortar el punto) con dos círculos concéntricos y líneas finas horizontal/vertical tipo retícula + la cruz «+», como #86/#103.
+- Móvil: botones «Volver al inicio» y «Explorar proyectos» a ancho completo y apilados (#103); pie apilado.
+- Pie: el wordmark de texto «Oscar Dev.» pasa a ser el **logo actual** (`logo-oscar-dev.webp`, decisión de Oscar: mantener el logo) y el lema queda «Diseño y desarrollo digital.» / «Digital design and development.» (se quita «contenido digital», que no es un servicio publicado). Sin YouTube.
+- `scripts/check-404-dist.mjs` también falla si aparece «contenido digital».
+- Se mantienen 404 real, noindex, ES/EN y el icono de WhatsApp del pie.
+
+### Dudas (siguen abiertas de feat/404-v2)
+- Aprobación de la traducción EN y si se quiere un botón de WhatsApp visible.
+
+### Conflictos esperados
+- Ninguno con la cadena de la home (toca solo `NotFound.astro` y el script de 404). Fusionar después de `feat/404-v2` (es su continuación directa).
+
+### Respuestas de Oscar (28 nov 2026, 9:35 pm) aplicadas aquí
+- **Texto EN de la 404: aprobado** tal cual («Looks like we went off the route.»).
+- **Botón de WhatsApp visible** en ES («Escríbeme por WhatsApp») y EN («Message me on WhatsApp»), junto a los otros dos CTA, con el enlace corto de siempre (`whatsappUrl`) y medido: `data-event="whatsapp_click" data-event-location="404_cta"` (el icono del pie sigue midiendo con `location=404`). Copys reutilizados de la página de contacto, no inventados. `scripts/check-404-dist.mjs` exige ahora el CTA medido en las dos 404.

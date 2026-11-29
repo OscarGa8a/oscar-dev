@@ -1,0 +1,144 @@
+---
+/* Case study with the visual narrative of the mockups (ConectaPlay: #37/#54 hero, #93/#58 start, #65 product,
+   #11 live, #46/#110 tech, #68 next). Facts from src/data/cases.ts + caseNarratives.ts; screens are real captures only. */
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import type { Locale } from '../../i18n/index';
+import { cases, caseLabels } from '../../data/cases';
+import { narratives } from '../../data/caseNarratives';
+import { getProject, projectsIndexUrl, projectHref } from '../../data/projects';
+import { whatsappUrl } from '../../config/site';
+import PageShell from './PageShell.astro';
+import DeviceShot from '../home/DeviceShot.astro';
+interface Props { lang: Locale; slug: string }
+const { lang, slug } = Astro.props;
+const c = cases[slug][lang];
+const n = narratives[slug][lang];
+const p = getProject(slug);
+const L = caseLabels[lang];
+const site = 'https://oscardev.co';
+const crumbs = [{ href: projectsIndexUrl(lang), label: L.crumbs }, { label: p.title }];
+const shots = p.phoneShots ?? [];
+const live = (p.journey ?? shots.map((_, i) => i)).map((i) => shots[i]).filter(Boolean);
+const next = getProject(n.next.slug);
+const pad = (i: number) => String(i).padStart(2, '0');
+const schema = [{
+  '@type': 'CreativeWork', '@id': new URL(Astro.url.pathname, site).href + '#case',
+  name: p.title, headline: `${c.h1a} ${c.h1b}`, description: c.description, inLanguage: lang === 'es' ? 'es' : 'en',
+  url: new URL(Astro.url.pathname, site).href, creator: { '@id': `${site}/#person` }, ...(p.externalUrl ? { about: { '@type': 'WebSite', name: p.title, url: p.externalUrl } } : {}),
+}];
+---
+<PageShell lang={lang} title={c.title} description={c.description} crumbs={crumbs} schema={schema}>
+  <section class="cn-hero surface-dark" aria-labelledby="page-title">
+    <div class="wrap cn-hero-grid">
+      <div class="cn-hero-copy">
+        <nav class="crumbs" aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}>
+          <ol><li><a href={lang === 'es' ? '/' : '/en/'}>{lang === 'es' ? 'Inicio' : 'Home'}</a><Icon name="ph:caret-right" aria-hidden="true" /></li><li><a href={projectsIndexUrl(lang)}>{L.crumbs}</a><Icon name="ph:caret-right" aria-hidden="true" /></li><li><span aria-current="page">{p.title}</span></li></ol>
+        </nav>
+        <p class="cn-eyebrow"><span class="num">01</span> / {lang === 'es' ? 'Caso de estudio' : 'Case study'}</p>
+        <h1 id="page-title" class="cn-h1">{p.title}. <span class="accent">{n.tagline}</span></h1>
+        <p class="cn-kicker">{n.kicker}</p>
+        <p class="cn-lead">{c.lead}</p>
+        <dl class="cn-facts">{n.heroFacts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <div class="cn-ctas">
+          <a class="btn btn-orange" href="#punto-de-partida">{n.explore}<Icon name="ph:arrow-down" aria-hidden="true" /></a>
+          {p.externalUrl && <a class="btn btn-line" href={p.externalUrl} target="_blank" rel="noopener noreferrer" data-event="project_visit_click" data-event-location="case_hero">{n.visit}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>}
+        </div>
+      </div>
+      <div class="cn-hero-phones">
+        {shots[0] && <div class="cn-phone big"><Image src={shots[0].src} alt={shots[0].alt[lang]} widths={[320, 480, 640]} sizes="(min-width:1024px) 20rem, 60vw" loading="eager" fetchpriority="high" /></div>}
+        {shots[2] && <div class="cn-phone back" aria-hidden="true"><Image src={shots[2].src} alt="" widths={[260, 400]} sizes="(min-width:1024px) 15rem, 40vw" loading="eager" /></div>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-paper cn-start" id="punto-de-partida" aria-labelledby="cn-start-title">
+    <div class="wrap cn-two">
+      <div>
+        <p class="cn-eyebrow"><span class="num">02</span> / {n.start.eyebrow}</p>
+        <h2 class="h2" id="cn-start-title">{n.start.h2a} <span class="accent">{n.start.h2b}</span></h2>
+        <p class="cn-body">{n.start.body}</p>
+      </div>
+      <ol class="cn-sides">{n.start.sides.map((s, i) => <li><p class="cn-tag"><span>{pad(i + 1)}</span> {s.label}</p><h3>{s.title}</h3><p>{s.desc}</p></li>)}</ol>
+    </div>
+    <div class="wrap"><p class="cn-close">{n.start.closeA} <span class="accent">{n.start.closeB}</span></p></div>
+  </section>
+
+  <section class="section surface-dark cn-product" aria-labelledby="cn-product-title">
+    <div class="wrap">
+      <div class="cn-two">
+        <div>
+          <p class="cn-eyebrow"><span class="num">03</span> / {n.product.eyebrow}</p>
+          <h2 class="h2" id="cn-product-title">{n.product.h2a} <span class="accent">{n.product.h2b}</span></h2>
+          <p class="cn-body">{n.product.body}</p>
+        </div>
+        <div class="cn-cards">
+          {n.product.cards.map((k, i) => <div class="cn-card"><Icon name={i === 0 ? 'ph:users-three' : 'ph:storefront'} aria-hidden="true" /><h3>{k.label}</h3><p>{k.desc}</p></div>)}
+          <p class="cn-hub">Conecta<b>Play</b></p>
+        </div>
+      </div>
+      <ol class="cn-points">{n.product.points.map((pt, i) => <li><span class="n">{pad(i + 1)}</span><h3>{pt.title}</h3><p>{pt.desc}</p></li>)}</ol>
+      <p class="cn-model">{n.product.model}</p>
+    </div>
+  </section>
+
+  <section class="section surface-ivory cn-live" aria-labelledby="cn-live-title">
+    <div class="wrap">
+      <div class="cn-two">
+        <div>
+          <p class="cn-eyebrow"><span class="num">04</span> / {n.live.eyebrow}</p>
+          <h2 class="h2" id="cn-live-title">{n.live.h2a} <span class="accent">{n.live.h2b}</span></h2>
+          <p class="cn-body">{n.live.body}</p>
+          <p class="cn-pill"><Icon name="ph:users-three" aria-hidden="true" />{n.live.tab}</p>
+        </div>
+      </div>
+      <ol class="cn-screens">
+        {live.map((s, i) => <li><div class="cn-phone"><Image src={s.src} alt={s.alt[lang]} widths={[260, 390, 520]} sizes="(min-width:1024px) 17rem, 70vw" loading="lazy" /></div><p><span>{pad(i + 1)}</span> {n.live.screens[i]}</p></li>)}
+      </ol>
+      <p class="cn-caption">{n.live.caption}</p>
+    </div>
+  </section>
+
+  <section class="section surface-dark cn-tech" aria-labelledby="cn-tech-title">
+    <div class="wrap cn-two">
+      <div>
+        <p class="cn-eyebrow"><span class="num">05</span> / {n.tech.eyebrow}</p>
+        <h2 class="h2" id="cn-tech-title">{n.tech.h2a} <span class="accent">{n.tech.h2b}</span></h2>
+        <p class="cn-body">{n.tech.body}</p>
+        <p class="cn-result">{n.tech.result}</p>
+        <p class="cn-note">{n.tech.stores}</p>
+      </div>
+      <div>
+        <ul class="cn-stack">{n.tech.items.map((t) => <li><h3>{t.name}</h3><p>{t.desc}</p><span class="role">{t.role}</span></li>)}</ul>
+        <p class="cn-infra"><span>{n.tech.infraLabel}</span>{n.tech.infra.map((x) => <b>{x}</b>)}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-paper cn-next" aria-labelledby="cn-next-title">
+    <div class="wrap">
+      <p class="cn-eyebrow"><span class="num">06</span> / {n.next.eyebrow}</p>
+      <div class="cn-next-grid">
+        <div>
+          <h2 class="h2" id="cn-next-title">{n.next.h2a} <span class="accent">{n.next.h2b}</span></h2>
+          <p class="cn-tag" style="margin-top:2rem">{n.next.label}</p>
+          <h3 class="cn-next-name">{next.title}</h3>
+          <p class="cn-body">{next.type[lang]} · {next.sector[lang]}</p>
+          <a class="text-link" href={projectHref(next, lang)} data-event="project_link_click" data-event-location="case_next">{n.next.open}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        </div>
+        <a class="cn-next-shot" href={projectHref(next, lang)} tabindex="-1" aria-hidden="true"><DeviceShot p={next} lang={lang} /></a>
+      </div>
+      <div class="cn-yours">
+        <div>
+          <p class="cn-tag">{n.next.yoursEyebrow}</p>
+          <p class="cn-yours-h">{n.next.yoursA} <span class="accent">{n.next.yoursB}</span></p>
+          <p>{c.cta.q}</p>
+        </div>
+        <div class="cn-yours-ctas">
+          <a class="btn btn-ink" href={c.cta.href} data-event="case_cta_click" data-event-location="case_next">{c.cta.label}<Icon name="ph:arrow-right" aria-hidden="true" /></a>
+          <a class="btn btn-line" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-location="case_next"><Icon name="ph:whatsapp-logo" aria-hidden="true" />WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</PageShell>

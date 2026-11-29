@@ -1,0 +1,129 @@
+import type { Locale } from '../i18n/index';
+
+/**
+ * Visual narrative for case studies (brief §3.5): 01 Hero → 02 Punto de partida → 03 Decisión de producto →
+ * 04 Así se vive → 05 Tecnología → 06 Siguiente proyecto. Headings come from Oscar's mockups (#37, #93, #65, #11, #46, #68);
+ * every factual sentence comes from the published case (src/data/cases.ts) or from Oscar's confirmations
+ * (stack NestJS · PostgreSQL · Hetzner · Coolify, 28 nov 2026). No metrics, no owner panel screens (none captured).
+ * Not published on purpose: PostGIS and Cloudflare (in mockup #46, not confirmed), «En desarrollo» (prod: in operation).
+ */
+export interface Narrative {
+  tagline: string; kicker: string;
+  heroFacts: [string, string][]; explore: string; visit: string;
+  start: { eyebrow: string; h2a: string; h2b: string; body: string; sides: { label: string; title: string; desc: string }[]; closeA: string; closeB: string };
+  product: { eyebrow: string; h2a: string; h2b: string; body: string; cards: { label: string; desc: string }[]; points: { title: string; desc: string }[]; model: string };
+  live: { eyebrow: string; h2a: string; h2b: string; body: string; tab: string; screens: string[]; caption: string };
+  tech: { eyebrow: string; h2a: string; h2b: string; body: string; items: { name: string; role: string; desc: string }[]; infraLabel: string; infra: string[]; result: string; stores: string };
+  next: { eyebrow: string; h2a: string; h2b: string; label: string; slug: string; open: string; yoursEyebrow: string; yoursA: string; yoursB: string };
+}
+
+export const narratives: Record<string, Record<Locale, Narrative>> = {
+  conectaplay: {
+    es: {
+      tagline: 'La cancha también se organiza.', kicker: 'Nuestra plataforma para complejos deportivos.',
+      heroFacts: [['Tipo', 'Producto propio'], ['Área', 'Plataforma deportiva'], ['Estado', 'En operación']],
+      explore: 'Explorar el caso', visit: 'Visitar ConectaPlay',
+      start: {
+        eyebrow: 'El punto de partida', h2a: 'El partido empieza antes de pisar', h2b: 'la cancha.',
+        body: 'En muchos complejos, las reservas, los pagos y la disponibilidad se manejan a mano, por WhatsApp o en un cuaderno: decenas de mensajes para armar un partido, cobros en efectivo, cruces de horario y canchas vacías sin aviso.',
+        sides: [
+          { label: 'Jugadores', title: 'Querer jugar no siempre significa encontrar dónde.', desc: 'Descubrir partidos, conocer los cupos disponibles y decidir cómo participar.' },
+          { label: 'Propietarios', title: 'Tener una cancha también implica organizar su disponibilidad.', desc: 'Presentar espacios, horarios, condiciones y precios de manera clara.' },
+        ],
+        closeA: 'La oportunidad no estaba en resolver cada necesidad por separado.', closeB: 'Estaba en conectarlas.',
+      },
+      product: {
+        eyebrow: 'Decisión de producto', h2a: 'Dos necesidades.', h2b: 'Una misma experiencia.',
+        body: 'ConectaPlay conecta a jugadores de fútbol (5v5, 7v7) y voleibol con canchas cercanas. Los jugadores encuentran partidos, se unen y pagan desde el celular; los dueños publican su cancha, sus precios y su disponibilidad.',
+        cards: [
+          { label: 'Jugadores', desc: 'Búsqueda de partidos por mapa o lista, filtros por deporte, hora y formato, pago en la app y confirmación inmediata.' },
+          { label: 'Propietarios', desc: 'Publicación de la cancha con fotos, precios y disponibilidad; los jugadores se inscriben y pagan solos. Panel con partidos, ingresos, ocupación y agenda digital.' },
+        ],
+        points: [
+          { title: 'Recorridos diferenciados', desc: 'Cada tipo de usuario tiene las herramientas de lo que necesita hacer.' },
+          { title: 'Información relacionada', desc: 'Canchas, partidos y jugadores forman parte del mismo modelo.' },
+          { title: 'Procesos claros', desc: 'Descubrir, inscribirse, pagar y administrar siguen pasos simples.' },
+        ],
+        model: 'Modelo publicado sin mensualidad: una comisión por partido cobrado.',
+      },
+      live: {
+        eyebrow: 'El trabajo en acción', h2a: 'Así se vive', h2b: 'ConectaPlay.',
+        body: 'Pantallas reales de la app de jugadores en app.conectaplay.co: del primer contacto al detalle de un partido.',
+        tab: 'Jugadores',
+        screens: ['Encuentra tu próximo partido', 'Detalle del partido: cancha, precio, fecha y cupos', 'Ubicación, organizador y política de cancelación'],
+        caption: 'Capturas reales de la app (cuenta de jugador). La vista de propietarios se publicará cuando haya capturas reales.',
+      },
+      tech: {
+        eyebrow: 'Tecnología', h2a: 'La tecnología que lo hace', h2b: 'posible.',
+        body: 'Una base elegida para conectar la experiencia de usuario, la lógica del negocio y los pagos.',
+        items: [
+          { name: 'Ionic + Angular', role: 'Frontend', desc: 'App que hoy se ofrece como web app en app.conectaplay.co: funciona en el navegador del celular, sin descargar nada.' },
+          { name: 'NestJS', role: 'Backend', desc: 'Backend de la plataforma.' },
+          { name: 'PostgreSQL', role: 'Datos', desc: 'Base de datos de la plataforma.' },
+          { name: 'Wompi', role: 'Pagos', desc: 'Pagos integrados en la app.' },
+          { name: 'Astro', role: 'Landing', desc: 'Landing en conectaplay.co, rápida e indexable.' },
+        ],
+        infraLabel: 'Infraestructura', infra: ['Hetzner', 'Coolify'],
+        result: 'Hoy está en operación en app.conectaplay.co, con Villavicencio como ciudad piloto.',
+        stores: 'Se publicará en las tiendas de apps cuando tenga usuarios recurrentes: Play Store pide una prueba cerrada con 12 testers durante 14 días.',
+      },
+      next: {
+        eyebrow: 'Siguiente proyecto', h2a: 'Las buenas ideas no terminan', h2b: 'aquí.', label: 'Siguiente caso', slug: 'duartes-auto-detailing', open: 'Explorar proyecto',
+        yoursEyebrow: 'Tu proyecto puede ser el siguiente', yoursA: 'El siguiente puede ser', yoursB: 'el tuyo.',
+      },
+    },
+    en: {
+      tagline: 'The pitch gets organized too.', kicker: 'Our sports facility booking platform.',
+      heroFacts: [['Type', 'Own product'], ['Area', 'Sports platform'], ['Status', 'In operation']],
+      explore: 'Explore the case', visit: 'Visit ConectaPlay',
+      start: {
+        eyebrow: 'The starting point', h2a: 'The game starts before you step onto', h2b: 'the pitch.',
+        body: 'Many sports complexes run bookings, payments and availability by hand, over WhatsApp or in a notebook: dozens of messages to set up a game, cash payments, double bookings and empty pitches.',
+        sides: [
+          { label: 'Players', title: 'Wanting to play doesn’t always mean finding where.', desc: 'Discover games, see the open spots and decide how to join.' },
+          { label: 'Owners', title: 'Having a pitch also means organizing its availability.', desc: 'Present spaces, schedules, conditions and prices clearly.' },
+        ],
+        closeA: 'The opportunity wasn’t in solving each need separately.', closeB: 'It was in connecting them.',
+      },
+      product: {
+        eyebrow: 'Product decision', h2a: 'Two needs.', h2b: 'One experience.',
+        body: 'ConectaPlay connects football (5v5, 7v7) and volleyball players with nearby pitches. Players find games, join and pay from their phone; owners list their pitch, prices and availability.',
+        cards: [
+          { label: 'Players', desc: 'Find games on a map or list, filter by sport, time and format, pay in the app and get instant confirmation.' },
+          { label: 'Owners', desc: 'List the pitch with photos, prices and availability; players sign up and pay on their own. A dashboard with games, revenue, occupancy and a digital schedule.' },
+        ],
+        points: [
+          { title: 'Tailored journeys', desc: 'Each type of user gets the tools for what they need to do.' },
+          { title: 'Connected information', desc: 'Pitches, games and players are part of the same model.' },
+          { title: 'Clear processes', desc: 'Discovering, joining, paying and managing follow simple steps.' },
+        ],
+        model: 'A published model with no monthly fee: a commission per paid game.',
+      },
+      live: {
+        eyebrow: 'The work in action', h2a: 'This is', h2b: 'ConectaPlay.',
+        body: 'Real screens from the player app at app.conectaplay.co: from the first touch to a match detail.',
+        tab: 'Players',
+        screens: ['Find your next match', 'Match detail: pitch, price, date and spots', 'Location, organizer and cancellation policy'],
+        caption: 'Real app screenshots (player account). The owner view will be published when real screenshots are available.',
+      },
+      tech: {
+        eyebrow: 'Technology', h2a: 'The technology that makes it', h2b: 'possible.',
+        body: 'A stack chosen to connect the user experience, the business logic and payments.',
+        items: [
+          { name: 'Ionic + Angular', role: 'Frontend', desc: 'Offered today as a web app at app.conectaplay.co: it runs in the phone’s browser, nothing to download.' },
+          { name: 'NestJS', role: 'Backend', desc: 'The platform’s backend.' },
+          { name: 'PostgreSQL', role: 'Data', desc: 'The platform’s database.' },
+          { name: 'Wompi', role: 'Payments', desc: 'Payments integrated in the app.' },
+          { name: 'Astro', role: 'Landing', desc: 'Landing page at conectaplay.co, fast and indexable.' },
+        ],
+        infraLabel: 'Infrastructure', infra: ['Hetzner', 'Coolify'],
+        result: 'It is in operation today at app.conectaplay.co, with Villavicencio as the pilot city.',
+        stores: 'It will be published on the app stores once it has recurring users: Play Store requires a closed test with 12 testers for 14 days.',
+      },
+      next: {
+        eyebrow: 'Next project', h2a: 'Good ideas don’t end', h2b: 'here.', label: 'Next case', slug: 'duartes-auto-detailing', open: 'Explore project',
+        yoursEyebrow: 'Your project could be next', yoursA: 'The next one could be', yoursB: 'yours.',
+      },
+    },
+  },
+};

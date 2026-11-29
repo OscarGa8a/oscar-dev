@@ -580,4 +580,4 @@ Rama creada desde fix/integracion-lanzamiento 8db9b5a, con feat/paginas-internas
 4. /servicios (ES/EN): Apps sigue mostrando las pantallas reales de la app del jugador (detalle del partido 1 y 2). Plataformas ahora muestra el panel de propietario: «Mis lugares» y «Mi espacio» (capturas permitidas, ya optimizadas en el repo). Campo nuevo `screens: 'owner'` en `serviceGroups` y prop `shots` en `DeviceShot`. Sin imágenes nuevas, sin billetera, perfil ni las capturas de propietario prohibidas.
 5. Migas:
    - Medido antes del cambio, «Inicio > Contacto» ya pasaba AA: #B8AD9E sobre #121214 = 8.47:1, a 390 y 1280. Las migas de las demás páginas también pasaban.
-   - Aun así se subió el contraste: en todos los heroes oscuros (`.page-hero-dark`, `.cn-hero`, `.sv-hero`) la página actual va en ivory (unos 15:1) y los enlaces siguen en --muted-dark.
+   - Aun así se subió el contraste: en todos los heroes oscuros (`.page-hero-dark`, `.cn-hero`, `.sv-hero`) la página actual va en ivory (#EBDDCA, 14:1) y los enlaces («Inicio») pasan a #D8CEC0 (12:1), porque el texto fino se veía apagado.

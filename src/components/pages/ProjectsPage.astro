@@ -3,7 +3,10 @@ import type { Locale } from '../../i18n/index';
 import { projectsPage } from '../../i18n/pages';
 import { clientProjects, ownProducts, concepts, projectHref, conceptUrl, inDevelopment, kindLabel } from '../../data/projects';
 import Heading from '../home/Heading.astro';
-import ProjectCard from '../home/ProjectCard.astro';
+import { Icon } from 'astro-icon/components';
+import DeviceShot from '../home/DeviceShot.astro';
+import MosaicCard from './MosaicCard.astro';
+import type { PortfolioProject } from '../../data/projects';
 import ConceptCard from './ConceptCard.astro';
 import PageHero from './PageHero.astro';
 import PageShell from './PageShell.astro';
@@ -11,7 +14,23 @@ interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = projectsPage[lang];
 const site = 'https://oscardev.co';
-const items = [...clientProjects, ...ownProducts];
+const e = t.explore;
+// Mosaic order follows displayOrder (clients and own products mixed, like the mockup).
+const items = [...clientProjects, ...ownProducts].sort((a, b) => a.displayOrder - b.displayOrder);
+const cats = (p: PortfolioProject) => [
+  p.type.es === 'Sitio web' && 'web', p.type.es === 'Tienda online' && 'store',
+  (p.type.es === 'Web app' || p.type.es.startsWith('SaaS')) && 'app', p.kind === 'own-product' && 'own',
+].filter(Boolean).join(' ');
+const count = (k: string) => items.filter((p) => cats(p).split(' ').includes(k)).length + (k === 'own' || k === 'app' ? inDevelopment.length : 0);
+const filters = [
+  { key: 'all', label: e.all, icon: 'ph:squares-four', n: items.length + inDevelopment.length + concepts.length },
+  { key: 'web', label: e.web, icon: 'ph:desktop', n: count('web') },
+  { key: 'app', label: e.app, icon: 'ph:device-mobile', n: count('app') },
+  { key: 'store', label: e.store, icon: 'ph:shopping-cart', n: count('store') },
+  { key: 'own', label: e.own, icon: 'ph:rocket-launch', n: count('own') },
+  { key: 'concept', label: e.concept, icon: 'ph:stack', n: concepts.length },
+].filter((f) => f.n > 0);
+const heroDevices = [...items].filter((p) => ['optica-alemania', 'conectaplay'].includes(p.slug));
 const schema = [{
   '@type': 'CollectionPage', name: t.title, description: t.description, url: new URL(Astro.url.pathname, site).href,
   mainEntity: { '@type': 'ItemList', itemListElement: [
@@ -21,50 +40,56 @@ const schema = [{
 }];
 ---
 <PageShell lang={lang} title={t.title} description={t.description} crumbs={[{ label: t.eyebrow }]} schema={schema}>
-  <PageHero lang={lang} eyebrow={t.eyebrow} h1a={t.h1a} h1b={t.h1b} lead={t.lead} crumbs={[{ href: lang === 'es' ? '/' : '/en/', label: lang === 'es' ? 'Inicio' : 'Home' }, { label: t.eyebrow }]} cta={false}>
-    <ul class="jump" role="list">
-      <li><a href="#clientes">{t.clients.eyebrow}</a></li>
-      <li><a href="#productos">{t.own.eyebrow}</a></li>
-      <li><a href="#conceptos">{t.concepts.eyebrow}</a></li>
-    </ul>
+  <PageHero lang={lang} eyebrow={t.eyebrow} h1a={t.h1a} h1b={t.h1b} lead={t.lead} crumbs={[{ href: lang === 'es' ? '/' : '/en/', label: lang === 'es' ? 'Inicio' : 'Home' }, { label: t.eyebrow }]} cta={false} dark>
+    <div class="hero-devices" aria-hidden="true">
+      {heroDevices.map((p) => <div class="hd-item"><DeviceShot p={p} lang={lang} sizes="(min-width:1024px) 22vw, 44vw" /></div>)}
+    </div>
   </PageHero>
-  <section class="section surface-paper" id="clientes" aria-labelledby="clients-title">
+  <section class="section surface-dark explore" id="explorar" aria-labelledby="explore-title">
     <div class="wrap">
-      <Heading n="01" eyebrow={t.clients.eyebrow} a={t.clients.h2a} b={t.clients.h2b} id="clients-title" />
-      <p class="lead">{t.clients.lead}</p>
-      <div class="grid-cards">{clientProjects.map((p) => <ProjectCard p={p} lang={lang} location="projects_clients" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" />)}</div>
-    </div>
-  </section>
-  <section class="section surface-ivory" id="productos" aria-labelledby="own-title">
-    <div class="wrap">
-      <Heading n="02" eyebrow={t.own.eyebrow} a={t.own.h2a} b={t.own.h2b} id="own-title" />
-      <p class="lead">{t.own.lead}</p>
-      <div class="grid-cards two">{ownProducts.map((p) => <ProjectCard p={p} lang={lang} location="projects_own" sizes="(min-width:640px) 46vw, 92vw" />)}</div>
-      {inDevelopment.length > 0 && (
-        <div class="dev-list">
-          <h3 class="dev-h">{kindLabel['in-development'][lang]}</h3>
-          <ul class="grid-cards two" role="list">
-            {inDevelopment.map((d) => (
-              <li class="card dev" id={`proyecto-${d.slug}`}>
-                <div class="img dev-art" aria-hidden="true"><span>{d.title}</span></div>
-                <div class="body">
-                  <span class="type">{d.sector[lang]}</span>
-                  <h4>{d.title}</h4>
-                  <p>{d.note[lang]}</p>
-                  <span class="kind">{kindLabel['in-development'][lang]}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
-  </section>
-  <section class="section surface-paper" id="conceptos" aria-labelledby="concepts-title">
-    <div class="wrap">
-      <Heading n="03" eyebrow={t.concepts.eyebrow} a={t.concepts.h2a} b={t.concepts.h2b} id="concepts-title" />
-      <p class="lead">{t.concepts.lead}</p>
-      <div class="grid-cards four">{concepts.map((c) => <ConceptCard c={c} lang={lang} />)}</div>
+      <div class="explore-head"><Heading n="02" eyebrow={e.eyebrow} a={e.h2a} b={e.h2b} id="explore-title" /></div>
+      {/* Filters (mockup row: Todos · Sitios web · Aplicaciones · Tiendas online · Contenido · Concept Demos) with the REAL categories:
+          no «Contenido» (no content project published) and «Conceptos» instead of «Concept Demos». Without JS everything shows. */}
+      <div class="filters" role="group" aria-label={e.filtersLabel}>
+        {filters.map((f, i) => <button type="button" class="filter" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}><Icon name={f.icon} aria-hidden="true" />{f.label}<span class="n">{f.n}</span></button>)}
+      </div>
+      <p class="sr-only" aria-live="polite" id="filter-status"></p>
+      <ul class="mosaic" role="list" id="clientes">
+        {items.map((p) => <MosaicCard p={p} lang={lang} cats={cats(p)} openLabel={e.open} visitLabel={e.visit} />)}
+        {inDevelopment.map((d) => (
+          <li class="mosaic-item" data-cats="own app" id={`proyecto-${d.slug}`}>
+            {/* Statum: own product in development, no link and no capture (Oscar, 28 nov 2026). */}
+            <div class="mcard is-dev">
+              <div class="mtext">
+                <span class="badge k-in-development">{kindLabel['in-development'][lang]}</span>
+                <h3>{d.title}</h3>
+                <span class="mtype">{d.sector[lang]}</span>
+                <p>{d.note[lang]}</p>
+              </div>
+              <div class="dev-stage is-empty" aria-hidden="true"><span>{d.title}</span></div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="mosaic-concepts" id="conceptos" data-cats="concept">
+        <h3 class="mc-h"><span class="badge k-concept-demo">{t.concepts.label}</span>{t.concepts.h2a} {t.concepts.h2b}</h3>
+        <p class="mc-lead">{t.concepts.lead}</p>
+        <div class="grid-cards four">{concepts.map((c) => <ConceptCard c={c} lang={lang} />)}</div>
+      </div>
     </div>
   </section>
 </PageShell>
+<script>
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.filters .filter')];
+  const groups = [...document.querySelectorAll<HTMLElement>('.mosaic-item, .mosaic-concepts')];
+  const status = document.getElementById('filter-status')!;
+  const apply = (key: string, btn: HTMLButtonElement) => {
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    let shown = 0;
+    groups.forEach((g) => { const on = key === 'all' || (g.dataset.cats ?? '').split(' ').includes(key); g.hidden = !on; if (on && g.classList.contains('mosaic-item')) shown++; });
+    status.textContent = `${btn.textContent?.replace(/\d+$/, '').trim()}: ${btn.querySelector('.n')?.textContent ?? shown}`;
+  };
+  btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!, b)));
+  const fromHash = { '#conceptos': 'concept', '#productos': 'own', '#clientes': 'all' }[location.hash];
+  if (fromHash) { const b = btns.find((x) => x.dataset.filter === fromHash); if (b) apply(fromHash, b); }
+</script>

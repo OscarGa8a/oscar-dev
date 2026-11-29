@@ -325,3 +325,10 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 - Barra de progreso **segmentada** (un segmento por tarjeta, se encienden las visibles) y en móvil a todo el ancho, como #62. Flechas sin cambios (ya existían).
 - No se usan Los Ángeles Glamping (concepto, no proyecto) ni las etiquetas del mockup («Contenido digital», «Concept demo»): se mantienen las reales (Sitio web / Web app, Cliente / Producto propio).
 - Test nuevo `tests/carousel.test.mjs`.
+
+### Rama 11 `feat/proyectos-lista-v2` (desde feat/home-carrusel-proyectos) — 28 nov 2026, 10:20 pm
+- **Hero oscuro** (#36/#53) con el mismo H1 SEO («Proyectos reales, decisiones explicadas») y composición de dispositivos con **capturas reales** (portátil con Óptica + teléfonos con el onboarding público de ConectaPlay). `PageHero` acepta `dark`.
+- Sección «Explora por *categoría.*» (#29/#33/#28) con **filtros funcionales** (botones `aria-pressed`, región `aria-live` con el recuento; sin JS se ve todo): Todos · Sitios web · Aplicaciones · Tiendas online · Productos propios · Conceptos. **Sin «Contenido»** (no hay proyecto de contenido publicado; Duarte's es web) y «Conceptos» en lugar de «Concept Demos». Las categorías vacías se ocultan solas. `/proyectos/#conceptos` y `#productos` aplican el filtro.
+- **Mosaico** de tarjetas anchas (texto a la izquierda, dispositivo a la derecha) en 2 columnas en escritorio y horizontales compactas en móvil, con etiqueta honesta (Cliente / Producto propio / En desarrollo / Concepto / demo). Riplai (no sale en el mockup) usa el mismo patrón. Statum: tarjeta sin enlace. Conceptos: bloque propio dentro de la sección, con su aviso de «no comisionados».
+- **No** se incluye Fuera del Molde (sale en #29/#33; no es proyecto propio). Las fotos del mockup (coche, modelo) no se usan: solo capturas reales.
+- Contraste: 0 textos bajo AA a 390 y 1280. Test nuevo `tests/projects-page.test.mjs`.

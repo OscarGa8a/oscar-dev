@@ -415,3 +415,6 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 - **SEO idéntico a producción** en las 20 URLs (title, description, canonical, hreflang, comparados contra oscardev.co). H1, textos y schema sin cambios. El sitemap no cambia.
 - Contraste AA: 0 fallos en las 15 URLs auditadas a 390 y 1280. Test nuevo `tests/internal-pages.test.mjs`.
 - Ya estaban en el sistema y no se tocaron aquí: /proyectos (rama 11), /servicios (rama 12), los casos (13, 14 y 16) y el 404.
+### Logo real de Duarte's en «Siguiente proyecto» — 28 nov 2026, 11:25 pm (NEXUS, 11:17 pm)
+- El mono de #68 es inventado: no se usa ninguna mascota. Se usa el **logo real** (diamante dorado «DUARTES Auto Detailing»), descargado tal cual de https://duartesautodetailing.com/images/logo.png (226×67 PNG, sin editar) en `src/assets/projects/duartes-logo.png`, más la captura real del sitio que ya había.
+- Campo nuevo `logo` en `PortfolioProject` (solo Duarte's). En el bloque «Siguiente proyecto» del caso ConectaPlay se muestra sobre una ficha oscura, porque el logo es dorado sobre transparente.

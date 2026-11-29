@@ -9,6 +9,8 @@ import lalocura from '../assets/projects/lalocura.png';
 import optica from '../assets/projects/optica-alemania.jpg';
 import abogados from '../assets/projects/abogados-lobo.jpg';
 import duartes from '../assets/projects/duartes.jpg';
+// Real logo downloaded unchanged from https://duartesautodetailing.com/images/logo.png (28 nov 2026), unchanged.
+import duartesLogo from '../assets/projects/duartes-logo.png';
 import riplai from '../assets/projects/riplai.jpg';
 import cLaventanilla from '../assets/projects/c-laventanilla.jpg';
 import cClavelatina from '../assets/projects/c-clavelatina.jpg';
@@ -62,6 +64,8 @@ export interface PortfolioProject {
   phoneShots?: { src: ImageMetadata; alt: L }[];
   /** One real screen per stage of the home journey «Una idea en acción» (index into phoneShots). */
   journey?: number[];
+  /** Client's real logo (downloaded unchanged from its site). Shown on a dark chip where the project is presented. */
+  logo?: { src: ImageMetadata; alt: string };
 }
 
 export const kindLabel: Record<ProjectKind, L> = {
@@ -127,6 +131,7 @@ export const projects: PortfolioProject[] = [
     cover: duartes,
     coverAlt: { es: 'Inicio del sitio de Duarte’s Auto Detailing: «Diamond-Level Mobile Detailing Across the Bay Area»', en: 'Duarte’s Auto Detailing homepage: “Diamond-Level Mobile Detailing Across the Bay Area”' },
     hasCase: true, externalUrl: 'https://duartesautodetailing.com/', published: true, displayOrder: 4,
+    logo: { src: duartesLogo, alt: 'Duarte’s Auto Detailing' },
   },
   {
     slug: 'upsteppers', title: 'Upsteppers', kind: 'client',

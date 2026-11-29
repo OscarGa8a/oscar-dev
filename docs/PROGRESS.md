@@ -215,3 +215,14 @@ Sale de `feat/home-metodo-oscuro` (cadena 1 → 4 → 5 → 2) para que `home.cs
 
 ### Dudas
 - ¿Se mantiene el botón «Enviar un correo» en la banda (el mockup solo tiene WhatsApp)? Lo dejé porque producción lo tiene y se mide.
+
+## feat/home-faq-ajuste — rama 6 del brief (2026-11-28, sin merge)
+
+Sale de `feat/cta-final-footer` (última de la cadena 1 → 4 → 5 → 2 → 6). Referencias: #117 (desktop), #3/#12 (móvil). No se usan #116/#16 (otro set de preguntas).
+
+### Hecho
+- Columna izquierda: «Hablemos / *claro.*» en dos líneas, raya, intro y nota al pie «Menos dudas · Más claridad» (desktop); «Antes de empezar» arriba a la derecha (textos de #117/#5; EN traducido por mí).
+- Números 01–06 en sans (marrón `--orange-ink` para mantener AA sobre crema; el mockup usa naranja claro), botón circular «+» que cambia a «−» al abrir.
+- Pie de la lista: «¿Tienes otra pregunta? / Podemos hablar de tu caso.» + «Cuéntame tu proyecto ↗» a WhatsApp (conserva `data-event-location="faq"`; el botón negro de la columna izquierda pasa a este enlace, como en el mockup).
+- Respuestas: las largas y verificadas de producción (COP 600.000 / USD 200, plazos), sin cambios. JSON-LD FAQ sin cambios (sale del mismo copy).
+- Test ampliado; auditoría de contraste con Playwright: 0 textos bajo AA en 390 y 1280.

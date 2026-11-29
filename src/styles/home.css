@@ -536,3 +536,30 @@
 .footer .social-links a { text-decoration: underline; text-decoration-color: rgba(235,221,202,.35); text-underline-offset: .35em; }
 @media (min-width: 640px) { .footer .top { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) { .footer .top { grid-template-columns: 1.4fr 1fr 1fr .8fr; gap: 3rem; align-items: start; } .footer .social-links { grid-auto-flow: row; } }
+
+/* ===== 08 FAQ adjustments (mockups #117, #3/#12) ===== */
+.faq-v2 .faq { position: relative; }
+.faq-top { display: none; position: absolute; right: var(--gutter); top: -2.25rem; margin: 0; font-size: .6875rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--muted-light); }
+.faq-v2 .h2 { font-size: clamp(2.75rem, 12vw, 5.25rem); }
+.faq-v2 .h2 .accent { display: block; }
+.faq-dash { display: block; width: 3rem; height: 2px; background: var(--orange-ink); margin: 1.75rem 0 1.25rem; }
+.faq-v2 .side .lead { margin: 0; max-width: 22rem; }
+.faq-note { display: none; margin: 0; font-size: .6875rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--muted-light); }
+.faq-v2 .acc .n { font-family: var(--sans); font-style: normal; font-size: 1rem; font-weight: 500; color: var(--orange-ink); }
+.faq-v2 .acc button { font-size: clamp(1rem, 1.25vw, 1.125rem); }
+.faq-v2 .acc .chev { width: 2rem; height: 2rem; border-color: rgba(18,18,20,.35); }
+.faq-v2 .acc .chev .i-minus { display: none; }
+.faq-v2 .acc button[aria-expanded="true"] .chev { transform: none; background: transparent; color: inherit; border-color: rgba(18,18,20,.35); }
+.faq-v2 .acc button[aria-expanded="true"] .chev .i-plus { display: none; }
+.faq-v2 .acc button[aria-expanded="true"] .chev .i-minus { display: block; }
+.faq-v2 .acc .panel { font-size: .9375rem; }
+.faq-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.75rem; }
+.faq-foot p { margin: 0; display: grid; gap: .15rem; font-size: .9375rem; color: #3b3631; }
+.faq-foot p strong { color: var(--ink); font-weight: 650; }
+.faq-foot a { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; color: var(--orange-ink); font-weight: 650; text-decoration: none; border-bottom: 1.5px solid currentColor; }
+.faq-foot a svg { width: 1rem; height: 1rem; }
+@media (min-width: 960px) {
+  .faq-top { display: block; }
+  .faq-v2 .side { display: flex; flex-direction: column; min-height: 26rem; }
+  .faq-note { display: block; margin-top: auto; padding-top: 3rem; }
+}

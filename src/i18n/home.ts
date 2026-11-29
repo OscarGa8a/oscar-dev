@@ -85,6 +85,7 @@ const es = {
     h2a: 'Hablemos', h2b: 'claro.',
     intro: 'Lo que probablemente quieres saber antes de comenzar un proyecto.',
     outro: '¿Tienes otra pregunta?', outroLink: 'Podemos hablar de tu caso.',
+    top: 'Antes de empezar', note: 'Menos dudas · Más claridad',
     items: [
       { q: 'No sé qué solución necesita mi negocio. ¿Podemos revisarlo?', a: 'Claro. Lo primero es entender qué quieres resolver. A partir de eso podemos identificar si tiene sentido una web, una tienda online, una aplicación o una plataforma a medida.' },
       { q: '¿Cuánto cuesta desarrollar un proyecto?', a: 'Una landing page parte desde COP 600.000 si ya tienes dominio y hosting (o desde USD 200 para clientes en EE. UU.). Webs, tiendas, apps y plataformas se cotizan según el alcance, con una propuesta por escrito antes de empezar.' },
@@ -196,6 +197,7 @@ const en: HomeCopy = {
     h2a: 'Let’s be', h2b: 'clear.',
     intro: 'What you probably want to know before starting a project.',
     outro: 'Have another question?', outroLink: 'We can talk about your case.',
+    top: 'Before we start', note: 'Fewer doubts · More clarity',
     items: [
       { q: 'I’m not sure what my business needs. Can we figure it out?', a: 'Of course. The first step is understanding what you want to solve. From there we can see whether a website, an online store, an app or a custom platform makes sense.' },
       { q: 'How much does a project cost?', a: 'Landing pages start from USD 200. Websites, online stores, apps and booking platforms are quoted by scope, with a fixed written proposal before we start.' },

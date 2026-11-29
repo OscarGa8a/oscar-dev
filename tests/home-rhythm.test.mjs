@@ -58,3 +58,11 @@ test('final CTA (rama 2): orange band, accent and text readable on orange, foote
   for (const k of ['phoneDisplay', 'hours', 'city', 'f.local', 'f.usa', 'hola@oscardev.co']) assert.ok(c.includes(k), `footer keeps ${k}`);
   assert.doesNotMatch(c, /youtube/i);
 });
+
+test('faq (rama 6): plus/minus toggle, footer CTA measured, answers unchanged', () => {
+  const f = read('Faq.astro');
+  assert.match(f, /ph:plus/); assert.match(f, /ph:minus/);
+  assert.match(f, /data-event-location="faq"/);
+  const copy = readFileSync(new URL('../src/i18n/home.ts', import.meta.url), 'utf8');
+  assert.match(copy, /COP 600\.000/);
+});

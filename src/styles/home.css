@@ -602,3 +602,12 @@
   .hero .strip .in { padding-block: .9rem 1rem; }
 }
 @media (max-width: 389px) { .hero .hero-grid { grid-template-columns: minmax(0, 1fr) 45%; gap: 0 .7rem; } .hero .ctas .btn { font-size: .78rem; padding-inline: .7rem; } .hero .ctas .btn svg { width: .85em; } }
+/* In-development projects (text-only cards: no capture yet) */
+.dev-list { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.dev-h { margin: 0 0 1.25rem; font-size: .8125rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-light); }
+.dev-list ul { list-style: none; padding: 0; margin: 0; }
+.card.dev { color: var(--ivory); }
+.card.dev h4 { margin: 0; font-size: clamp(1.25rem, 1.6vw, 1.5rem); font-weight: 650; letter-spacing: -.02em; grid-column: 1 / -1; }
+.dev-art { display: grid; place-items: center; aspect-ratio: 16/7 !important; background: radial-gradient(80% 90% at 85% 10%, rgba(242,154,46,.22), transparent 60%), repeating-linear-gradient(135deg, #1d1d20 0 14px, #19191b 14px 28px) !important; }
+.dev-art span { font-family: var(--serif); font-style: italic; font-size: clamp(2.5rem, 5vw, 3.5rem); color: var(--orange); }
+.card.dev .kind { border-color: rgba(242,154,46,.45); color: var(--orange); }

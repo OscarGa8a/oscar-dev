@@ -283,3 +283,30 @@ Sale de `feat/home-faq-ajuste` (punta de la cadena 1 → 4 → 5 → 2 → 6) co
 - Diferencia restante con #45: allí la foto es un recorte sin fondo que invade la zona del texto; aquí la foto tiene su fondo oscuro, así que va en su propia columna (no se superpone al texto, por contraste y por la regla de no tapar la foto).
 - Escritorio (#124: foto en tarjeta): sin cambios hasta que Oscar decida.
 - «Una idea en acción» en blanco en capturas de página completa: es **lazy-load**, no un fallo (la imagen tiene `loading="lazy"`; al hacer scroll carga, 665 px de ancho natural, verificado en la preview). Además, la captura actual de esa rama (`conectaplay.png`, onboarding antiguo) es casi blanca. Se reemplaza al integrar `feat/proyectos-decisiones` (portada nueva con 3 pantallas reales de la app).
+## feat/proyectos-decisiones — datos de proyectos según las decisiones de Oscar (2026-11-28, sin merge)
+
+Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de diseño nuevo (datos y capturas); el carrusel con dispositivos (rama 7) y el mosaico con filtros (rama 11) quedan pendientes.
+
+### Hecho
+- **ConectaPlay** sigue como producto propio publicado y «en operación» (nunca «en desarrollo»). «Pley» era su nombre anterior: no se publica como proyecto aparte.
+- **Stack de ConectaPlay** (confirmado por Oscar): ficha «Ionic + Angular · NestJS · PostgreSQL» + «Infraestructura: Hetzner + Coolify», y dos viñetas nuevas en «Cómo está hecha» (ES/EN). También en `llms-full.txt`. No se añadió PostGIS ni Cloudflare (no los confirmó).
+- **Statum**: tarjeta de texto en /proyectos («En desarrollo», sector «Gestión electoral») dentro de Productos propios, en un bloque aparte «En desarrollo». No hay captura, URL ni descripción confirmadas: la tarjeta dice «Plataforma en desarrollo. Publicaré capturas y detalles cuando esté lista.» El sector viene del mockup: confirmar.
+- **Los Ángeles Glamping** (y el resto de conceptos): etiqueta «Concepto / demo» (antes «Concepto»), en tarjetas, badge y JSON-LD.
+- **Fuera del Molde**: no es proyecto propio. Queda en Sobre mí: «Frontend & Mobile en Grupo Tecnológico CATO (2020-2025), donde participé en el frontend de Fuera del Molde» (EN igual) y en `llms-full.txt`.
+- **Abogados Bucaramanga**: ya estaba publicado como «Abogados Lobo» con enlace a https://abogadosbucaramanga.com (el sitio se titula «Abogados de Familia en Bucaramanga · Abogados Lobo»). No se duplica; se renovó su captura.
+- **Capturas reales** (Playwright, sitios en vivo, 28 nov 2026, 1440×900, JPEG optimizado): portadas nuevas de Óptica Alemania y Abogados Lobo.
+- **Año de inicio**: no hay «2019» en el sitio; ya decía «desde 2020». Test que lo vigila.
+- Test `tests/projects-decisions.test.mjs` (`pnpm test`, entra en `pnpm validate`).
+
+### Capturas tomadas y NO publicadas (en `/workspace/oscar-dev-shots/v2/capturas/`)
+- `cp-landing.png` / `cp-landing-4x3.png` (conectaplay.co): los teléfonos del landing dicen **«Pley»** y muestran cifras de demo («$480K», «82 %»). Publicarla contradice la regla Pley/ConectaPlay; queda a decisión de Oscar (o actualizar el landing).
+- `cp-app-paso1..3.png` (app.conectaplay.co, onboarding real: «Encuentra tu próximo partido», «Reserva tu cupo en segundos», «Llega y juega»): sirven para el recorrido de 3 estados de la rama 10 y el caso (rama 14). Las fotos del onboarding son de la propia app.
+- `optica-home.png`, `abogados-home.png`.
+
+### Dudas
+- ¿Statum es producto propio o de un cliente? ¿Sector «Gestión electoral» correcto? ¿Hay URL o capturas?
+- ¿Mostrar «Abogados Lobo» como «Abogados Bucaramanga»? Hoy el título es el de la firma.
+- ¿«Concepto / demo» para todos los conceptos o solo para Glamping? Lo apliqué a todos por coherencia.
+
+### Conflictos esperados
+- `package.json` (script `test`) y `src/styles/home.css` (bloque añadido al final) con la cadena de la home; `src/i18n/home.ts` (línea `career`) no la toca ninguna otra rama.

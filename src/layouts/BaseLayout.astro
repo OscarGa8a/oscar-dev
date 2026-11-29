@@ -164,11 +164,12 @@ const jsonLd = {
     <meta name="description" content={description} />
     <link rel="preload" href={interTightWoff2} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={serifItalicWoff2} as="font" type="font/woff2" crossorigin />
-    <link rel="canonical" href={canonical} />
+    {/* noindex pages (the 404) carry no canonical/og:url: Cloudflare serves them at any unknown URL. */}
+    {!noindex && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:site_name" content={author.brand} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={ogAlt} />

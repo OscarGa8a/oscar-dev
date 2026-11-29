@@ -135,7 +135,7 @@ export const localPages = {
   },
   usa: {
     es: {
-      title: 'Páginas web para negocios latinos en EE. UU.',
+      title: 'Páginas web para negocios latinos en EE. UU. | OscarDev',
       description: 'Webs en español e inglés para negocios hispanos en EE. UU. Landing desde USD 200. Atención directa en español.',
       eyebrow: 'Negocios latinos en EE. UU.', h1a: 'Páginas web para negocios latinos', h1b: 'en Estados Unidos',
       lead: 'Webs bilingües, en español e inglés, para negocios hispanos en EE. UU. Hablas directo conmigo, en español, y tu web habla el idioma de todos tus clientes.',
@@ -152,7 +152,7 @@ export const localPages = {
       pricingLink: 'Ver precios',
     },
     en: {
-      title: 'Websites for Hispanic Businesses in the US',
+      title: 'Websites for Hispanic Businesses in the US | OscarDev',
       description: 'Bilingual English/Spanish websites for Latino-owned businesses in the US. Direct communication in Spanish. From USD 200.',
       eyebrow: 'Hispanic-owned businesses', h1a: 'Websites for', h1b: 'Hispanic-owned businesses',
       lead: 'Bilingual English and Spanish websites for Latino-owned businesses in the US. Talk to me directly in Spanish or English, and reach every customer in their language.',

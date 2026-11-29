@@ -353,6 +353,8 @@ export const contactPage = {
  */
 export interface ServiceGroup {
   id: string; icon: string; services: string[]; include: [string, number][]; example: string;
+  /** Which real screens of the example to show: the player app (default) or the owner panel. */
+  screens?: 'player' | 'owner';
   es: { tab: string; title: string; desc: string }; en: { tab: string; title: string; desc: string };
 }
 export const serviceGroups: ServiceGroup[] = [
@@ -372,7 +374,7 @@ export const serviceGroups: ServiceGroup[] = [
     en: { tab: 'Apps', title: 'An app scoped around your business problem.', desc: 'Cross-platform apps for iOS, Android and the web from one codebase, with an admin dashboard.' },
   },
   {
-    id: 'plataformas', icon: 'ph:stack', services: ['reservas', 'software'], include: [['reservas', 0], ['reservas', 1], ['software', 0], ['software', 3]], example: 'conectaplay',
+    id: 'plataformas', icon: 'ph:stack', services: ['reservas', 'software'], include: [['reservas', 0], ['reservas', 1], ['software', 0], ['software', 3]], example: 'conectaplay', screens: 'owner',
     es: { tab: 'Plataformas', title: 'Tu operación, ordenada en un solo sistema.', desc: 'Reservas, pagos, usuarios y procesos que hoy viven en Excel, cuadernos o WhatsApp, en una plataforma que se ajusta a cómo trabaja tu equipo.' },
     en: { tab: 'Platforms', title: 'Your operations, organized in one system.', desc: 'Bookings, payments, users and processes that live in spreadsheets, notebooks or chats, in a platform that fits how your team works.' },
   },

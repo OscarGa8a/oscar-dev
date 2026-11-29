@@ -570,3 +570,14 @@ Rama creada desde fix/integracion-lanzamiento 8db9b5a, con feat/paginas-internas
   - lastmod del sitemap: 2026-11-29T05:56:17Z (12:56 am, hora de Bogotá).
 - Este registro no va en main, para que main quede exactamente en 800afe0. Se anota en esta rama.
 
+## fix/pulido-post-lanzamiento (29 nov 2026, desde main 800afe0; solo vista previa, sin merge)
+1. Title de la landing para EE. UU.: «Páginas web para negocios latinos en EE. UU. | OscarDev» y «Websites for Hispanic Businesses in the US | OscarDev» (antes no llevaban el sufijo).
+2. 404 (ES/EN): `BaseLayout` ya no emite `canonical` ni `og:url` en páginas `noindex`. Antes apuntaban a https://oscardev.co/404/ y /en/404/, URLs que no existen como tales: Cloudflare sirve la 404 en cualquier ruta inexistente. Se mantiene `noindex, follow`.
+3. Botón de idioma de la 404:
+   - Los destinos ya eran correctos: desde la 404 en español, EN lleva a `/en/`; desde la inglesa, ES lleva a `/`. La 404 no tiene página traducida, así que se cae a la home del otro idioma.
+   - El problema era el texto: aria-label y menú móvil decían «EN — English version» / «ES — Versión en español», como si llevaran a la misma página traducida.
+   - Ahora, en páginas sin par traducido, dicen «EN — English home page» / «ES — Inicio en español». Las demás páginas no cambian. «Volver al inicio» / «Back to home» siguen llevando a `/` y `/en/`.
+4. /servicios (ES/EN): Apps sigue mostrando las pantallas reales de la app del jugador (detalle del partido 1 y 2). Plataformas ahora muestra el panel de propietario: «Mis lugares» y «Mi espacio» (capturas permitidas, ya optimizadas en el repo). Campo nuevo `screens: 'owner'` en `serviceGroups` y prop `shots` en `DeviceShot`. Sin imágenes nuevas, sin billetera, perfil ni las capturas de propietario prohibidas.
+5. Migas:
+   - Medido antes del cambio, «Inicio > Contacto» ya pasaba AA: #B8AD9E sobre #121214 = 8.47:1, a 390 y 1280. Las migas de las demás páginas también pasaban.
+   - Aun así se subió el contraste: en todos los heroes oscuros (`.page-hero-dark`, `.cn-hero`, `.sv-hero`) la página actual va en ivory (unos 15:1) y los enlaces siguen en --muted-dark.

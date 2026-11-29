@@ -16,9 +16,10 @@ const links = [
   { href: lang === 'es' ? '/contacto/' : '/en/contact/', label: c.contact },
 ];
 const pair = alternatesFor(Astro.url.pathname);
+// Pages without a translated pair (the 404) switch to the other language's home, and say so.
 const other = lang === 'es'
-  ? { href: pair?.en ?? '/en/', label: 'EN', aria: 'EN — English version', hl: 'en' }
-  : { href: pair?.es ?? '/', label: 'ES', aria: 'ES — Versión en español', hl: 'es' };
+  ? { href: pair?.en ?? '/en/', label: 'EN', aria: pair ? 'EN — English version' : 'EN — English home page', hl: 'en' }
+  : { href: pair?.es ?? '/', label: 'ES', aria: pair ? 'ES — Versión en español' : 'ES — Inicio en español', hl: 'es' };
 ---
 <header class:list={['site-header', { 'is-solid': solid }]} id="site-header" data-solid={solid ? 'always' : undefined}>
   <div class="wrap bar">

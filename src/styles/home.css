@@ -982,3 +982,6 @@ a.mcard:hover .mlink svg { transform: translateX(3px); }
 }
 /* Lists of exactly 3 cards (e.g. «Así empezamos» on /contacto and /en/contact) use 3 columns so no empty grid cell shows. */
 @media (min-width: 720px) { .why:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); } }
+/* Breadcrumbs on dark heroes (/contacto «Inicio > Contacto» and every crumb with that style): links stay in
+   --muted-dark (8.5:1 on --ink) and the current page goes to ivory (about 15:1), above AA with a clearer hierarchy. */
+.page-hero-dark .crumbs [aria-current], .cn-hero .crumbs [aria-current], .sv-hero .crumbs [aria-current] { color: var(--ivory); }

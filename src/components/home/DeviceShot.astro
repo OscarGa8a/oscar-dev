@@ -4,9 +4,10 @@
 import { Image } from 'astro:assets';
 import type { Locale } from '../../i18n/index';
 import type { PortfolioProject } from '../../data/projects';
-interface Props { p: PortfolioProject; lang: Locale; sizes?: string }
-const { p, lang, sizes = '(min-width:1024px) 24vw, (min-width:640px) 40vw, 76vw' } = Astro.props;
-const phones = p.phoneShots?.slice(0, 2);
+interface Props { p: PortfolioProject; lang: Locale; sizes?: string; shots?: { src: ImageMetadata; alt: { es: string; en: string } }[] }
+const { p, lang, sizes = '(min-width:1024px) 24vw, (min-width:640px) 40vw, 76vw', shots } = Astro.props;
+// `shots` lets a caller pick other real screens of the same project (e.g. the owner panel on /servicios Platforms).
+const phones = (shots ?? p.phoneShots)?.slice(0, 2);
 ---
 <div class={`dev-stage ${phones ? 'is-phones' : 'is-laptop'}`}>
   {phones ? phones.map((s, i) => (

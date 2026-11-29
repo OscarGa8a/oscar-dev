@@ -60,6 +60,8 @@ export interface PortfolioProject {
   heroPreview?: boolean;
   /** Real phone screens (public part of the app). When present, device cards show phones instead of a laptop. */
   phoneShots?: { src: ImageMetadata; alt: L }[];
+  /** One real screen per stage of the home journey «Una idea en acción» (index into phoneShots). */
+  journey?: number[];
 }
 
 export const kindLabel: Record<ProjectKind, L> = {
@@ -110,6 +112,8 @@ export const projects: PortfolioProject[] = [
       { src: cpDetail2, alt: { es: 'ConectaPlay: mapa de la cancha, organizador verificado y política de cancelación del partido', en: 'ConectaPlay: pitch map, verified organizer and the match cancellation policy' } },
       { src: cpOnb1, alt: { es: 'ConectaPlay: onboarding «Encuentra tu próximo partido»', en: 'ConectaPlay onboarding: “Find your next match”' } },
     ],
+    // Descubrir = onboarding · Elegir = match detail · Inscribirse = detail 2 (cancellation policy, organizer).
+    journey: [2, 0, 1],
     hasCase: true, externalUrl: 'https://app.conectaplay.co/', published: true, displayOrder: 3, heroPreview: true,
   },
   {

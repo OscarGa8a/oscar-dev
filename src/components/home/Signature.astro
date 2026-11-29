@@ -9,10 +9,11 @@ import { whatsappUrl } from '../../config/site';
 const { lang } = Astro.props as { lang: Locale };
 const c = homeCopy[lang].signature;
 // «Una idea en acción» (mockups #74 desktop, #6 mobile): a 3-stage journey inside a phone. Each stage uses a REAL
-// screen from ConectaPlay's public onboarding (no login). Nothing from inside the app (that needs a session) and
-// none of the mockup's invented UI («Hola, Oscar», avatars, demo matches). Without real screens the section is not rendered.
+// ConectaPlay screen (onboarding + match detail captured by Oscar with his player account). Never wallet/profile
+// screens, and none of the mockup's invented UI («Hola, Oscar», avatars, demo matches). Without real screens it is not rendered.
 const cp = projects.find((p) => p.slug === 'conectaplay' && p.published);
-const shots = cp?.phoneShots ?? [];
+const all = cp?.phoneShots ?? [];
+const shots = (cp?.journey ?? all.map((_, i) => i)).map((i) => all[i]).filter(Boolean);
 const ok = cp && shots.length >= c.steps.length;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---

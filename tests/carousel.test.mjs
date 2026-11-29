@@ -12,6 +12,7 @@ test('home carousel: device frames with real captures, Statum without link, segm
   const d = read('src/components/home/DeviceShot.astro');
   assert.match(d, /p\.cover/); assert.match(d, /phoneShots/);
   const p = read('src/data/projects.ts');
-  for (const k of [1, 2, 3]) assert.match(p, new RegExp(`conectaplay-onboarding-${k}\\.jpg`));
+  assert.match(p, /phoneShots: \[\n\s*\/?\/?[^\n]*\n?\s*\{ src: cpDetail1/, 'match detail is the main ConectaPlay screen');
+  assert.doesNotMatch(p, /import [^\n]*(billetera|perfil|wallet|profile)/i, 'never import wallet/profile captures');
   assert.doesNotMatch(p, /glamping[^\n]*published: true/i);
 });

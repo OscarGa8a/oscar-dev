@@ -70,10 +70,10 @@ test('faq (rama 6): plus/minus toggle, footer CTA measured, answers unchanged', 
 test('hero V3 (rama 8): real photo from one constant, AVIF/WebP, SEO H1 kept, accent readable, no overlay on the photo', () => {
   const h = read('Hero.astro');
   assert.match(h, /from '..\/..\/config\/hero'/);
-  assert.match(h, /<Picture[^>]*formats=\{\['avif', 'webp'\]\}/);
+  assert.match(h, /type="image\/avif"/); assert.match(h, /type="image\/webp"/); assert.match(h, /media="\(max-width: 639px\)"/);
   assert.match(h, /<h1 id="hero-title">/);
   const photo = h.match(/<div class="hero-photo">([\s\S]*?)<\/div>/)[1];
-  assert.equal((photo.match(/<[a-zA-Z]/g) || []).length, 1, 'only the <Picture> inside .hero-photo (no overlays)');
+  assert.deepEqual([...new Set(photo.match(/<([a-zA-Z]+)/g))].sort(), ['<img', '<picture', '<source'], 'only <picture>/<source>/<img> inside .hero-photo (no overlays)');
   const rule = css.match(/\.hero \.display \.accent \{[^}]*\}/)[0];
   assert.match(rule, /var\(--hero-accent\)/);
   assert.doesNotMatch(css.match(/\.hero-photo[^{]*\{[^}]*\}/g).join(''), /gradient|::after|::before/);

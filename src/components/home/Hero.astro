@@ -1,14 +1,23 @@
 ---
-import { Image, Picture } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import type { Locale } from '../../i18n/index';
 import { homeCopy } from '../../i18n/home';
 import { heroProjects, projectHref, projectsIndexUrl } from '../../data/projects';
-import { heroPhoto, heroPhotoAlt } from '../../config/hero';
+import { heroPhoto, heroPhotoMobile, heroPhotoAlt } from '../../config/hero';
 import { whatsappUrl } from '../../config/site';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const c = homeCopy[lang].hero;
+// Art-directed portrait: phones get a 4:5 crop, larger screens the full 3:4 photo. AVIF + WebP + JPEG fallback.
+const set = async (src: typeof heroPhoto, widths: number[], format: 'avif' | 'webp' | 'jpeg') => {
+  const imgs = await Promise.all(widths.map((w) => getImage({ src, width: w, format, quality: format === 'jpeg' ? 80 : 70 })));
+  return imgs.map((i, k) => `${i.src} ${widths[k]}w`).join(', ');
+};
+const mW = [280, 420, 560], dW = [360, 540, 720, 864];
+const m = { avif: await set(heroPhotoMobile, mW, 'avif'), webp: await set(heroPhotoMobile, mW, 'webp') };
+const d = { avif: await set(heroPhoto, dW, 'avif'), webp: await set(heroPhoto, dW, 'webp') };
+const fallback = await getImage({ src: heroPhoto, width: 720, format: 'jpeg', quality: 80 });
 ---
 <section class="hero" id="inicio" aria-labelledby="hero-title">
   <span class="arcs a1" aria-hidden="true"></span><span class="arcs a2" aria-hidden="true"></span>
@@ -26,7 +35,13 @@ const c = homeCopy[lang].hero;
       <a class="scroll-ind" href="#proyectos" aria-hidden="true" tabindex="-1"><span><span class="mouse"></span><span class="stem"></span></span><span style="max-width:6rem;line-height:1.7">{c.scroll}</span></a>
     </div>
     <div class="hero-photo">
-      <Picture src={heroPhoto} alt={heroPhotoAlt[lang]} formats={['avif', 'webp']} widths={[360, 540, 720, 864]} sizes="(min-width:1024px) 34vw, (min-width:640px) 44vw, 92vw" loading="eager" fetchpriority="high" />
+      <picture>
+        <source media="(max-width: 639px)" type="image/avif" srcset={m.avif} sizes="40vw" />
+        <source media="(max-width: 639px)" type="image/webp" srcset={m.webp} sizes="40vw" />
+        <source type="image/avif" srcset={d.avif} sizes="(min-width:1024px) 34vw, 44vw" />
+        <source type="image/webp" srcset={d.webp} sizes="(min-width:1024px) 34vw, 44vw" />
+        <img src={fallback.src} alt={heroPhotoAlt[lang]} width={heroPhoto.width} height={heroPhoto.height} loading="eager" fetchpriority="high" decoding="async" />
+      </picture>
     </div>
   </div>
   <span id="hero-sentinel" aria-hidden="true" style="position:absolute;bottom:0;height:1px;width:1px"></span>

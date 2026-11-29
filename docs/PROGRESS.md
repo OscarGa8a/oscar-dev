@@ -262,9 +262,13 @@ Sale de `feat/home-faq-ajuste` (punta de la cadena 1 → 4 → 5 → 2 → 6) co
 - EN: «Ideas that *work.*».
 
 ### Pendiente
-- Móvil: con el H1 SEO + párrafo, la franja de proyectos no entra en el primer pantallazo como en #45 (queda a ~1.050 px). Si Marketing acepta acortar el párrafo en móvil, entra.
 - Sobre mí (rama 9) sigue con el placeholder «OG»: usar la misma foto dos veces en la home se ve repetido; falta un segundo recorte/foto vertical o el OK de Oscar para reutilizarla.
 - `og-image.png` (imagen social por defecto) no se cambia aquí (ver `fix/og-y-seo-por-pagina`).
 
 ### Conflictos esperados
 - Con `fix/hero-contraste`: ninguno (ya fusionada aquí). Fusionar esta rama al final de la cadena.
+
+### Hero móvil: franja en el primer pantallazo (2026-11-28, 9:32 pm, pedido de NEXUS)
+- *Art direction* con `<picture>`: en < 640 px se sirve un recorte 4:5 de la misma foto (cara y hombros, `src/assets/oscar/hero-oscar-mobile.jpg`, constante `heroPhotoMobile` en `src/config/hero.ts`); en pantallas mayores, la foto 3:4 completa. AVIF + WebP generados con `getImage` y JPEG de respaldo. Sin degradados ni overlays.
+- Móvil a una columna para el texto (eyebrow, «Ideas que funcionan.», **H1 SEO intacto**, párrafo) y última fila con los dos botones a la izquierda y el retrato a la derecha apoyado sobre la franja, como #45.
+- Medido con Playwright (viewport × 844 px): las miniaturas de la franja terminan a 697 px (360), 720 px (375), 725 px (390) y 728 px (414). La franja completa (título, 3 miniaturas y nombres) entra en el primer pantallazo. Botones sin solaparse con la foto desde 360 px. Contraste del hero: 0 textos bajo AA.

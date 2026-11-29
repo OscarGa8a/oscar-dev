@@ -809,3 +809,7 @@ a.mcard:hover .mlink svg { transform: translateX(3px); }
 .cn-yours p { margin: 0; max-width: 36rem; }
 .cn-yours-ctas { display: flex; flex-wrap: wrap; gap: .6rem; }
 .cn-yours .btn-line { border-color: rgba(235,221,202,.4); color: var(--ivory); }
+
+/* Client logo chip (real logo, unchanged): gold logo on transparent needs the dark chip to read. */
+.cn-logo { display: inline-flex; margin: 1rem 0 0; padding: .75rem 1.1rem; border-radius: .8rem; background: var(--ink); }
+.cn-logo img { display: block; width: auto; height: 2.75rem; }

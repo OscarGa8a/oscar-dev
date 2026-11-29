@@ -372,3 +372,7 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 - Sin degradados ni overlays: ningún texto queda encima de la foto. El H1 SEO no cambia. Contraste AA: 0 fallos a 390 y 1280.
 - Mismos AVIF/WebP responsive (`sizes` pasa a 47vw en escritorio). Límite: el original mide 864 px de ancho, así que a 1920 px se muestra a ~1050 px (un poco ampliada). Si Oscar tiene la foto A en mayor resolución, basta con reemplazar `src/assets/oscar/hero-oscar.jpg`.
 - Móvil (<640 px) sin cambios: la franja empieza en y≈585 a 390×844.
+
+### Logo real de Duarte's en «Siguiente proyecto» — 28 nov 2026, 11:25 pm (NEXUS, 11:17 pm)
+- El mono de #68 es inventado: no se usa ninguna mascota. Se usa el **logo real** (diamante dorado «DUARTES Auto Detailing»), descargado tal cual de https://duartesautodetailing.com/images/logo.png (226×67 PNG, sin editar) en `src/assets/projects/duartes-logo.png`, más la captura real del sitio que ya había.
+- Campo nuevo `logo` en `PortfolioProject` (solo Duarte's). En el bloque «Siguiente proyecto» del caso ConectaPlay se muestra sobre una ficha oscura, porque el logo es dorado sobre transparente.

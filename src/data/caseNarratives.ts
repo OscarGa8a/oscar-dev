@@ -4,7 +4,8 @@ import type { Locale } from '../i18n/index';
  * Visual narrative for case studies (brief §3.5): 01 Hero → 02 Punto de partida → 03 Decisión de producto →
  * 04 Así se vive → 05 Tecnología → 06 Siguiente proyecto. Headings come from Oscar's mockups (#37, #93, #65, #11, #46, #68);
  * every factual sentence comes from the published case (src/data/cases.ts) or from Oscar's confirmations
- * (stack NestJS · PostgreSQL · Hetzner · Coolify, 28 nov 2026). No metrics, no owner panel screens (none captured).
+ * (stack NestJS · PostgreSQL · Hetzner · Coolify, 28 nov 2026). No metrics.
+ * Owner panel: real captures of a test owner account (Oscar, 28 nov 2026), only the mouse pointer covered.
  * Not published on purpose: PostGIS and Cloudflare (in mockup #46, not confirmed), «En desarrollo» (prod: in operation).
  */
 export interface Narrative {
@@ -12,7 +13,7 @@ export interface Narrative {
   heroFacts: [string, string][]; explore: string; visit: string;
   start: { eyebrow: string; h2a: string; h2b: string; body: string; sides: { label: string; title: string; desc: string }[]; closeA: string; closeB: string };
   product: { eyebrow: string; h2a: string; h2b: string; body: string; cards: { label: string; desc: string }[]; points: { title: string; desc: string }[]; model: string };
-  live: { eyebrow: string; h2a: string; h2b: string; body: string; tab: string; screens: string[]; caption: string };
+  live: { eyebrow: string; h2a: string; h2b: string; body: string; tab: string; screens: string[]; caption: string; tabsLabel: string; ownerTab: string; ownerBody: string; ownerScreens: string[]; ownerCaption: string };
   tech: { eyebrow: string; h2a: string; h2b: string; body: string; items: { name: string; role: string; desc: string }[]; infraLabel: string; infra: string[]; result: string; stores: string };
   next: { eyebrow: string; h2a: string; h2b: string; label: string; slug: string; open: string; yoursEyebrow: string; yoursA: string; yoursB: string };
 }
@@ -48,10 +49,14 @@ export const narratives: Record<string, Record<Locale, Narrative>> = {
       },
       live: {
         eyebrow: 'El trabajo en acción', h2a: 'Así se vive', h2b: 'ConectaPlay.',
-        body: 'Pantallas reales de la app de jugadores en app.conectaplay.co: del primer contacto al detalle de un partido.',
+        body: 'Pantallas reales de app.conectaplay.co. Jugadores: del primer contacto al detalle de un partido.',
         tab: 'Jugadores',
         screens: ['Encuentra tu próximo partido', 'Detalle del partido: cancha, precio, fecha y cupos', 'Ubicación, organizador y política de cancelación'],
-        caption: 'Capturas reales de la app (cuenta de jugador). La vista de propietarios se publicará cuando haya capturas reales.',
+        caption: 'Capturas reales de la app (cuenta de jugador).',
+        tabsLabel: 'Vistas de la app', ownerTab: 'Propietarios',
+        ownerBody: 'Pantallas reales del panel de propietario: los lugares, sus espacios, la tarifa de cada espacio y el historial de partidos.',
+        ownerScreens: ['Mis lugares: la cancha y sus espacios', 'Mis espacios: deporte, amenidades y precio por hora', 'Mi espacio: tarifa, estimado por jugador y «Crear partido»', 'Historial de partidos'],
+        ownerCaption: 'Capturas reales de la app (cuenta de propietario de prueba).',
       },
       tech: {
         eyebrow: 'Tecnología', h2a: 'La tecnología que lo hace', h2b: 'posible.',
@@ -101,10 +106,14 @@ export const narratives: Record<string, Record<Locale, Narrative>> = {
       },
       live: {
         eyebrow: 'The work in action', h2a: 'This is', h2b: 'ConectaPlay.',
-        body: 'Real screens from the player app at app.conectaplay.co: from the first touch to a match detail.',
+        body: 'Real screens from app.conectaplay.co. Players: from the first touch to a match detail.',
         tab: 'Players',
         screens: ['Find your next match', 'Match detail: pitch, price, date and spots', 'Location, organizer and cancellation policy'],
-        caption: 'Real app screenshots (player account). The owner view will be published when real screenshots are available.',
+        caption: 'Real app screenshots (player account).',
+        tabsLabel: 'App views', ownerTab: 'Owners',
+        ownerBody: 'Real screens from the owner panel: places, their spaces, each space’s rate and the game history.',
+        ownerScreens: ['My places: the venue and its spaces', 'My spaces: sport, amenities and hourly price', 'My space: rate, estimate per player and “Create game”', 'Game history'],
+        ownerCaption: 'Real app screenshots (test owner account).',
       },
       tech: {
         eyebrow: 'Technology', h2a: 'The technology that makes it', h2b: 'possible.',

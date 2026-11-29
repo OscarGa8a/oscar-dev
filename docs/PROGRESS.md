@@ -248,3 +248,23 @@ Sale de `feat/cta-final-footer` (última de la cadena 1 → 4 → 5 → 2 → 6)
 
 ### Dudas abiertas
 - ¿Prefiere negro puro (8,41:1) en vez de marrón (5,43:1)? Es un cambio de una variable.
+
+## feat/home-hero-v3 — rama 8 del brief (2026-11-28, sin merge)
+
+Sale de `feat/home-faq-ajuste` (punta de la cadena 1 → 4 → 5 → 2 → 6) con `fix/hero-contraste` fusionada dentro (merge local a452c9d, sin tocar main), para heredar el token `--hero-accent`. Referencias: #124 (desktop) y #45 (móvil, único hero móvil).
+
+### Hecho
+- **Foto definitiva** (Oscar, 28 nov 9:19 pm): `opcion_A_foto_real.jpg` → `src/assets/oscar/hero-oscar.jpg`. Para cambiarla basta con reemplazar ese archivo o la importación en **`src/config/hero.ts`** (una sola constante `heroPhoto` + `heroPhotoAlt`).
+- `<Picture>` de `astro:assets` con **AVIF y WebP** en 360/540/720/864 px y `sizes` responsive; `loading="eager"` + `fetchpriority="high"` (es el LCP). Alt descriptivo y real: «Oscar García, desarrollador web, con sudadera negra y los brazos cruzados sobre un fondo oscuro» (EN igual). **Sin degradados ni overlays** sobre la foto (test que lo vigila).
+- Composición V3: «Ideas que *funcionan.*» enorme como línea visual (`<p class="display">`), y el **H1 SEO se mantiene** («Páginas web, tiendas y sistemas de reservas para negocios en *Villavicencio, Colombia y EE. UU.*»), más pequeño, justo debajo (opción a del brief §3.1). Siguen el párrafo, los dos botones y «Scroll para explorar».
+- La cursiva «funcionan.» y la del H1 van en `--hero-accent` #5A2800 (5,43:1 sobre naranja), no en crema como el mockup (~2:1). Auditoría de contraste del hero con Playwright: 0 textos bajo AA en 390 y 1280.
+- Retrato con esquinas superiores redondeadas, apoyado sobre la franja «Proyectos destacados» (desktop a la derecha; móvil a ancho completo bajo los botones, máx. 26rem de alto). La franja sigue mostrando solo proyectos reales (Óptica, Abogados Lobo, ConectaPlay), no Statum/Pley.
+- EN: «Ideas that *work.*».
+
+### Pendiente
+- Móvil: con el H1 SEO + párrafo, la franja de proyectos no entra en el primer pantallazo como en #45 (queda a ~1.050 px). Si Marketing acepta acortar el párrafo en móvil, entra.
+- Sobre mí (rama 9) sigue con el placeholder «OG»: usar la misma foto dos veces en la home se ve repetido; falta un segundo recorte/foto vertical o el OK de Oscar para reutilizarla.
+- `og-image.png` (imagen social por defecto) no se cambia aquí (ver `fix/og-y-seo-por-pagina`).
+
+### Conflictos esperados
+- Con `fix/hero-contraste`: ninguno (ya fusionada aquí). Fusionar esta rama al final de la cadena.

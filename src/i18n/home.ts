@@ -10,7 +10,7 @@ const es = {
   hero: {
     eyebrow: 'Desarrollo web · Aplicaciones · Soluciones digitales',
     h1a: 'Páginas web, tiendas y sistemas de reservas para negocios en', h1b: 'Villavicencio, Colombia y EE. UU.',
-    tagline: 'Ideas que funcionan.',
+    tagline: 'Ideas que funcionan.', displayA: 'Ideas que', displayB: 'funcionan.',
     desc: 'Desarrollo a medida desde Villavicencio para pymes de toda Colombia y negocios latinos en Estados Unidos, con atención directa en español.',
     cta: 'Cuéntame tu proyecto', secondary: 'Ver proyectos', scroll: 'Scroll para explorar',
     strip: 'Proyectos destacados', all: 'Todos los proyectos', allShort: 'Ver todos',
@@ -122,7 +122,7 @@ const en: HomeCopy = {
   hero: {
     eyebrow: 'Web development · Apps · Digital solutions',
     h1a: 'Websites, online stores and booking systems for', h1b: 'small businesses in the US and Colombia',
-    tagline: 'Ideas that work.',
+    tagline: 'Ideas that work.', displayA: 'Ideas that', displayB: 'work.',
     desc: 'Custom, bilingual development from Villavicencio, Colombia, for Latino-owned businesses in the US and local companies, with direct communication in Spanish or English.',
     cta: 'Tell me about your project', secondary: 'See projects', scroll: 'Scroll to explore',
     strip: 'Featured projects', all: 'All projects', allShort: 'See all',

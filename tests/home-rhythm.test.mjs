@@ -66,3 +66,17 @@ test('faq (rama 6): plus/minus toggle, footer CTA measured, answers unchanged', 
   const copy = readFileSync(new URL('../src/i18n/home.ts', import.meta.url), 'utf8');
   assert.match(copy, /COP 600\.000/);
 });
+
+test('hero V3 (rama 8): real photo from one constant, AVIF/WebP, SEO H1 kept, accent readable, no overlay on the photo', () => {
+  const h = read('Hero.astro');
+  assert.match(h, /from '..\/..\/config\/hero'/);
+  assert.match(h, /<Picture[^>]*formats=\{\['avif', 'webp'\]\}/);
+  assert.match(h, /<h1 id="hero-title">/);
+  const photo = h.match(/<div class="hero-photo">([\s\S]*?)<\/div>/)[1];
+  assert.equal((photo.match(/<[a-zA-Z]/g) || []).length, 1, 'only the <Picture> inside .hero-photo (no overlays)');
+  const rule = css.match(/\.hero \.display \.accent \{[^}]*\}/)[0];
+  assert.match(rule, /var\(--hero-accent\)/);
+  assert.doesNotMatch(css.match(/\.hero-photo[^{]*\{[^}]*\}/g).join(''), /gradient|::after|::before/);
+  const copy = readFileSync(new URL('../src/i18n/home.ts', import.meta.url), 'utf8');
+  assert.match(copy, /h1a: 'Páginas web, tiendas y sistemas de reservas para negocios en'/);
+});

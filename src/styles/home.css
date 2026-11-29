@@ -564,3 +564,21 @@
   .faq-v2 .side { display: flex; flex-direction: column; min-height: 26rem; }
   .faq-note { display: block; margin-top: auto; padding-top: 3rem; }
 }
+
+/* ===== Hero V3 (mockups #124 desktop, #45 mobile): big «Ideas que funcionan.», SEO H1 below, real portrait ===== */
+.hero .display { margin: 0; font-weight: 800; letter-spacing: -.055em; line-height: .86; font-size: clamp(3.6rem, 15vw, 8.75rem); }
+.hero .display .accent { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; line-height: .9; font-size: 1.08em; color: var(--hero-accent); margin-left: -.03em; }
+.hero h1 { margin-top: clamp(1rem, 2vw, 1.5rem); font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 650; letter-spacing: -.02em; line-height: 1.2; max-width: 34rem; text-wrap: pretty; }
+.hero h1 .l2 { font-size: 1.12em; line-height: 1.1; }
+.hero .desc { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.5; max-width: 32rem; margin-top: .9rem; }
+.hero-photo { position: relative; justify-self: center; width: min(100%, 26rem); margin-bottom: -1px; }
+.hero-photo picture, .hero-photo img { display: block; width: 100%; }
+.hero-photo img { height: auto; aspect-ratio: 864 / 1152; max-height: 26rem; object-fit: cover; object-position: 50% 0; border-radius: 1.25rem 1.25rem 0 0; }
+.hero .hero-grid { padding-bottom: 0; }
+@media (min-width: 640px) { .hero .hero-grid { grid-template-columns: 1.2fr 1fr; align-items: end; } .hero-photo { justify-self: end; } }
+@media (min-width: 1024px) {
+  .hero .hero-grid { grid-template-columns: 1.3fr 1fr; align-items: stretch; }
+  .hero .copy { align-self: center; padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .hero-photo { align-self: end; width: min(100%, 31rem); }
+  .hero-photo img { max-height: min(46rem, calc(100svh - 12rem)); width: 100%; }
+}

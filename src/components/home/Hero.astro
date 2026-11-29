@@ -1,10 +1,10 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import type { Locale } from '../../i18n/index';
 import { homeCopy } from '../../i18n/home';
 import { heroProjects, projectHref, projectsIndexUrl } from '../../data/projects';
-import Portrait from './Portrait.astro';
+import { heroPhoto, heroPhotoAlt } from '../../config/hero';
 import { whatsappUrl } from '../../config/site';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -15,8 +15,9 @@ const c = homeCopy[lang].hero;
   <div class="wrap hero-grid">
     <div class="copy">
       <p class="eyebrow-h">{c.eyebrow}</p>
+      {/* V3 (mockups #124/#45): «Ideas que funcionan.» is the big visual line; the SEO H1 stays, smaller, right below (brief §3.1 option a). */}
+      <p class="display">{c.displayA} <span class="accent">{c.displayB}</span></p>
       <h1 id="hero-title"><span class="l1">{c.h1a}</span> <span class="l2">{c.h1b}</span></h1>
-      <p class="tagline">{c.tagline}</p>
       <p class="desc">{c.desc}</p>
       <div class="ctas">
         <a class="btn btn-ink" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-location="hero">{c.cta}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
@@ -24,8 +25,9 @@ const c = homeCopy[lang].hero;
       </div>
       <a class="scroll-ind" href="#proyectos" aria-hidden="true" tabindex="-1"><span><span class="mouse"></span><span class="stem"></span></span><span style="max-width:6rem;line-height:1.7">{c.scroll}</span></a>
     </div>
-    <!-- Real photo: pass src={import('../../assets/oscar.jpg')} to <Portrait> (see docs/PROGRESS.md) -->
-    <Portrait lang={lang} alt={c.portraitPending} />
+    <div class="hero-photo">
+      <Picture src={heroPhoto} alt={heroPhotoAlt[lang]} formats={['avif', 'webp']} widths={[360, 540, 720, 864]} sizes="(min-width:1024px) 34vw, (min-width:640px) 44vw, 92vw" loading="eager" fetchpriority="high" />
+    </div>
   </div>
   <span id="hero-sentinel" aria-hidden="true" style="position:absolute;bottom:0;height:1px;width:1px"></span>
   {heroProjects.length > 0 && (

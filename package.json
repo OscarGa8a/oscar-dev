@@ -16,8 +16,7 @@
     "validate": "pnpm check && pnpm test && pnpm build",
     "audit:lighthouse": "node scripts/run-lighthouse.mjs",
     "preview": "astro preview",
-    "astro": "astro",
-    "test": "node --test tests/*.test.mjs"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

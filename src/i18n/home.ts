@@ -53,7 +53,8 @@ const es = {
       { title: 'Elegir', desc: 'Consultar el detalle: lugar, fecha, condiciones y cupos antes de decidir.' },
       { title: 'Inscribirse', desc: 'Confirmar la participación y entender el paso de pago cuando corresponde.' },
     ],
-    caption: 'Captura real de ConectaPlay — etapa «Descubrir».',
+    caption: 'Pantallas reales del onboarding público de ConectaPlay (app.conectaplay.co).',
+    journey: 'Recorrido', stage: 'Etapa', explore: 'Explorar el caso', prevStage: 'Etapa anterior', nextStage: 'Etapa siguiente', tabsLabel: 'Etapas del recorrido de ConectaPlay',
     cta: 'Hablemos de tu proyecto', secondary: 'Conocer más sobre mí',
   },
   method: {
@@ -165,7 +166,8 @@ const en: HomeCopy = {
       { title: 'Choose', desc: 'Check the details — place, date, conditions and spots — before deciding.' },
       { title: 'Sign up', desc: 'Confirm your spot and understand the payment step when it applies.' },
     ],
-    caption: 'Real ConectaPlay screenshot — “Discover” stage.',
+    caption: 'Real screens from ConectaPlay’s public onboarding (app.conectaplay.co).',
+    journey: 'Journey', stage: 'Stage', explore: 'Explore the case', prevStage: 'Previous stage', nextStage: 'Next stage', tabsLabel: 'ConectaPlay journey stages',
     cta: 'Let’s talk about your project', secondary: 'More about me',
   },
   method: {

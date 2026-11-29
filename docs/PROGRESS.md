@@ -332,3 +332,11 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 - **Mosaico** de tarjetas anchas (texto a la izquierda, dispositivo a la derecha) en 2 columnas en escritorio y horizontales compactas en móvil, con etiqueta honesta (Cliente / Producto propio / En desarrollo / Concepto / demo). Riplai (no sale en el mockup) usa el mismo patrón. Statum: tarjeta sin enlace. Conceptos: bloque propio dentro de la sección, con su aviso de «no comisionados».
 - **No** se incluye Fuera del Molde (sale en #29/#33; no es proyecto propio). Las fotos del mockup (coche, modelo) no se usan: solo capturas reales.
 - Contraste: 0 textos bajo AA a 390 y 1280. Test nuevo `tests/projects-page.test.mjs`.
+
+### Rama 10 `feat/home-signature-conectaplay` (desde feat/proyectos-lista-v2) — 28 nov 2026, 10:30 pm
+- «Una idea en acción» pasa al **recorrido de 3 etapas** de #74/#6: sección clara, texto y CTA a la izquierda; a la derecha tarjeta oscura «ConectaPlay / Recorrido» con «Etapa 01 / 03», pestañas `01 Descubrir · 02 Elegir · 03 Inscribirse` (patrón ARIA tabs, flechas de teclado), teléfono, pie con la etapa actual y flechas ‹ ›; debajo, segmentos, «Explorar el caso ↗» (al caso de ConectaPlay) y la leyenda.
+- **Cada etapa usa una pantalla real del onboarding público** de app.conectaplay.co (sin sesión): Descubrir = «Encuentra tu próximo partido», Elegir = «Reserva tu cupo en segundos», Inscribirse = «Llega y juega». Leyenda honesta: «Pantallas reales del onboarding público de ConectaPlay». **Nada del interior de la app** (requiere sesión) y nada de la UI inventada del mockup («Hola, Oscar», avatares, partidos demo). Se quita la frase del mockup «Visualización conceptual…».
+- Si faltara una pantalla real por etapa, la sección no se renderiza. Sin JS se ven las 3 etapas apiladas.
+- Pestañas «Jugadores / Propietarios» (#88): **no** (requieren capturas de propietario; pendiente de sesión de Oscar).
+- Contraste: 0 textos bajo AA (390 y 1280). Test nuevo `tests/signature.test.mjs`.
+- Nota de copy: los pasos (Descubrir/Elegir/Inscribirse) y sus descripciones son los de producción; las pantallas son de onboarding, así que ilustran cada etapa pero no son la pantalla exacta de esa función dentro de la app.

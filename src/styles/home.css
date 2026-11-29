@@ -694,3 +694,32 @@ a.mcard:hover .mlink svg { transform: translateX(3px); }
 .mc-h { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 0; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 700; letter-spacing: -.02em; color: #FBF6EE; }
 .mc-lead { margin: .75rem 0 1.5rem; max-width: 44rem; color: var(--muted-dark); }
 @media (prefers-reduced-motion: reduce) { .filter, .mlink svg { transition: none; } }
+
+/* ===== 05 «Una idea en acción»: ConectaPlay journey (mockups #74 desktop, #6 mobile) — feat/home-signature-conectaplay ===== */
+.sig-v2 { align-items: start; }
+@media (min-width: 960px) { .sig-v2 { grid-template-columns: 1fr minmax(0, 34rem); column-gap: clamp(2.5rem, 6vw, 6rem); } .sig-v2 .sig-copy { grid-row: 1 / span 2; align-self: center; } .sig-v2 .j-under { grid-column: 2; } }
+.journey { background: #151517; color: var(--ivory); border-radius: 1.25rem; overflow: hidden; box-shadow: 0 34px 70px -36px rgba(18,18,20,.6); }
+.j-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; border-bottom: 1px solid rgba(235,221,202,.1); font-size: .8125rem; }
+.j-brand { font-weight: 800; letter-spacing: -.01em; } .j-brand b { color: var(--orange); font-weight: 800; } .j-brand > span { font-weight: 600; font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-dark); }
+.j-count { font-size: .6875rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-dark); } .j-count b { color: var(--ivory); }
+.j-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid rgba(235,221,202,.1); }
+.j-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted-dark); font: inherit; font-size: .875rem; font-weight: 600; padding: .95rem .5rem; cursor: pointer; }
+.j-tabs button .n { font-size: .75rem; color: inherit; }
+.j-tabs button[aria-selected="true"] { color: #FBF6EE; border-bottom-color: var(--orange); }
+.j-tabs button[aria-selected="true"] .n { color: var(--orange); }
+.j-panel { padding: 1.5rem 1.25rem 0; display: grid; gap: 1.25rem; }
+.journey.is-js .j-panel[data-active="false"] { display: none; }
+.journey:not(.is-js) .j-panel + .j-panel { border-top: 1px solid rgba(235,221,202,.1); padding-top: 1.5rem; }
+.j-text h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.03em; color: #FBF6EE; }
+.j-text p { margin: .5rem 0 0; color: var(--muted-dark); font-size: .9375rem; line-height: 1.5; max-width: 26rem; }
+.j-phone { justify-self: center; width: min(15rem, 66%); aspect-ratio: 780 / 1300; overflow: hidden; border: .5rem solid #050506; border-bottom: 0; border-radius: 2rem 2rem 0 0; background: #050506; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+.j-phone img { display: block; width: 100%; height: auto; border-radius: 1.5rem 1.5rem 0 0; }
+.j-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.25rem; border-top: 1px solid rgba(235,221,202,.1); font-size: .875rem; font-weight: 600; }
+.j-now b { color: var(--orange); }
+.j-arrows { display: flex; gap: .5rem; }
+.j-arrows button { width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(235,221,202,.25); background: none; color: var(--ivory); cursor: pointer; }
+.j-arrows .j-next { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+.journey:not(.is-js) .j-foot { display: none; }
+.j-under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.j-dots { display: flex; gap: .35rem; } .j-dots i { width: 1.75rem; height: 3px; border-radius: 3px; background: rgba(18,18,20,.18); } .j-dots i.on { background: var(--orange-ink); width: 2.75rem; }
+.j-cap { flex: 1 0 100%; margin: 0; font-size: .75rem; letter-spacing: .04em; color: var(--muted-light); }

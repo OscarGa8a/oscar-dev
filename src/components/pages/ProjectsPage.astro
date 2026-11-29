@@ -1,7 +1,7 @@
 ---
 import type { Locale } from '../../i18n/index';
 import { projectsPage } from '../../i18n/pages';
-import { clientProjects, ownProducts, concepts, projectHref, conceptUrl } from '../../data/projects';
+import { clientProjects, ownProducts, concepts, projectHref, conceptUrl, inDevelopment, kindLabel } from '../../data/projects';
 import Heading from '../home/Heading.astro';
 import ProjectCard from '../home/ProjectCard.astro';
 import ConceptCard from './ConceptCard.astro';
@@ -40,6 +40,24 @@ const schema = [{
       <Heading n="02" eyebrow={t.own.eyebrow} a={t.own.h2a} b={t.own.h2b} id="own-title" />
       <p class="lead">{t.own.lead}</p>
       <div class="grid-cards two">{ownProducts.map((p) => <ProjectCard p={p} lang={lang} location="projects_own" sizes="(min-width:640px) 46vw, 92vw" />)}</div>
+      {inDevelopment.length > 0 && (
+        <div class="dev-list">
+          <h3 class="dev-h">{kindLabel['in-development'][lang]}</h3>
+          <ul class="grid-cards two" role="list">
+            {inDevelopment.map((d) => (
+              <li class="card dev" id={`proyecto-${d.slug}`}>
+                <div class="img dev-art" aria-hidden="true"><span>{d.title}</span></div>
+                <div class="body">
+                  <span class="type">{d.sector[lang]}</span>
+                  <h4>{d.title}</h4>
+                  <p>{d.note[lang]}</p>
+                  <span class="kind">{kindLabel['in-development'][lang]}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
   <section class="section surface-paper" id="conceptos" aria-labelledby="concepts-title">

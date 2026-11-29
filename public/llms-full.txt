@@ -1,7 +1,7 @@
 # OscarDev — Dossier completo: desarrollo web, tiendas online, reservas y software a medida
 
 ## Perfil
-OscarDev es la marca profesional de Oscar García, desarrollador web y de soluciones digitales en Villavicencio (Meta, Colombia). Desarrolla desde 2020. Entre octubre de 2020 y diciembre de 2025 fue Desarrollador Frontend & Mobile en Grupo Tecnológico CATO S.A.S.
+OscarDev es la marca profesional de Oscar García, desarrollador web y de soluciones digitales en Villavicencio (Meta, Colombia). Desarrolla desde 2020. Entre octubre de 2020 y diciembre de 2025 fue Desarrollador Frontend & Mobile en Grupo Tecnológico CATO S.A.S., donde participó en el frontend de Fuera del Molde.
 - **Marca**: OscarDev
 - **Ubicación**: Villavicencio, Meta, Colombia. Trabajo remoto en toda Colombia y con negocios latinos en EE. UU.
 - **Idiomas**: español e inglés
@@ -52,7 +52,7 @@ OscarDev es la marca profesional de Oscar García, desarrollador web y de soluci
 - **La Locura Bar** (Villavicencio). Caso: https://oscardev.co/proyectos/la-locura-bar/ · Sitio: https://lalocurabar.com.co/ . Web con carta, reservas por WhatsApp y ubicación para un bar con bolirana y fútbol.
 
 ### Productos propios
-- **ConectaPlay**. Caso: https://oscardev.co/proyectos/conectaplay/ · App: https://app.conectaplay.co/ . Plataforma para complejos deportivos: reservas en tiempo real, pagos y panel administrativo. Oscar es el desarrollador e hizo toda la programación; su hermano es socio del proyecto. Web app en Ionic + Angular que se usa sin descargar nada; aún no está en las tiendas de apps (se publicará cuando tenga usuarios recurrentes).
+- **ConectaPlay**. Caso: https://oscardev.co/proyectos/conectaplay/ · App: https://app.conectaplay.co/ . Plataforma para complejos deportivos: reservas en tiempo real, pagos y panel administrativo. Oscar es el desarrollador e hizo toda la programación; su hermano es socio del proyecto. Web app en Ionic + Angular con backend en NestJS y base de datos PostgreSQL, en servidores de Hetzner con despliegues gestionados con Coolify; se usa sin descargar nada; aún no está en las tiendas de apps (se publicará cuando tenga usuarios recurrentes).
 - **Riplai (beta)**. https://riplai.pages.dev/ . Atención por WhatsApp con IA y control humano: base de conocimiento, asistente, bandeja compartida y supervisión.
 
 ### Conceptos (no son clientes)

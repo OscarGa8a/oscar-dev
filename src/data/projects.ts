@@ -28,7 +28,10 @@ import cRomvet from '../assets/projects/c-romvet.jpg';
  * - Abogados Lobo: Oscar's site is abogadosbucaramanga.com. abogadoslobo.com is an old site made by the
  *   client himself → never linked or mentioned.
  * - Concepts are unsolicited design projects, never clients: always labelled «Concepto».
- * - Pley ↔ ConectaPlay: never publish both.
+ * - Pley ↔ ConectaPlay: never publish both. «Pley» was ConectaPlay's old name (Oscar, 28 nov 2026): only ConectaPlay is published, as live (not «en desarrollo»).
+ * - Covers of Óptica Alemania and Abogados Lobo (abogadosbucaramanga.com) re-captured from the live sites on 28 nov 2026 (authorised by Oscar).
+ * - Statum: «En desarrollo» (Oscar, 28 nov 2026). No capture, URL or description yet → text-only card, see inDevelopment.
+ * - Fuera del Molde is not a project of its own: Oscar worked on its frontend at Grupo Tecnológico CATO (see About).
  */
 export type ProjectKind = 'client' | 'own-product' | 'concept-demo' | 'in-development';
 type L = { es: string; en: string };
@@ -55,7 +58,7 @@ export interface PortfolioProject {
 export const kindLabel: Record<ProjectKind, L> = {
   client: { es: 'Cliente', en: 'Client' },
   'own-product': { es: 'Producto propio', en: 'Own product' },
-  'concept-demo': { es: 'Concepto', en: 'Concept' },
+  'concept-demo': { es: 'Concepto / demo', en: 'Concept / demo' },
   'in-development': { es: 'En desarrollo', en: 'In development' },
 };
 
@@ -145,6 +148,13 @@ export const projects: PortfolioProject[] = [
     badge: { es: 'Beta', en: 'Beta' },
     externalUrl: 'https://riplai.pages.dev/', published: true, displayOrder: 8,
   },
+];
+
+/** Projects Oscar confirmed but that are not live yet: text-only card, no invented description or capture. */
+export interface InDevelopment { slug: string; title: string; sector: L; note: L }
+export const inDevelopment: InDevelopment[] = [
+  { slug: 'statum', title: 'Statum', sector: { es: 'Gestión electoral', en: 'Electoral management' },
+    note: { es: 'Plataforma en desarrollo. Publicaré capturas y detalles cuando esté lista.', en: 'Platform in development. Screenshots and details will be published when it is ready.' } },
 ];
 
 export interface Concept { slug: string; title: string; sector: L; city: string; shows: L; cover: ImageMetadata }

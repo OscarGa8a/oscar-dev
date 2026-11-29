@@ -124,7 +124,7 @@ export const cases: Record<string, CaseEntry> = {
       description: 'Producto propio: reservas en tiempo real, pagos y panel administrativo para complejos deportivos. Cómo se construyó.',
       h1a: 'ConectaPlay:', h1b: 'nuestra plataforma para complejos deportivos',
       lead: 'Un producto propio. Yo soy el desarrollador e hice toda la programación: reservas, pagos y panel del administrador. Mi hermano es socio del proyecto.',
-      facts: [['Stack', 'Ionic + Angular · Astro'], ['Piloto', 'Villavicencio, Meta']],
+      facts: [['Stack', 'Ionic + Angular · NestJS · PostgreSQL'], ['Infraestructura', 'Hetzner + Coolify'], ['Piloto', 'Villavicencio, Meta']],
       context: 'ConectaPlay conecta a jugadores de fútbol (5v5, 7v7) y voleibol con canchas cercanas. Los jugadores encuentran partidos, se unen y pagan desde el celular; los dueños publican su cancha, sus precios y su disponibilidad.',
       challenge: 'En muchos complejos, las reservas, los pagos y la disponibilidad se manejan a mano, por WhatsApp o en un cuaderno: decenas de mensajes para armar un partido, cobros en efectivo, cruces de horario y canchas vacías sin aviso.',
       solution: [
@@ -135,6 +135,8 @@ export const cases: Record<string, CaseEntry> = {
       ],
       tech: [
         'App en Ionic + Angular que hoy se ofrece como web app en app.conectaplay.co: funciona en el navegador del celular, sin descargar nada.',
+        'Backend en NestJS con base de datos PostgreSQL.',
+        'Servidores en Hetzner, con despliegues gestionados con Coolify.',
         'Pagos integrados con Wompi.',
         'Landing en Astro (conectaplay.co), rápida e indexable.',
         'Se publicará en las tiendas de apps cuando tenga usuarios recurrentes: Play Store pide una prueba cerrada con 12 testers durante 14 días.',
@@ -147,7 +149,7 @@ export const cases: Record<string, CaseEntry> = {
       description: 'Our own product: real-time bookings, payments and an admin dashboard for sports complexes. How it was built.',
       h1a: 'ConectaPlay:', h1b: 'our sports facility booking platform',
       lead: 'Our own product. I’m the developer and wrote all of the code: bookings, payments and the owner dashboard. My brother is a partner in the project.',
-      facts: [['Stack', 'Ionic + Angular · Astro'], ['Pilot', 'Villavicencio, Colombia']],
+      facts: [['Stack', 'Ionic + Angular · NestJS · PostgreSQL'], ['Infrastructure', 'Hetzner + Coolify'], ['Pilot', 'Villavicencio, Colombia']],
       context: 'ConectaPlay connects football (5v5, 7v7) and volleyball players with nearby pitches. Players find games, join and pay from their phone; owners list their pitch, prices and availability.',
       challenge: 'Many sports complexes run bookings, payments and availability by hand, over WhatsApp or in a notebook: dozens of messages to set up a game, cash payments, double bookings and empty pitches.',
       solution: [
@@ -158,6 +160,8 @@ export const cases: Record<string, CaseEntry> = {
       ],
       tech: [
         'Built with Ionic + Angular and offered today as a web app at app.conectaplay.co: it runs in the phone browser, nothing to download.',
+        'NestJS backend with a PostgreSQL database.',
+        'Hosted on Hetzner servers, with deployments managed through Coolify.',
         'Payments integrated with Wompi.',
         'Astro landing page (conectaplay.co), fast and indexable.',
         'App store release will come once it has recurring users: Play Store requires a closed test with 12 testers for 14 days.',

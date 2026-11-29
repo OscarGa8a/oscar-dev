@@ -18,3 +18,11 @@ test('Óptica case: 5 real captures and accessible tabs', () => {
   for (const s of ['role="tablist"', 'role="tab"', 'role="tabpanel"', 'aria-selected', 'aria-controls', 'aria-labelledby', 'ArrowRight:', 'Home:', 'End:']) assert.ok(c.includes(s), s);
   assert.match(read('src/components/pages/CasePage.astro'), /slug === 'optica-alemania' \? <CaseOptica/);
 });
+
+test('Óptica tabs: phones get the real mobile capture of each page, not the laptop', () => {
+  const c = readFileSync(new URL('../src/components/pages/CaseOptica.astro', import.meta.url), 'utf8');
+  for (const k of ['inicio', 'nosotros', 'servicios', 'procedimientos', 'contacto']) assert.ok(c.includes(`optica-${k}-movil.jpg`), k);
+  assert.ok(c.includes('class="op-phone-shot"'));
+  const css = readFileSync(new URL('../src/styles/home.css', import.meta.url), 'utf8');
+  assert.match(css, /max-width: 767px\) \{\s*\.op-panel \.op-laptop \{ display: none; \}/);
+});

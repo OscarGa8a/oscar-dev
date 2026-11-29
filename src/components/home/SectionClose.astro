@@ -1,0 +1,6 @@
+---
+/* Closing line at the foot of a home section (mockup #5): small spaced caps, a hairline and a signature. Decorative. */
+interface Props { items: readonly string[] | string[] }
+const { items } = Astro.props;
+---
+<div class="sec-close" aria-hidden="true"><span>{items[0]}</span><i></i><span>{items[1]}</span></div>

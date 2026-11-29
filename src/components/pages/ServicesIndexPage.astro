@@ -1,41 +1,148 @@
 ---
+/* /servicios (rama 12, mockups #106/#60 hero, #85/#94 tabs, #72/#105/#18 close). Oscar approved 4 tabs (28 nov 2026)
+   that regroup the 6 published services; every service keeps its own page, title, description, canonical, hreflang
+   and sitemap entry, and each tab links to them. Hero art is generic UI drawn in CSS (no generated images). */
 import { Icon } from 'astro-icon/components';
 import type { Locale } from '../../i18n/index';
-import { services, servicesIndex, serviceUrl } from '../../i18n/services';
-import PageHero from './PageHero.astro';
+import { services, servicesIndex, serviceUrl, serviceGroups, servicesTabsCopy } from '../../i18n/services';
+import { getProject, projectHref } from '../../data/projects';
+import { whatsappUrl } from '../../config/site';
 import PageShell from './PageShell.astro';
+import DeviceShot from '../home/DeviceShot.astro';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = servicesIndex[lang];
+const k = servicesTabsCopy[lang];
 const site = 'https://oscardev.co';
 const schema = [{
   '@type': 'ItemList', name: t.title, url: new URL(Astro.url.pathname, site).href,
   itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s[lang].eyebrow, url: site + serviceUrl(s, lang) })),
 }];
 const pricingHref = lang === 'es' ? '/precios/' : '/en/pricing/';
+const byKey = Object.fromEntries(services.map((s) => [s.key, s]));
+const pad = (i: number) => String(i).padStart(2, '0');
+const groups = serviceGroups.map((g) => ({
+  ...g, copy: g[lang],
+  list: g.services.map((key) => byKey[key]),
+  extras: g.include.map(([key, i]) => byKey[key][lang].includes[i].t),
+  ex: getProject(g.example),
+}));
 ---
 <PageShell lang={lang} title={t.title} description={t.description} crumbs={[{ label: t.eyebrow }]} schema={schema}>
-  <PageHero lang={lang} eyebrow={t.eyebrow} h1a={t.h1a} h1b={t.h1b} lead={t.lead} crumbs={[{ href: lang === 'es' ? '/' : '/en/', label: lang === 'es' ? 'Inicio' : 'Home' }, { label: t.eyebrow }]} location="services_hero" />
-  <section class="section surface-paper" aria-label={t.eyebrow}>
-    <div class="wrap">
-      <ol class="svc-list">
-        {services.map((s, i) => (
-          <li class="svc-row">
-            <a href={serviceUrl(s, lang)}>
-              <span class="num" aria-hidden="true">0{i + 1}</span>
-              <h2 class="h3">{s[lang].eyebrow}</h2>
-              <p>{s[lang].card}</p>
-              <span class="round" aria-hidden="true"><Icon name="ph:arrow-right" /></span>
-            </a>
-          </li>
-        ))}
-      </ol>
+  <section class="sv-hero surface-dark" aria-labelledby="page-title">
+    <div class="wrap sv-hero-grid">
+      <div>
+        <nav class="crumbs" aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}>
+          <ol><li><a href={lang === 'es' ? '/' : '/en/'}>{lang === 'es' ? 'Inicio' : 'Home'}</a><Icon name="ph:caret-right" aria-hidden="true" /></li><li><span aria-current="page">{t.eyebrow}</span></li></ol>
+        </nav>
+        <p class="cn-eyebrow"><span class="num">01</span> / {t.eyebrow} / Oscar Dev</p>
+        <p class="sv-display">{k.display} <span class="accent">{k.displayAccent}</span></p>
+        <h1 id="page-title" class="sv-h1">{t.h1a} {t.h1b}</h1>
+        <p class="cn-lead">{t.lead}</p>
+        <div class="cn-ctas">
+          <a class="btn btn-orange" href="#soluciones">{k.explore}<Icon name="ph:arrow-down" aria-hidden="true" /></a>
+          <a class="btn btn-line" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-location="services_hero">{k.talk}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        </div>
+        <ul class="sv-chips">{groups.map((g) => <li><a href={`#sv-tab-${g.id}`} data-sv-jump={g.id}>{g.copy.tab}</a></li>)}</ul>
+      </div>
+      <div class="sv-art" aria-hidden="true">
+        <span class="sv-arc"></span>
+        <div class="sv-win"><i></i><i></i><i></i><b class="l1"></b><b class="l2"></b><b class="l3"></b><b class="btn"></b><span class="img"><Icon name="ph:mountains" /></span></div>
+        <div class="sv-tile cart"><Icon name="ph:shopping-cart-simple" /><b></b><b></b></div>
+        <div class="sv-tile grid"><i></i><i class="on"></i><i></i><i></i></div>
+        <div class="sv-tile tree"><Icon name="ph:tree-structure" /></div>
+        <div class="sv-tile code"><Icon name="ph:code" /></div>
+        <div class="sv-tile bars"><i></i><i></i><i></i><i class="on"></i></div>
+      </div>
     </div>
   </section>
-  <section class="section surface-dark" aria-label={t.pricingLink}>
-    <div class="wrap price-band">
-      <p>{t.price}</p>
-      <a class="btn btn-orange" href={pricingHref}>{t.pricingLink}<Icon name="ph:arrow-right" aria-hidden="true" /></a>
+
+  <section class="section surface-dark sv-tabs-sec" id="soluciones" aria-labelledby="sv-tabs-title">
+    <div class="wrap">
+      <div class="cn-two">
+        <div>
+          <p class="cn-eyebrow"><span class="num">02</span> / {k.eyebrow}</p>
+          <h2 class="h2" id="sv-tabs-title">{k.h2a} <span class="accent">{k.h2b}</span></h2>
+        </div>
+        <p class="cn-body sv-intro">{k.intro}</p>
+      </div>
+      <div class="sv-tabs" data-sv-tabs>
+        <div>
+          <p class="sv-list-label" id="sv-list-label">{k.listLabel}</p>
+          <div class="sv-tablist" role="tablist" aria-labelledby="sv-list-label" aria-orientation="vertical">
+            {groups.map((g, i) => (
+              <button type="button" role="tab" id={`sv-tab-${g.id}`} aria-controls={`sv-panel-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                <Icon name={g.icon} class="ic" aria-hidden="true" /><span class="lbl"><span class="n">{pad(i + 1)} /</span> {g.copy.tab}</span><Icon name="ph:arrow-up-right" class="go" aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        </div>
+        {groups.map((g, i) => (
+          <div class="sv-panel" role="tabpanel" id={`sv-panel-${g.id}`} aria-labelledby={`sv-tab-${g.id}`} tabindex="0">
+            <div class="sv-panel-head">
+              <p class="sv-panel-eyebrow">{pad(i + 1)} / {g.copy.tab}</p>
+              <h3 class="sv-panel-h">{g.copy.title}</h3>
+              <p class="sv-panel-desc">{g.copy.desc}</p>
+            </div>
+            <div class="sv-panel-shot" aria-hidden="true"><DeviceShot p={g.ex} lang={lang} sizes="(min-width:1024px) 22vw, 86vw" /></div>
+              <div class="sv-cols">
+                <div>
+                  <p class="sv-col-h">{k.build}</p>
+                  <ul class="sv-build">{g.list.map((s) => <li><a href={serviceUrl(s, lang)} data-event="service_link_click" data-event-location="services_tabs"><Icon name="ph:check" aria-hidden="true" /><span><b>{s[lang].eyebrow}</b><small>{s[lang].card}</small></span><Icon name="ph:arrow-right" class="go" aria-hidden="true" /></a></li>)}</ul>
+                </div>
+                <div>
+                  <p class="sv-col-h">{k.include}</p>
+                  <ul class="sv-inc">{g.extras.map((x) => <li><Icon name="ph:check" aria-hidden="true" />{x}</li>)}</ul>
+                </div>
+              </div>
+              <div class="sv-panel-ctas">
+                <a class="btn btn-orange" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-location={`services_tab_${g.id}`}>{k.cta}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+                <a class="sv-example" href={projectHref(g.ex, lang)} data-event="project_link_click" data-event-location={`services_tab_${g.id}`}><Icon name="ph:arrow-square-out" aria-hidden="true" />{k.example} {g.ex.title}</a>
+              </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-ivory sv-close" aria-labelledby="sv-close-title">
+    <div class="wrap sv-close-grid">
+      <div>
+        <h2 class="h2" id="sv-close-title">{k.closeA} <span class="accent">{k.closeB}</span></h2>
+        <p class="cn-body">{t.price}</p>
+      </div>
+      <div class="sv-close-ctas">
+        <a class="btn btn-ink" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-location="services_close">{k.cta}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        <a class="btn btn-line" href={pricingHref}>{t.pricingLink}<Icon name="ph:arrow-right" aria-hidden="true" /></a>
+      </div>
     </div>
   </section>
 </PageShell>
+
+<script>
+  // WAI-ARIA tabs (automatic activation). ↑/↓ and ←/→ move, Home/End jump. Hero chips open their tab.
+  // Without JS every panel stays visible, so all 6 service links are always reachable.
+  document.querySelectorAll<HTMLElement>('[data-sv-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+    let idx = 0;
+    const select = (i: number, focus = false) => {
+      idx = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => { const on = k === idx; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
+      if (focus) tabs[idx].focus();
+    };
+    root.classList.add('is-js');
+    const fromHash = tabs.findIndex((t) => `#${t.id}` === location.hash);
+    select(fromHash > -1 ? fromHash : 0);
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => select(k));
+      t.addEventListener('keydown', (e) => {
+        const map: Record<string, number> = { ArrowDown: idx + 1, ArrowRight: idx + 1, ArrowUp: idx - 1, ArrowLeft: idx - 1, Home: 0, End: tabs.length - 1 };
+        if (e.key in map) { e.preventDefault(); select(map[e.key], true); }
+      });
+    });
+    document.querySelectorAll<HTMLAnchorElement>('[data-sv-jump]').forEach((a) => a.addEventListener('click', () => {
+      const k = tabs.findIndex((t) => t.id === `sv-tab-${a.dataset.svJump}`); if (k > -1) select(k);
+    }));
+  });
+</script>

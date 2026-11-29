@@ -4,29 +4,39 @@ import type { Locale } from '../../i18n/index';
 import { homeCopy } from '../../i18n/home';
 import Heading from './Heading.astro';
 import { services, serviceUrl } from '../../i18n/services';
+import { whatsappUrl } from '../../config/site';
 const map: Record<string, string> = { 'sitios-web': 'pymes', 'tiendas-online': 'tiendas', aplicaciones: 'apps', plataformas: 'software' };
 const hrefFor = (id: string) => serviceUrl(services.find((s) => s.key === map[id])!, lang);
 const { lang } = Astro.props as { lang: Locale };
 const c = homeCopy[lang].services;
+// Row title split as in mockups #71/#101: plain part + serif-italic accent with a closing period.
+const split = (t: string, a: string) => (t.endsWith(a) ? [t.slice(0, -a.length).trim(), a] : [t, '']);
 ---
-<section class="section surface-paper" id="servicios" aria-labelledby="svc-title" style="padding-top:clamp(2rem,4vw,3rem)">
+<section class="section surface-dark svc-dark" id="servicios" aria-labelledby="svc-title">
+  <span class="rings r-svc" aria-hidden="true"></span>
   <div class="wrap">
     <div class="svc-head">
-      <div><Heading n="04" eyebrow={c.eyebrow} a={c.h2a} b={c.h2b} id="svc-title" /><p class="lead" style="margin:1.5rem 0 0">{c.intro}</p></div>
-      <p class="meta-side" aria-hidden="true">{c.meta.map((m) => <span>{m}</span>)}</p>
+      <div><Heading n="04" eyebrow={c.eyebrow} a={c.h2a} b={c.h2b} id="svc-title" /></div>
+      <p class="svc-intro">{c.intro}</p>
     </div>
     <ol class="svc-list">
-      {c.items.map((s, i) => (
+      {c.items.map((s, i) => {
+        const [plain, acc] = split(s.title, s.accent);
+        return (
         <li class="svc-row" id={`servicio-${s.id}`}>
           <a href={hrefFor(s.id)} data-event="service_click" data-event-location={`services_${s.id}`}>
-            <span class="num" aria-hidden="true">0{i + 1}</span>
-            <h3>{s.title}</h3>
-            <p>{s.desc}</p>
+            <span class="num" aria-hidden="true">0{i + 1} /</span>
+            <h3>{plain} {acc && <span class="accent">{acc}.</span>}</h3>
+            <span class="txt"><span class="d">{s.desc}</span><span class="tag">{s.tag}</span></span>
             <span class="round" aria-hidden="true"><Icon name="ph:arrow-up-right" /></span>
-            
           </a>
         </li>
-      ))}
+        );
+      })}
     </ol>
+    <div class="svc-foot">
+      <span class="sig" aria-hidden="true">{c.close}</span>
+      <a href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-location="services_footer">{c.closeCta}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+    </div>
   </div>
 </section>

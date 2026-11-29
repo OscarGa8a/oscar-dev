@@ -1,0 +1,182 @@
+---
+/* Rama 16: the remaining cases (Abogados Lobo, Duarte's, Upsteppers, La Locura) with the pattern of cases 13/14 (no own
+   mockup; brief §3.5 «Otros casos»): 01 hero → 02 punto de partida → 03 solución → 04 trabajo en acción → 05 cómo está hecha →
+   06 siguiente proyecto. Every sentence comes from the published case (src/data/cases.ts); the H1 is the published one.
+   Screens: real, unedited captures of each live site (src/data/caseScreens.ts). No metrics. */
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import type { Locale } from '../../i18n/index';
+import { cases, caseLabels } from '../../data/cases';
+import { caseScreens } from '../../data/caseScreens';
+import { getProject, kindLabel, projectsIndexUrl, projectHref } from '../../data/projects';
+import { whatsappUrl } from '../../config/site';
+import PageShell from './PageShell.astro';
+import DeviceShot from '../home/DeviceShot.astro';
+interface Props { lang: Locale; slug: string; ogImage?: string; ogImageAlt?: string }
+const { lang, slug, ogImage, ogImageAlt } = Astro.props;
+const c = cases[slug][lang];
+const s = caseScreens[slug];
+const p = getProject(slug);
+const L = caseLabels[lang];
+const next = getProject(s.next);
+const es = lang === 'es';
+const site = 'https://oscardev.co';
+const crumbs = [{ href: projectsIndexUrl(lang), label: L.crumbs }, { label: p.title }];
+const pad = (i: number) => String(i).padStart(2, '0');
+const total = pad(s.pages.length);
+const facts: [string, string][] = [[L.kind, kindLabel[p.kind][lang]], [L.type, p.type[lang]], [L.sector, p.sector[lang]], ...(p.city?.[lang] ? [[L.city, p.city[lang]] as [string, string]] : []), ...c.facts];
+const T = es
+  ? { cs: 'Caso de estudio', explore: 'Explorar el caso', start: ['El punto de partida', 'Lo que había que', 'resolver.'], sol: ['La solución', 'Cómo se', 'resolvió.'], work: ['El trabajo en acción', 'Así se ve', 'en línea.'], workBody: `Recorre el sitio tal como está publicado en ${s.site}.`, tabs: 'Páginas del sitio', prev: 'Página anterior', nextP: 'Página siguiente', caption: `Capturas reales de ${s.site} (28 nov 2026).`, tech: ['Cómo está hecha', 'La tecnología', 'detrás.'], next: ['Siguiente proyecto', 'Las buenas ideas no terminan', 'aquí.'], nextLabel: 'Siguiente caso', open: 'Explorar proyecto', yoursE: 'Tu proyecto puede ser el siguiente', yoursA: 'El siguiente puede ser', yoursB: 'el tuyo.' }
+  : { cs: 'Case study', explore: 'Explore the case', start: ['The starting point', 'What needed', 'solving.'], sol: ['The solution', 'How it was', 'solved.'], work: ['The work in action', 'How it looks', 'live.'], workBody: `Browse the site as it is published at ${s.site}.`, tabs: 'Site pages', prev: 'Previous page', nextP: 'Next page', caption: `Real screenshots of ${s.site} (28 Nov 2026).`, tech: ['How it’s built', 'The technology', 'behind it.'], next: ['Next project', 'Good ideas don’t end', 'here.'], nextLabel: 'Next case', open: 'Explore project', yoursE: 'Your project could be next', yoursA: 'The next one could be', yoursB: 'yours.' };
+const schema = [{
+  '@type': 'CreativeWork', '@id': new URL(Astro.url.pathname, site).href + '#case',
+  name: p.title, headline: `${c.h1a} ${c.h1b}`, description: c.description, inLanguage: es ? 'es' : 'en',
+  url: new URL(Astro.url.pathname, site).href, creator: { '@id': `${site}/#person` }, ...(p.externalUrl ? { about: { '@type': 'WebSite', name: p.title, url: p.externalUrl } } : {}),
+}];
+---
+<PageShell lang={lang} title={c.title} description={c.description} crumbs={crumbs} schema={schema} ogImage={ogImage} ogImageAlt={ogImageAlt}>
+  <section class="cn-hero op-hero surface-dark" aria-labelledby="page-title">
+    <div class="wrap cn-hero-grid">
+      <div class="cn-hero-copy">
+        <nav class="crumbs" aria-label={es ? 'Ruta de navegación' : 'Breadcrumb'}>
+          <ol><li><a href={es ? '/' : '/en/'}>{es ? 'Inicio' : 'Home'}</a><Icon name="ph:caret-right" aria-hidden="true" /></li><li><a href={projectsIndexUrl(lang)}>{L.crumbs}</a><Icon name="ph:caret-right" aria-hidden="true" /></li><li><span aria-current="page">{p.title}</span></li></ol>
+        </nav>
+        {p.logo && <p class="cv-logo"><Image src={p.logo.src} alt={p.logo.alt} width={p.logo.src.width} height={p.logo.src.height} loading="eager" /></p>}
+        <p class="cn-eyebrow"><span class="num">01</span> / {T.cs}</p>
+        <h1 id="page-title" class="cn-h1 cv-h1">{c.h1a} <span class="accent">{c.h1b}</span></h1>
+        <p class="cn-lead">{c.lead}</p>
+        <dl class="cn-facts cv-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <div class="cn-ctas">
+          <a class="btn btn-orange" href="#punto-de-partida">{T.explore}<Icon name="ph:arrow-down" aria-hidden="true" /></a>
+          {p.externalUrl && <a class="btn btn-line" href={p.externalUrl} target="_blank" rel="noopener noreferrer" data-event="project_visit_click" data-event-location="case_hero">{L.visit}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>}
+        </div>
+      </div>
+      <div class="op-hero-devices">
+        <div class="op-laptop"><div class="screen"><Image src={s.pages[0].src} alt={s.pages[0].alt[lang]} widths={[480, 720, 960, 1280]} sizes="(min-width:960px) 44vw, 92vw" loading="eager" fetchpriority="high" /></div><div class="base" aria-hidden="true"></div></div>
+        <div class="op-phone" aria-hidden="true"><Image src={s.mobile} alt="" widths={[200, 320]} sizes="(min-width:960px) 10rem, 28vw" loading="eager" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-paper cn-start" id="punto-de-partida" aria-labelledby="cv-start-title">
+    <div class="wrap">
+      <p class="cn-eyebrow"><span class="num">02</span> / {T.start[0]}</p>
+      <h2 class="h2" id="cv-start-title">{T.start[1]} <span class="accent">{T.start[2]}</span></h2>
+      <div class="cn-two" style="margin-top:2rem">
+        <div><p class="cn-tag">{L.context}</p><p class="cn-body">{c.context}</p></div>
+        <div><p class="cn-tag">{L.challenge}</p><p class="cn-body">{c.challenge}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-dark" aria-labelledby="cv-sol-title">
+    <div class="wrap">
+      <p class="cn-eyebrow"><span class="num">03</span> / {T.sol[0]}</p>
+      <h2 class="h2" id="cv-sol-title">{T.sol[1]} <span class="accent">{T.sol[2]}</span></h2>
+      <ol class="cn-points cv-points">{c.solution.map((x, i) => <li><span class="n">{pad(i + 1)}</span><p>{x}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section surface-ivory op-work" aria-labelledby="cv-work-title">
+    <div class="wrap">
+      <div class="cn-two">
+        <div>
+          <p class="cn-eyebrow"><span class="num">04</span> / {T.work[0]}</p>
+          <h2 class="h2" id="cv-work-title">{T.work[1]} <span class="accent">{T.work[2]}</span></h2>
+        </div>
+        <p class="cn-body">{T.workBody}</p>
+      </div>
+      {s.pages.length > 1 ? (
+        <div class="op-tabs" data-op-tabs>
+          <div class="op-tablist" role="tablist" aria-label={T.tabs}>
+            {s.pages.map((pg, i) => <button type="button" role="tab" id={`op-tab-${pg.key}`} aria-controls={`op-panel-${pg.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span class="n">{pad(i + 1)}</span>{pg.label[lang]}</button>)}
+          </div>
+          {s.pages.map((pg, i) => (
+            <div class="op-panel" role="tabpanel" id={`op-panel-${pg.key}`} aria-labelledby={`op-tab-${pg.key}`} tabindex="0">
+              <div class="op-laptop"><div class="screen"><Image src={pg.src} alt={pg.alt[lang]} widths={[480, 720, 960, 1280]} sizes="(min-width:1024px) 52rem, 92vw" loading="lazy" /></div><div class="base" aria-hidden="true"></div></div>
+              <p class="op-desc"><span class="n">{pad(i + 1)} / {total}</span> {pg.label[lang]}</p>
+            </div>
+          ))}
+          <div class="op-nav">
+            <button type="button" class="op-arrow" data-op-prev aria-label={T.prev}><Icon name="ph:arrow-left" aria-hidden="true" /></button>
+            <span class="op-count" aria-hidden="true"><b data-op-current>01</b> / {total}</span>
+            <button type="button" class="op-arrow" data-op-next aria-label={T.nextP}><Icon name="ph:arrow-right" aria-hidden="true" /></button>
+          </div>
+        </div>
+      ) : (
+        <div class="cv-single">
+          <div class="op-laptop"><div class="screen"><Image src={s.pages[0].src} alt={s.pages[0].alt[lang]} widths={[480, 720, 960, 1280]} sizes="(min-width:1024px) 52rem, 92vw" loading="lazy" /></div><div class="base" aria-hidden="true"></div></div>
+          <div class="op-phone cv-phone"><Image src={s.mobile} alt={es ? `Versión móvil de ${s.site}` : `Mobile version of ${s.site}`} widths={[200, 320]} sizes="10rem" loading="lazy" /></div>
+        </div>
+      )}
+      <p class="cn-caption">{T.caption}</p>
+    </div>
+  </section>
+
+  <section class="section surface-dark cn-tech" aria-labelledby="cv-tech-title">
+    <div class="wrap cn-two">
+      <div>
+        <p class="cn-eyebrow"><span class="num">05</span> / {T.tech[0]}</p>
+        <h2 class="h2" id="cv-tech-title">{T.tech[1]} <span class="accent">{T.tech[2]}</span></h2>
+        <p class="cn-result">{c.result}</p>
+        {c.extra && <p class="cn-note">{c.extra}</p>}
+      </div>
+      <ul class="cn-stack cv-stack">{c.tech.map((x) => <li><Icon name="ph:check" aria-hidden="true" /><p>{x}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section surface-paper cn-next" aria-labelledby="cn-next-title">
+    <div class="wrap">
+      <p class="cn-eyebrow"><span class="num">06</span> / {T.next[0]}</p>
+      <div class="cn-next-grid">
+        <div>
+          <h2 class="h2" id="cn-next-title">{T.next[1]} <span class="accent">{T.next[2]}</span></h2>
+          <p class="cn-tag" style="margin-top:2rem">{T.nextLabel}</p>
+          {next.logo && <p class="cn-logo"><Image src={next.logo.src} alt={next.logo.alt} width={next.logo.src.width} height={next.logo.src.height} loading="lazy" /></p>}
+          <h3 class="cn-next-name">{next.title}</h3>
+          <p class="cn-body">{next.type[lang]} · {next.sector[lang]}</p>
+          <a class="text-link" href={projectHref(next, lang)} data-event="project_link_click" data-event-location="case_next">{T.open}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        </div>
+        <a class="cn-next-shot" href={projectHref(next, lang)} tabindex="-1" aria-hidden="true"><DeviceShot p={next} lang={lang} /></a>
+      </div>
+      <div class="cn-yours">
+        <div>
+          <p class="cn-tag">{T.yoursE}</p>
+          <p class="cn-yours-h">{T.yoursA} <span class="accent">{T.yoursB}</span></p>
+          <p>{c.cta.q}</p>
+        </div>
+        <div class="cn-yours-ctas">
+          <a class="btn btn-ink" href={c.cta.href} data-event="case_cta_click" data-event-location="case_next">{c.cta.label}<Icon name="ph:arrow-right" aria-hidden="true" /></a>
+          <a class="btn btn-line" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-location="case_next"><Icon name="ph:whatsapp-logo" aria-hidden="true" />WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</PageShell>
+
+<script>
+  // Same WAI-ARIA tabs as the Óptica case: ←/→/↑/↓, Home/End, prev/next arrows; without JS every page stays visible.
+  document.querySelectorAll<HTMLElement>('[data-op-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+    const cur = root.querySelector<HTMLElement>('[data-op-current]');
+    let idx = 0;
+    const select = (i: number, focus = false) => {
+      idx = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => { const on = k === idx; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
+      if (cur) cur.textContent = String(idx + 1).padStart(2, '0');
+      if (focus) tabs[idx].focus();
+    };
+    root.classList.add('is-js');
+    select(0);
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => select(k));
+      t.addEventListener('keydown', (e) => {
+        const map: Record<string, number> = { ArrowRight: idx + 1, ArrowDown: idx + 1, ArrowLeft: idx - 1, ArrowUp: idx - 1, Home: 0, End: tabs.length - 1 };
+        if (e.key in map) { e.preventDefault(); select(map[e.key], true); }
+      });
+    });
+    root.querySelector('[data-op-prev]')?.addEventListener('click', () => select(idx - 1));
+    root.querySelector('[data-op-next]')?.addEventListener('click', () => select(idx + 1));
+  });
+</script>

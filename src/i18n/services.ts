@@ -345,3 +345,52 @@ export const contactPage = {
     ],
   },
 } as const;
+
+/**
+ * /servicios tabs (mockups #85 desktop, #94/#27/#30/#48 mobile; Oscar approved 4 tabs on 28 nov 2026).
+ * Groups only regroup the 6 published services (each keeps its own URL and SEO); nothing new is offered.
+ * «include» picks existing items from those services: [serviceKey, index in its `includes`].
+ */
+export interface ServiceGroup {
+  id: string; icon: string; services: string[]; include: [string, number][]; example: string;
+  es: { tab: string; title: string; desc: string }; en: { tab: string; title: string; desc: string };
+}
+export const serviceGroups: ServiceGroup[] = [
+  {
+    id: 'sitios-web', icon: 'ph:browser', services: ['landing', 'pymes'], include: [['landing', 0], ['pymes', 0], ['pymes', 2], ['landing', 3]], example: 'optica-alemania',
+    es: { tab: 'Sitios web', title: 'Tu negocio merece una presencia digital que trabaje por él.', desc: 'Diseño, claridad y contenido para presentar lo que haces, generar confianza y facilitar el contacto con tus clientes.' },
+    en: { tab: 'Websites', title: 'Your business deserves an online presence that works for it.', desc: 'Design, clarity and content to present what you do, build trust and make it easy for customers to reach you.' },
+  },
+  {
+    id: 'tiendas', icon: 'ph:shopping-cart-simple', services: ['tiendas'], include: [['tiendas', 0], ['tiendas', 1], ['tiendas', 2], ['tiendas', 3]], example: 'upsteppers',
+    es: { tab: 'Tiendas', title: 'Una tienda que se adapta a cómo vendes hoy.', desc: 'Catálogo claro, carrito y un cierre de compra a tu medida: pedido por WhatsApp con transferencia, o pagos en línea cuando tu operación lo necesita.' },
+    en: { tab: 'Stores', title: 'A store that matches how you sell today.', desc: 'A clear catalog, a cart and a checkout that fits: orders via WhatsApp, or online payments when your business needs them.' },
+  },
+  {
+    id: 'apps', icon: 'ph:device-mobile', services: ['apps'], include: [['apps', 0], ['apps', 1], ['apps', 2], ['apps', 3]], example: 'conectaplay',
+    es: { tab: 'Apps', title: 'Una app pensada desde el problema de tu negocio.', desc: 'Apps multiplataforma para iOS, Android y web desde un mismo código, con panel administrativo.' },
+    en: { tab: 'Apps', title: 'An app scoped around your business problem.', desc: 'Cross-platform apps for iOS, Android and the web from one codebase, with an admin dashboard.' },
+  },
+  {
+    id: 'plataformas', icon: 'ph:stack', services: ['reservas', 'software'], include: [['reservas', 0], ['reservas', 1], ['software', 0], ['software', 3]], example: 'conectaplay',
+    es: { tab: 'Plataformas', title: 'Tu operación, ordenada en un solo sistema.', desc: 'Reservas, pagos, usuarios y procesos que hoy viven en Excel, cuadernos o WhatsApp, en una plataforma que se ajusta a cómo trabaja tu equipo.' },
+    en: { tab: 'Platforms', title: 'Your operations, organized in one system.', desc: 'Bookings, payments, users and processes that live in spreadsheets, notebooks or chats, in a platform that fits how your team works.' },
+  },
+];
+
+export const servicesTabsCopy = {
+  es: {
+    display: 'Soluciones digitales para', displayAccent: 'problemas reales.', explore: 'Explorar servicios', talk: 'Hablemos de tu idea',
+    eyebrow: 'Explora cada solución', h2a: 'Cada necesidad merece', h2b: 'su propia solución.',
+    intro: 'Descubre cómo convertir una necesidad de tu negocio en una herramienta digital útil, diseñada a tu medida.',
+    listLabel: 'Nuestros servicios', build: '¿Qué podemos construir?', include: 'También puede incluir', cta: 'Hablemos de tu proyecto', example: 'Ver ejemplo:',
+    closeA: 'No necesitas tenerlo todo resuelto', closeB: 'para empezar.',
+  },
+  en: {
+    display: 'Digital solutions for', displayAccent: 'real problems.', explore: 'Explore services', talk: 'Let’s talk about your idea',
+    eyebrow: 'Explore each solution', h2a: 'Every need deserves', h2b: 'its own solution.',
+    intro: 'See how a need in your business can become a useful digital tool, designed around you.',
+    listLabel: 'Our services', build: 'What can we build?', include: 'It can also include', cta: 'Let’s talk about your project', example: 'See example:',
+    closeA: 'You don’t need to have it all figured out', closeB: 'to get started.',
+  },
+} as const;

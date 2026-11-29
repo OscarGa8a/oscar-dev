@@ -1,11 +1,22 @@
 import type { ImageMetadata } from 'astro';
 import type { Locale } from '../i18n/index';
-import conectaplay from '../assets/projects/conectaplay.png';
+import conectaplay from '../assets/projects/conectaplay-app.jpg';
+import cpOnb1 from '../assets/projects/conectaplay-onboarding-1.jpg';
+import cpDetail1 from '../assets/projects/conectaplay-detalle-1.jpg';
+import cpDetail2 from '../assets/projects/conectaplay-detalle-2.jpg';
+// Owner panel (test account «Owner User», approved by Oscar 28 nov 2026). Only the mouse pointer was covered; nothing else edited.
+// Not used on purpose: propietario_ganancias, propietario_perfil, propietario_partidos_proximos.
+import cpOwnLugares from '../assets/projects/conectaplay-owner-lugares.jpg';
+import cpOwnEspacios from '../assets/projects/conectaplay-owner-espacios.jpg';
+import cpOwnEspacio from '../assets/projects/conectaplay-owner-espacio-detalle.jpg';
+import cpOwnHistorial from '../assets/projects/conectaplay-owner-historial.jpg';
 import upsteppers from '../assets/projects/upsteppers.png';
 import lalocura from '../assets/projects/lalocura.png';
 import optica from '../assets/projects/optica-alemania.jpg';
 import abogados from '../assets/projects/abogados-lobo.jpg';
 import duartes from '../assets/projects/duartes.jpg';
+// Real logo downloaded unchanged from https://duartesautodetailing.com/images/logo.png (28 nov 2026), unchanged.
+import duartesLogo from '../assets/projects/duartes-logo.png';
 import riplai from '../assets/projects/riplai.jpg';
 import cLaventanilla from '../assets/projects/c-laventanilla.jpg';
 import cClavelatina from '../assets/projects/c-clavelatina.jpg';
@@ -28,7 +39,12 @@ import cRomvet from '../assets/projects/c-romvet.jpg';
  * - Abogados Lobo: Oscar's site is abogadosbucaramanga.com. abogadoslobo.com is an old site made by the
  *   client himself → never linked or mentioned.
  * - Concepts are unsolicited design projects, never clients: always labelled «Concepto».
- * - Pley ↔ ConectaPlay: never publish both.
+ * - Pley ↔ ConectaPlay: never publish both. «Pley» was ConectaPlay's old name (Oscar, 28 nov 2026): only ConectaPlay is published, as live (not «en desarrollo»).
+ * - Covers of Óptica Alemania and Abogados Lobo (abogadosbucaramanga.com) re-captured from the live sites on 28 nov 2026 (authorised by Oscar).
+ * - Statum: own product «En desarrollo», no link (Oscar, 28 nov 2026). No capture, URL or description yet → text-only card, see inDevelopment.
+ * - ConectaPlay cover: real app screens (onboarding + match detail captured by Oscar with his player account, 28 nov 2026).
+ *   Never use the wallet or profile screens (balance, payments, email). No owner panel exists in the captures.
+ * - Fuera del Molde is not a project of its own: Oscar worked on its frontend at Grupo Tecnológico CATO (see About).
  */
 export type ProjectKind = 'client' | 'own-product' | 'concept-demo' | 'in-development';
 type L = { es: string; en: string };
@@ -52,12 +68,20 @@ export interface PortfolioProject {
   heroPreview?: boolean;
   /** false → the case page keeps the default /og-image.png (the cover is not suitable as a social card). Default: true. */
   ogFromCover?: boolean;
+  /** Real phone screens (public part of the app). When present, device cards show phones instead of a laptop. */
+  phoneShots?: { src: ImageMetadata; alt: L }[];
+  /** One real screen per stage of the home journey «Una idea en acción» (index into phoneShots). */
+  journey?: number[];
+  /** Real owner-panel screens (case study «Así se vive», Propietarios tab). */
+  ownerShots?: { src: ImageMetadata; alt: L }[];
+  /** Client's real logo (downloaded unchanged from its site). Shown on a dark chip where the project is presented. */
+  logo?: { src: ImageMetadata; alt: string };
 }
 
 export const kindLabel: Record<ProjectKind, L> = {
   client: { es: 'Cliente', en: 'Client' },
   'own-product': { es: 'Producto propio', en: 'Own product' },
-  'concept-demo': { es: 'Concepto', en: 'Concept' },
+  'concept-demo': { es: 'Concepto / demo', en: 'Concept / demo' },
   'in-development': { es: 'En desarrollo', en: 'In development' },
 };
 
@@ -95,7 +119,21 @@ export const projects: PortfolioProject[] = [
       en: 'Our own product: real-time bookings, payments and an admin dashboard for sports complexes.',
     },
     cover: conectaplay,
-    coverAlt: { es: 'Pantalla de ConectaPlay «Encuentra tu próximo partido» con mapa de canchas', en: 'ConectaPlay “Find your next match” screen with a map of pitches' },
+    coverAlt: { es: 'Pantallas reales de la app ConectaPlay: onboarding «Encuentra tu próximo partido» y el detalle de un partido con cancha, precio, fecha, cupos, mapa y política de cancelación', en: 'Real ConectaPlay app screens: the “Find your next match” onboarding and a match detail with pitch, price, date, spots, map and cancellation policy' },
+    // Oscar (28 nov 2026, 10:20 pm): the match detail is ConectaPlay's main screen. Real captures from his player account.
+    phoneShots: [
+      { src: cpDetail1, alt: { es: 'ConectaPlay: detalle de un partido de fútbol 9 con foto de la cancha, precio por jugador, fecha y cupos (4 de 18)', en: 'ConectaPlay: 9-a-side match detail with pitch photo, price per player, date and spots (4 of 18)' } },
+      { src: cpDetail2, alt: { es: 'ConectaPlay: mapa de la cancha, organizador verificado y política de cancelación del partido', en: 'ConectaPlay: pitch map, verified organizer and the match cancellation policy' } },
+      { src: cpOnb1, alt: { es: 'ConectaPlay: onboarding «Encuentra tu próximo partido»', en: 'ConectaPlay onboarding: “Find your next match”' } },
+    ],
+    // Descubrir = onboarding · Elegir = match detail · Inscribirse = detail 2 (cancellation policy, organizer).
+    journey: [2, 0, 1],
+    ownerShots: [
+      { src: cpOwnLugares, alt: { es: 'Panel de propietario de ConectaPlay: «Mis lugares» con la Cancha Sintetica Tiro Libre, sus espacios y partidos de hoy', en: 'ConectaPlay owner panel: “My places” with the Cancha Sintetica Tiro Libre venue, its spaces and today’s games' } },
+      { src: cpOwnEspacios, alt: { es: 'Panel de propietario: «Mis espacios» con filtros por deporte y el espacio Futbol 9 activo, sus amenidades y precio por hora', en: 'Owner panel: “My spaces” with sport filters and the active 9-a-side space, its amenities and hourly price' } },
+      { src: cpOwnEspacio, alt: { es: 'Panel de propietario: «Mi espacio» Futbol 9 con la tarifa de $160.000 por hora, el estimado de $8.889 por jugador y el botón «Crear partido»', en: 'Owner panel: “My space” 9-a-side with the COP 160,000 hourly rate, the COP 8,889 estimate per player and the “Create game” button' } },
+      { src: cpOwnHistorial, alt: { es: 'Panel de propietario: historial de partidos de noviembre de 2026 con su estado, jugadores inscritos y total de los inscritos', en: 'Owner panel: November 2026 game history with status, players signed up and the total from sign-ups' } },
+    ],
     hasCase: true, externalUrl: 'https://app.conectaplay.co/', published: true, displayOrder: 3, heroPreview: true,
     // The only real capture available is an almost empty map screen: keep the default social card until there are better ones.
     ogFromCover: false,
@@ -111,6 +149,7 @@ export const projects: PortfolioProject[] = [
     cover: duartes,
     coverAlt: { es: 'Inicio del sitio de Duarte’s Auto Detailing: «Diamond-Level Mobile Detailing Across the Bay Area»', en: 'Duarte’s Auto Detailing homepage: “Diamond-Level Mobile Detailing Across the Bay Area”' },
     hasCase: true, externalUrl: 'https://duartesautodetailing.com/', published: true, displayOrder: 4,
+    logo: { src: duartesLogo, alt: 'Duarte’s Auto Detailing' },
   },
   {
     slug: 'upsteppers', title: 'Upsteppers', kind: 'client',
@@ -149,6 +188,14 @@ export const projects: PortfolioProject[] = [
     badge: { es: 'Beta', en: 'Beta' },
     externalUrl: 'https://riplai.pages.dev/', published: true, displayOrder: 8,
   },
+];
+
+/** Projects Oscar confirmed but that are not live yet: text-only card, no invented description or capture. */
+export interface InDevelopment { slug: string; title: string; sector: L; note: L }
+export const inDevelopment: InDevelopment[] = [
+  // Oscar (28 nov 2026, 9:35 pm): own product, in development, no public link. The sector shown in the mockups is not confirmed → not published.
+  { slug: 'statum', title: 'Statum', sector: { es: 'Producto propio', en: 'Own product' },
+    note: { es: 'Producto propio en desarrollo. Publicaré capturas y detalles cuando esté listo.', en: 'Own product in development. Screenshots and details will be published when it is ready.' } },
 ];
 
 export interface Concept { slug: string; title: string; sector: L; city: string; shows: L; cover: ImageMetadata }

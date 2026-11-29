@@ -1,0 +1,23 @@
+---
+/* Wide mosaic card for /proyectos (mockups #29/#33 desktop, #28 mobile): kind badge, title, description and link
+   on the left; the real capture inside a device frame on the right. Kind labels stay honest (Cliente / Producto propio). */
+import { Icon } from 'astro-icon/components';
+import type { Locale } from '../../i18n/index';
+import { type PortfolioProject, projectHref, isExternal, kindLabel } from '../../data/projects';
+import DeviceShot from '../home/DeviceShot.astro';
+interface Props { p: PortfolioProject; lang: Locale; cats: string; openLabel: string; visitLabel: string }
+const { p, lang, cats, openLabel, visitLabel } = Astro.props;
+const ext = isExternal(p);
+---
+<li class="mosaic-item" data-cats={cats} id={`proyecto-${p.slug}`}>
+  <a class="mcard" href={projectHref(p, lang)} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})} data-event="project_link_click" data-event-location="projects_mosaic">
+    <div class="mtext">
+      <span class={`badge k-${p.kind}`}>{kindLabel[p.kind][lang]}</span>
+      <h3>{p.title}</h3>
+      <span class="mtype">{p.type[lang]} · {p.sector[lang]}</span>
+      <p>{p.description[lang]}</p>
+      <span class="mlink">{ext ? visitLabel : openLabel}<Icon name={ext ? 'ph:arrow-up-right' : 'ph:arrow-right'} aria-hidden="true" /></span>
+    </div>
+    <DeviceShot p={p} lang={lang} sizes="(min-width:1024px) 22vw, (min-width:560px) 40vw, 80vw" />
+  </a>
+</li>

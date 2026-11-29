@@ -3,10 +3,10 @@ import { Icon } from 'astro-icon/components';
 import { whatsappUrl } from '../../config/site';
 import type { Locale } from '../../i18n/index';
 export interface Crumb { href?: string; label: string }
-interface Props { lang: Locale; eyebrow: string; h1a: string; h1b: string; lead: string; crumbs: Crumb[]; cta?: boolean; location?: string }
-const { lang, eyebrow, h1a, h1b, lead, crumbs, cta = true, location = 'page_hero' } = Astro.props;
+interface Props { lang: Locale; eyebrow: string; h1a: string; h1b: string; lead: string; crumbs: Crumb[]; cta?: boolean; location?: string; dark?: boolean }
+const { lang, eyebrow, h1a, h1b, lead, crumbs, cta = true, location = 'page_hero', dark = false } = Astro.props;
 ---
-<section class="page-hero surface-ivory" aria-labelledby="page-title">
+<section class={`page-hero ${dark ? 'surface-dark page-hero-dark' : 'surface-ivory'}`} aria-labelledby="page-title">
   <div class="wrap">
     <nav class="crumbs" aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}>
       <ol>{crumbs.map((c, i) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}{i < crumbs.length - 1 && <Icon name="ph:caret-right" aria-hidden="true" />}</li>)}</ol>

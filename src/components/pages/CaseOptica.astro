@@ -1,0 +1,193 @@
+---
+/* Óptica Alemania case with the mockups' visual narrative (#34/#35 hero, #39/#64 desafío, #91/#99 solución,
+   #40/#61 trabajo en acción, #10/#51 entrega, #68 siguiente). Screens: real, unedited captures of opticaalemania.co. */
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import type { Locale } from '../../i18n/index';
+import { cases, caseLabels } from '../../data/cases';
+import { opticaNarrative } from '../../data/caseNarratives';
+import { getProject, kindLabel, projectsIndexUrl, projectHref } from '../../data/projects';
+import { whatsappUrl } from '../../config/site';
+import PageShell from './PageShell.astro';
+import DeviceShot from '../home/DeviceShot.astro';
+import inicio from '../../assets/projects/optica/optica-inicio.jpg';
+import nosotros from '../../assets/projects/optica/optica-nosotros.jpg';
+import servicios from '../../assets/projects/optica/optica-servicios.jpg';
+import procedimientos from '../../assets/projects/optica/optica-procedimientos.jpg';
+import contacto from '../../assets/projects/optica/optica-contacto.jpg';
+import inicioMovil from '../../assets/projects/optica/optica-inicio-movil.jpg';
+import nosotrosMovil from '../../assets/projects/optica/optica-nosotros-movil.jpg';
+import serviciosMovil from '../../assets/projects/optica/optica-servicios-movil.jpg';
+import procedimientosMovil from '../../assets/projects/optica/optica-procedimientos-movil.jpg';
+import contactoMovil from '../../assets/projects/optica/optica-contacto-movil.jpg';
+interface Props { lang: Locale; ogImage?: string; ogImageAlt?: string }
+const { lang, ogImage, ogImageAlt } = Astro.props;
+const slug = 'optica-alemania';
+const c = cases[slug][lang];
+const n = opticaNarrative[lang];
+const p = getProject(slug);
+const L = caseLabels[lang];
+const site = 'https://oscardev.co';
+const crumbs = [{ href: projectsIndexUrl(lang), label: L.crumbs }, { label: p.title }];
+const shots: Record<string, typeof inicio> = { inicio, nosotros, servicios, procedimientos, contacto };
+// Real 390 px captures of opticaalemania.co (Playwright, 28 nov 2026, unedited): shown instead of the laptop on phones.
+const mobileShots: Record<string, typeof inicio> = { inicio: inicioMovil, nosotros: nosotrosMovil, servicios: serviciosMovil, procedimientos: procedimientosMovil, contacto: contactoMovil };
+const mobileSuffix = lang === 'es' ? ' (versión móvil)' : ' (mobile version)';
+const next = getProject(n.next.slug);
+const pad = (i: number) => String(i).padStart(2, '0');
+const facts: [string, string][] = [[L.kind, kindLabel[p.kind][lang]], [L.sector, p.sector[lang]], [L.city, p.city?.[lang] ?? '']];
+const schema = [{
+  '@type': 'CreativeWork', '@id': new URL(Astro.url.pathname, site).href + '#case',
+  name: p.title, headline: `${c.h1a} ${c.h1b}`, description: c.description, inLanguage: lang === 'es' ? 'es' : 'en',
+  url: new URL(Astro.url.pathname, site).href, creator: { '@id': `${site}/#person` }, about: { '@type': 'WebSite', name: p.title, url: p.externalUrl },
+}];
+const total = pad(n.work.pages.length);
+---
+<PageShell lang={lang} title={c.title} description={c.description} crumbs={crumbs} schema={schema} ogImage={ogImage} ogImageAlt={ogImageAlt}>
+  <section class="cn-hero op-hero surface-dark" aria-labelledby="page-title">
+    <div class="wrap cn-hero-grid">
+      <div class="cn-hero-copy">
+        <nav class="crumbs" aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}>
+          <ol><li><a href={lang === 'es' ? '/' : '/en/'}>{lang === 'es' ? 'Inicio' : 'Home'}</a><Icon name="ph:caret-right" aria-hidden="true" /></li><li><a href={projectsIndexUrl(lang)}>{L.crumbs}</a><Icon name="ph:caret-right" aria-hidden="true" /></li><li><span aria-current="page">{p.title}</span></li></ol>
+        </nav>
+        <p class="cn-eyebrow"><span class="num">01</span> / {lang === 'es' ? 'Caso de estudio' : 'Case study'}</p>
+        <h1 id="page-title" class="cn-h1">{p.title}. <span class="accent">{n.tagline}</span></h1>
+        <p class="cn-kicker">{c.h1b.charAt(0).toUpperCase() + c.h1b.slice(1)}.</p>
+        <p class="cn-lead">{c.lead}</p>
+        <ul class="op-chips">{n.chips.map((x) => <li>{x}</li>)}</ul>
+        <dl class="cn-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <div class="cn-ctas">
+          <a class="btn btn-orange" href="#el-desafio">{n.explore}<Icon name="ph:arrow-down" aria-hidden="true" /></a>
+          <a class="btn btn-line" href={p.externalUrl} target="_blank" rel="noopener noreferrer" data-event="project_visit_click" data-event-location="case_hero">{n.visit}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        </div>
+      </div>
+      <div class="op-hero-devices">
+        <div class="op-laptop"><div class="screen"><Image src={inicio} alt={n.work.pages[0].alt} widths={[480, 720, 960, 1280]} sizes="(min-width:960px) 44vw, 92vw" loading="eager" fetchpriority="high" /></div><div class="base" aria-hidden="true"></div></div>
+        <div class="op-phone" aria-hidden="true"><Image src={inicioMovil} alt="" widths={[200, 320]} sizes="(min-width:960px) 10rem, 28vw" loading="eager" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-paper cn-start" id="el-desafio" aria-labelledby="op-challenge-title">
+    <div class="wrap">
+      <p class="cn-eyebrow"><span class="num">02</span> / {n.challenge.eyebrow}</p>
+      <h2 class="h2" id="op-challenge-title">{n.challenge.h2a} <span class="accent">{n.challenge.h2b}</span></h2>
+      <div class="cn-two" style="margin-top:2rem">
+        <p class="cn-body">{c.context}</p>
+        <p class="cn-body">{c.challenge}</p>
+      </div>
+      <ol class="op-items">{n.challenge.items.map((it, i) => <li><span class="n">{pad(i + 1)}</span><h3>{it.title}</h3><p>{it.desc}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section surface-dark" aria-labelledby="op-solution-title">
+    <div class="wrap">
+      <div class="cn-two">
+        <div>
+          <p class="cn-eyebrow"><span class="num">03</span> / {n.solution.eyebrow}</p>
+          <h2 class="h2" id="op-solution-title">{n.solution.h2a} <span class="accent">{n.solution.h2b}</span></h2>
+        </div>
+        <p class="cn-body">{n.solution.body}</p>
+      </div>
+      <ol class="cn-points">{n.solution.points.map((pt, i) => <li><span class="n">{pad(i + 1)}</span><h3>{pt.title}</h3><p>{pt.desc}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section surface-ivory op-work" aria-labelledby="op-work-title">
+    <div class="wrap">
+      <div class="cn-two">
+        <div>
+          <p class="cn-eyebrow"><span class="num">04</span> / {n.work.eyebrow}</p>
+          <h2 class="h2" id="op-work-title">{n.work.h2a} <span class="accent">{n.work.h2b}</span></h2>
+        </div>
+        <p class="cn-body">{n.work.body}</p>
+      </div>
+      <div class="op-tabs" data-op-tabs>
+        <div class="op-tablist" role="tablist" aria-label={n.work.tabsLabel}>
+          {n.work.pages.map((pg, i) => (
+            <button type="button" role="tab" id={`op-tab-${pg.key}`} aria-controls={`op-panel-${pg.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span class="n">{pad(i + 1)}</span>{pg.label}</button>
+          ))}
+        </div>
+        {n.work.pages.map((pg, i) => (
+          <div class="op-panel" role="tabpanel" id={`op-panel-${pg.key}`} aria-labelledby={`op-tab-${pg.key}`} tabindex="0">
+            <div class="op-laptop"><div class="screen"><Image src={shots[pg.key]} alt={pg.alt} widths={[480, 720, 960, 1280]} sizes="(min-width:1024px) 62vw, 92vw" loading="lazy" /></div><div class="base" aria-hidden="true"></div></div>
+            <div class="op-phone-shot"><Image src={mobileShots[pg.key]} alt={pg.alt + mobileSuffix} widths={[280, 420, 585]} sizes="(max-width:767px) 66vw, 1px" loading="lazy" /></div>
+            <p class="op-desc"><span class="n">{pad(i + 1)} / {total}</span> {pg.desc}</p>
+          </div>
+        ))}
+        <div class="op-nav">
+          <button type="button" class="op-arrow" data-op-prev aria-label={n.work.prev}><Icon name="ph:arrow-left" aria-hidden="true" /></button>
+          <span class="op-count" aria-hidden="true"><b data-op-current>01</b> / {total}</span>
+          <button type="button" class="op-arrow" data-op-next aria-label={n.work.next}><Icon name="ph:arrow-right" aria-hidden="true" /></button>
+        </div>
+      </div>
+      <p class="cn-caption">{n.work.caption}</p>
+    </div>
+  </section>
+
+  <section class="section surface-dark op-delivery" aria-labelledby="op-delivery-title">
+    <div class="wrap">
+      <p class="cn-eyebrow"><span class="num">05</span> / {n.delivery.eyebrow}</p>
+      <h2 class="h2" id="op-delivery-title">{n.delivery.h2a} <span class="accent">{n.delivery.h2b}</span></h2>
+      <p class="op-pill"><Icon name="ph:check-circle" aria-hidden="true" />{n.delivery.pill}</p>
+      <ol class="cn-points">{n.delivery.cols.map((k, i) => <li><span class="n">{pad(i + 1)}</span><h3>{k.title}</h3><p>{k.desc}</p></li>)}</ol>
+      <p class="cn-infra"><span>{n.delivery.stackLabel}</span>{n.delivery.stack.map((x) => <b>{x}</b>)}</p>
+      <p class="cn-result">{c.result}</p>
+    </div>
+  </section>
+
+  <section class="section surface-paper cn-next" aria-labelledby="cn-next-title">
+    <div class="wrap">
+      <p class="cn-eyebrow"><span class="num">06</span> / {n.next.eyebrow}</p>
+      <div class="cn-next-grid">
+        <div>
+          <h2 class="h2" id="cn-next-title">{n.next.h2a} <span class="accent">{n.next.h2b}</span></h2>
+          <p class="cn-tag" style="margin-top:2rem">{n.next.label}</p>
+          <h3 class="cn-next-name">{next.title}</h3>
+          <p class="cn-body">{next.type[lang]} · {next.sector[lang]}</p>
+          <a class="text-link" href={projectHref(next, lang)} data-event="project_link_click" data-event-location="case_next">{n.next.open}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        </div>
+        <a class="cn-next-shot" href={projectHref(next, lang)} tabindex="-1" aria-hidden="true"><DeviceShot p={next} lang={lang} /></a>
+      </div>
+      <div class="cn-yours">
+        <div>
+          <p class="cn-tag">{n.next.yoursEyebrow}</p>
+          <p class="cn-yours-h">{n.next.yoursA} <span class="accent">{n.next.yoursB}</span></p>
+          <p>{c.cta.q}</p>
+        </div>
+        <div class="cn-yours-ctas">
+          <a class="btn btn-ink" href={c.cta.href} data-event="case_cta_click" data-event-location="case_next">{c.cta.label}<Icon name="ph:arrow-right" aria-hidden="true" /></a>
+          <a class="btn btn-line" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-location="case_next"><Icon name="ph:whatsapp-logo" aria-hidden="true" />WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</PageShell>
+
+<script>
+  // WAI-ARIA tabs (automatic activation): ←/→ move between tabs, Home/End jump to the ends; prev/next arrows mirror it.
+  // Without JS every panel stays visible (progressive enhancement).
+  document.querySelectorAll<HTMLElement>('[data-op-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+    const cur = root.querySelector<HTMLElement>('[data-op-current]');
+    let idx = 0;
+    const select = (i: number, focus = false) => {
+      idx = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => { const on = k === idx; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
+      if (cur) cur.textContent = String(idx + 1).padStart(2, '0');
+      if (focus) tabs[idx].focus();
+    };
+    root.classList.add('is-js');
+    select(0);
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => select(k));
+      t.addEventListener('keydown', (e) => {
+        const map: Record<string, number> = { ArrowRight: idx + 1, ArrowDown: idx + 1, ArrowLeft: idx - 1, ArrowUp: idx - 1, Home: 0, End: tabs.length - 1 };
+        if (e.key in map) { e.preventDefault(); select(map[e.key], true); }
+      });
+    });
+    root.querySelector('[data-op-prev]')?.addEventListener('click', () => select(idx - 1));
+    root.querySelector('[data-op-next]')?.addEventListener('click', () => select(idx + 1));
+  });
+</script>

@@ -12,7 +12,8 @@ export const projectsPage = {
     lead: 'Clientes reales en Colombia y EE. UU., productos propios y conceptos de diseño. Cada uno marcado por lo que es.',
     clients: { eyebrow: 'Clientes', h2a: 'Webs para', h2b: 'negocios reales', lead: 'Sitios en producción para clientes. Abre el caso para ver contexto, reto y solución.' },
     own: { eyebrow: 'Productos propios', h2a: 'Lo que construyo', h2b: 'y opero', lead: 'Productos de OscarDev: los diseño, los programo y los mantengo en operación.' },
-    concepts: { eyebrow: 'Conceptos', h2a: 'Conceptos', h2b: 'de diseño', lead: 'Proyectos de diseño no comisionados para mostrar cómo resolvería la web de distintos rubros. No son los sitios oficiales de ningún negocio.', label: 'Concepto', note: 'Proyecto de diseño no comisionado', shows: 'Qué muestra', visit: 'Ver concepto' },
+    concepts: { eyebrow: 'Conceptos', h2a: 'Conceptos', h2b: 'de diseño', lead: 'Proyectos de diseño no comisionados para mostrar cómo resolvería la web de distintos rubros. No son los sitios oficiales de ningún negocio.', label: 'Concepto / demo', note: 'Proyecto de diseño no comisionado', shows: 'Qué muestra', visit: 'Ver concepto' },
+    explore: { eyebrow: 'Explora mi trabajo', h2a: 'Explora por', h2b: 'categoría.', filtersLabel: 'Filtrar proyectos por categoría', all: 'Todos', web: 'Sitios web', store: 'Tiendas online', app: 'Aplicaciones', own: 'Productos propios', concept: 'Conceptos', open: 'Ver proyecto', visit: 'Visitar sitio', count: 'proyectos' },
   },
   en: {
     title: 'Projects & Case Studies | OscarDev',
@@ -21,7 +22,8 @@ export const projectsPage = {
     lead: 'Real clients in Colombia and the US, our own products and design concepts. Each one labeled for what it is.',
     clients: { eyebrow: 'Clients', h2a: 'Websites for', h2b: 'real businesses', lead: 'Live sites built for clients. Open each case for the context, challenge and solution.' },
     own: { eyebrow: 'Own products', h2a: 'What I build', h2b: 'and run', lead: 'OscarDev products: designed, coded and operated in-house.' },
-    concepts: { eyebrow: 'Concepts', h2a: 'Design', h2b: 'concepts', lead: 'Uncommissioned design projects that show how I would approach websites for different industries. They are not the official site of any business.', label: 'Concept', note: 'Uncommissioned design project', shows: 'What it shows', visit: 'View concept' },
+    concepts: { eyebrow: 'Concepts', h2a: 'Design', h2b: 'concepts', lead: 'Uncommissioned design projects that show how I would approach websites for different industries. They are not the official site of any business.', label: 'Concept / demo', note: 'Uncommissioned design project', shows: 'What it shows', visit: 'View concept' },
+    explore: { eyebrow: 'Explore my work', h2a: 'Explore by', h2b: 'category.', filtersLabel: 'Filter projects by category', all: 'All', web: 'Websites', store: 'Online stores', app: 'Apps', own: 'Own products', concept: 'Concepts', open: 'View project', visit: 'Visit site', count: 'projects' },
   },
 } as const;
 

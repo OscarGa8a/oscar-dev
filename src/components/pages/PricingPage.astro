@@ -19,7 +19,7 @@ const schema = [{
 }];
 ---
 <PageShell lang={lang} title={t.title} description={t.description} crumbs={[{ label: t.eyebrow }]} schema={schema} faq={[...t.faq]}>
-  <PageHero lang={lang} eyebrow={t.eyebrow} h1a={t.h1a} h1b={t.h1b} lead={t.lead} crumbs={[{ href: lang === 'es' ? '/' : '/en/', label: lang === 'es' ? 'Inicio' : 'Home' }, { label: t.eyebrow }]} location="pricing_hero" />
+  <PageHero lang={lang} eyebrow={t.eyebrow} h1a={t.h1a} h1b={t.h1b} lead={t.lead} crumbs={[{ href: lang === 'es' ? '/' : '/en/', label: lang === 'es' ? 'Inicio' : 'Home' }, { label: t.eyebrow }]} location="pricing_hero" dark />
   <section class="section surface-paper" aria-labelledby="plans-title">
     <div class="wrap">
       <Heading n="01" eyebrow={t.plansH.eyebrow} a={t.plansH.a} b={t.plansH.b} id="plans-title" />

@@ -107,7 +107,7 @@ const schema = [{
           <div class="cn-panel" role="tabpanel" id="cn-panel-owners" aria-labelledby="cn-tab-owners" tabindex="0">
             <p class="cn-body cn-owner-body">{n.live.ownerBody}</p>
             <ol class="cn-screens is-four">
-              {owners.map((s, i) => <li><div class:list={["cn-phone", { fit: s.src.width / s.src.height > 0.55 }]}><Image src={s.src} alt={s.alt[lang]} widths={[260, 390]} sizes="(min-width:1024px) 14rem, 70vw" loading="lazy" /></div><p><span>{pad(i + 1)}</span> {n.live.ownerScreens[i]}</p></li>)}
+              {owners.map((s, i) => <li><div class:list={["cn-phone", { fit: s.src.width / s.src.height > 0.5 }]}><Image src={s.src} alt={s.alt[lang]} widths={[260, 390]} sizes="(min-width:1024px) 14rem, 70vw" loading="lazy" /></div><p><span>{pad(i + 1)}</span> {n.live.ownerScreens[i]}</p></li>)}
             </ol>
             <p class="cn-caption">{n.live.ownerCaption}</p>
           </div>

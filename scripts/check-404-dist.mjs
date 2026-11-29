@@ -14,6 +14,7 @@ for (const [file, lang, h1] of [['404.html', 'es', 'Parece que nos salimos'], ['
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) fail(`${file}: expected exactly one <h1>`);
   if (!/id="contenido-principal"/.test(html)) fail(`${file}: missing main landmark`);
   if (/youtube/i.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) fail(`${file}: links to YouTube (no channel on the site)`);
+  if (/contenido digital|digital content/i.test(html)) fail(`${file}: mentions «contenido digital», not a published service`);
 }
 if (existsSync(dist + 'en/404/index.html')) fail('en/404/index.html should not exist (it would answer 200 at /en/404/)');
 

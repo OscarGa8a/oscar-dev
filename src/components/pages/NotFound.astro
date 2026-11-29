@@ -17,7 +17,7 @@ const t = {
     h1a: 'Parece que nos salimos', h1b: 'de la ruta.',
     body: 'La página que buscas no existe, cambió de dirección o todavía no está disponible. Pero hay otros caminos que podemos explorar.',
     home: 'Volver al inicio', projects: 'Explorar proyectos',
-    tagline: 'Diseño, desarrollo y contenido digital.', social: 'Redes sociales',
+    tagline: 'Diseño y desarrollo digital.', social: 'Redes sociales',
   },
   en: {
     title: 'Page not found | OscarDev',
@@ -26,7 +26,7 @@ const t = {
     h1a: 'Looks like we went', h1b: 'off the route.',
     body: 'The page you are looking for does not exist, has moved or is not available yet. But there are other paths we can explore.',
     home: 'Back to home', projects: 'Explore projects',
-    tagline: 'Design, development and digital content.', social: 'Social media',
+    tagline: 'Digital design and development.', social: 'Social media',
   },
 }[lang];
 const homeHref = lang === 'es' ? '/' : '/en/';
@@ -50,7 +50,7 @@ const socials = [
         <p class="nf-body">{t.body}</p>
       </div>
       <div class="nf-art" aria-hidden="true">
-        <span class="arc"></span><span class="plus"></span>
+        <span class="arc"></span><span class="arc a2"></span><span class="hl"></span><span class="vl"></span><span class="plus"></span>
         <span class="num">404<i>.</i></span>
       </div>
       <div class="nf-ctas">
@@ -60,7 +60,7 @@ const socials = [
     </div>
     <footer class="nf-footer">
       <div class="wrap nf-foot">
-        <p class="nf-brand"><span class="wm">Oscar <b>Dev.</b></span><span class="sep" aria-hidden="true"></span><span class="tag">{t.tagline}</span></p>
+        <p class="nf-brand"><a class="wm" href={homeHref}><img src="/logo-oscar-dev.webp" alt="OscarDev" width="600" height="108" loading="lazy" /></a><span class="sep" aria-hidden="true"></span><span class="tag">{t.tagline}</span></p>
         <ul class="nf-socials" aria-label={t.social}>
           {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} data-event={s.event ?? 'social_click'} data-event-location="404"><Icon name={s.icon} aria-hidden="true" /></a></li>)}
         </ul>
@@ -80,11 +80,16 @@ const socials = [
   .nf-copy { grid-area: copy; }
   .nf-ctas { grid-area: ctas; display: flex; flex-wrap: wrap; gap: .85rem; align-content: flex-start; }
   .nf-ctas .btn { min-height: 3.5rem; padding-inline: 1.7rem; font-size: 1.0625rem; }
+  @media (max-width: 639px) { .nf-ctas { flex-direction: column; } .nf-ctas .btn { width: 100%; } .nf-foot { flex-direction: column; align-items: flex-start; } }
   .nf .btn-line { color: var(--ivory); }
   .nf-art { grid-area: art; position: relative; min-height: 16rem; display: grid; place-items: center; overflow: hidden; }
-  .nf-art .num { position: relative; z-index: 1; font-weight: 800; letter-spacing: -.06em; line-height: .85; font-size: clamp(7rem, 24vw, 17rem); color: var(--orange); }
+  .nf-art .num { position: relative; z-index: 1; font-weight: 800; letter-spacing: -.06em; line-height: .85; font-size: clamp(8.5rem, 33vw, 22rem); color: var(--orange); }
   .nf-art .num i { font-style: normal; }
-  .nf-art .arc { position: absolute; width: min(100%, 32rem); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(242,154,46,.35); left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .nf-art .arc { position: absolute; width: min(100%, 40rem); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(242,154,46,.35); left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .nf-art .arc.a2 { width: min(80%, 26rem); border-color: rgba(235,221,202,.08); }
+  .nf-art .hl, .nf-art .vl { position: absolute; background: rgba(235,221,202,.1); }
+  .nf-art .hl { left: 0; right: 0; top: 62%; height: 1px; }
+  .nf-art .vl { top: 0; bottom: 0; left: 18%; width: 1px; }
   .nf-art .plus { position: absolute; right: 8%; top: 4%; width: 1.5rem; height: 1.5rem; }
   .nf-art .plus::before, .nf-art .plus::after { content: ""; position: absolute; background: var(--orange); }
   .nf-art .plus::before { left: 50%; top: 0; bottom: 0; width: 1.5px; transform: translateX(-50%); }
@@ -92,8 +97,8 @@ const socials = [
   .nf-footer { border-top: 1px solid #45413E; }
   .nf-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.5rem; }
   .nf-brand { display: flex; align-items: center; gap: 1rem; margin: 0; flex-wrap: wrap; }
-  .nf-brand .wm { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; color: var(--ivory); }
-  .nf-brand .wm b { color: var(--orange); font-weight: 800; }
+  .nf-brand .wm { display: block; min-height: 2.75rem; display: flex; align-items: center; }
+  .nf-brand .wm img { width: 9.5rem; height: auto; display: block; }
   .nf-brand .sep { width: 1px; height: 1.75rem; background: #45413E; }
   .nf-brand .tag { font-size: .9375rem; color: var(--muted-dark); }
   .nf-socials { display: flex; gap: .5rem; list-style: none; margin: 0; padding: 0; }
@@ -101,7 +106,10 @@ const socials = [
   .nf-socials a:hover { color: var(--orange); background: rgba(235,221,202,.08); }
   @media (min-width: 900px) {
     .nf-grid { grid-template-columns: 1.15fr 1fr; grid-template-areas: 'copy art' 'ctas art'; grid-template-rows: auto auto; align-content: center; align-items: start; gap: 2rem 3rem; }
-    .nf-art { align-self: stretch; min-height: 24rem; }
+    .nf-art { align-self: stretch; min-height: 28rem; }
+    .nf-grid { grid-template-columns: 1fr 1.1fr; }
+    .nf-art .num { font-size: clamp(9rem, 19vw, 16rem); }
+    .nf-art .arc { width: min(112%, 40rem); }
   }
   @media (prefers-reduced-motion: no-preference) { .nf-socials a, .nf-ctas .btn { transition-duration: .2s; } }
 </style>

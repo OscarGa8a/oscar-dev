@@ -169,3 +169,20 @@ Rama: `feat/home-v2`. No se hace merge a main ni se despliega a producción desd
 ### Dudas abiertas
 - ¿Se aprueba la traducción EN del mockup?
 - ¿Se quiere un botón de WhatsApp visible (como en la 404 anterior) además de los dos del mockup?
+
+## feat/404-ajustes — rama 15 del brief (2026-11-28, sin merge)
+
+Sale de `feat/404-v2` (9fa3d42); no modifica esa rama. Referencias: #86 (desktop), #103 (móvil).
+
+### Hecho
+- «404.» más grande (móvil hasta ~33vw; desktop ~19vw, máx. 16rem, sin cortar el punto) con dos círculos concéntricos y líneas finas horizontal/vertical tipo retícula + la cruz «+», como #86/#103.
+- Móvil: botones «Volver al inicio» y «Explorar proyectos» a ancho completo y apilados (#103); pie apilado.
+- Pie: el wordmark de texto «Oscar Dev.» pasa a ser el **logo actual** (`logo-oscar-dev.webp`, decisión de Oscar: mantener el logo) y el lema queda «Diseño y desarrollo digital.» / «Digital design and development.» (se quita «contenido digital», que no es un servicio publicado). Sin YouTube.
+- `scripts/check-404-dist.mjs` también falla si aparece «contenido digital».
+- Se mantienen 404 real, noindex, ES/EN y el icono de WhatsApp del pie.
+
+### Dudas (siguen abiertas de feat/404-v2)
+- Aprobación de la traducción EN y si se quiere un botón de WhatsApp visible.
+
+### Conflictos esperados
+- Ninguno con la cadena de la home (toca solo `NotFound.astro` y el script de 404). Fusionar después de `feat/404-v2` (es su continuación directa).

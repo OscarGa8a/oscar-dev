@@ -143,3 +143,29 @@ Rama: `feat/home-v2`. No se hace merge a main ni se despliega a producción desd
 - `robots.txt` ya apuntaba a `https://oscardev.co/sitemap-index.xml`. No hay `sitemap.xml` en `public` ni en el build, pero en vivo `/sitemap.xml` seguía sirviendo el sitemap viejo. Se agregó `public/_redirects` con `/sitemap.xml /sitemap-index.xml 301`.
 - Apps móviles en EN (`/en/services/mobile-apps/`) decía «2–4 weeks» y «no upfront deposit». Se cambió a «Typical delivery: 6–12 weeks. Payment terms: agreed in writing before we start.», igual que en ES (que ya decía 6–12 semanas). Los demás plazos no se tocaron.
 - Se quitaron de este archivo las listas de pendientes duplicadas. La lista vigente es la de «Publicación en producción».
+
+## feat/404-v2 (2026-11-28, aprobado por Oscar vía NEXUS: rama + preview, sin merge)
+
+### Hecho
+- 404 nueva según el mockup `oscar_dev_fuera_de_ruta_404.png`: fondo oscuro, «ERROR / 404», «Parece que nos salimos **de la ruta.**», párrafo del mockup, «404.» gigante en naranja con arco y cruz, botones «Volver al inicio» y «Explorar proyectos», y pie con «Oscar Dev.» + «Diseño, desarrollo y contenido digital.» + redes.
+  - Se usan las fuentes y tokens del sitio (Inter Tight / Instrument Serif, `--ink`, `--orange`, `--ivory`) y el `SiteHeader` existente (nav, cambio de idioma y menú móvil).
+  - Las redes son las del sitio (Instagram, TikTok, Facebook, LinkedIn, GitHub, WhatsApp). **Sin YouTube**: el mockup lo trae pero no hay canal.
+  - El WhatsApp del 404 anterior pasa al icono del pie (conserva `data-event`).
+- Versión EN en `src/pages/en/404.astro` («Looks like we went **off the route.**», «Back to home», «Explore projects»). Ambas páginas comparten `src/components/pages/NotFound.astro`.
+  - El texto EN es una traducción mía del mockup; conviene que Oscar la apruebe.
+- **/en/xx muestra la 404 EN**: Cloudflare Pages sirve el `404.html` más cercano subiendo por el árbol de directorios (doc oficial «Serving Pages › Not Found behavior»). Astro emite `en/404/index.html`, y Pages solo reconoce un archivo llamado `404.html`, así que una mini-integración en `astro.config.mjs` (hook `astro:build:done`) lo mueve a `dist/en/404.html` y elimina `dist/en/404/`. Así `/en/404/` ya no responde 200: queda como cualquier ruta inexistente (404).
+- Se mantiene 404 real (HTTP 404, lo sirve Pages para rutas inexistentes), `noindex, follow` y fuera del sitemap (el filtro existente `!page.includes('/404')`).
+- Test `pnpm test:404` (`scripts/check-404-dist.mjs`; entra en `pnpm validate`/CI): existen `404.html` y `en/404.html`, `lang` correcto, noindex, un solo `<h1>`, landmark main, sin enlaces a YouTube, no existe `en/404/index.html`, el sitemap no contiene /404.
+- `astro check` 0 errores; build OK.
+
+### Pendiente
+- Verificar en el preview de Pages el status y el contenido de una ruta ES y una EN inexistentes (ver reporte).
+- `/404` (la URL literal) sigue respondiendo 200 con noindex, como hoy; no es una ruta enlazada ni está en el sitemap. No se fuerza para no depender de reglas del hosting.
+
+### Decisiones
+- Un solo componente para ES y EN en vez de detección de idioma por JavaScript: el HTML ya sale en el idioma correcto y funciona sin JS.
+- Se conservan las fuentes del sitio en vez de la tipografía geométrica del mockup.
+
+### Dudas abiertas
+- ¿Se aprueba la traducción EN del mockup?
+- ¿Se quiere un botón de WhatsApp visible (como en la 404 anterior) además de los dos del mockup?

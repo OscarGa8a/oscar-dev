@@ -41,6 +41,7 @@ const schema = [{
         <nav class="crumbs" aria-label={es ? 'Ruta de navegación' : 'Breadcrumb'}>
           <ol><li><a href={es ? '/' : '/en/'}>{es ? 'Inicio' : 'Home'}</a><Icon name="ph:caret-right" aria-hidden="true" /></li><li><a href={projectsIndexUrl(lang)}>{L.crumbs}</a><Icon name="ph:caret-right" aria-hidden="true" /></li><li><span aria-current="page">{p.title}</span></li></ol>
         </nav>
+        {p.logo && <p class="cv-logo"><Image src={p.logo.src} alt={p.logo.alt} width={p.logo.src.width} height={p.logo.src.height} loading="eager" /></p>}
         <p class="cn-eyebrow"><span class="num">01</span> / {T.cs}</p>
         <h1 id="page-title" class="cn-h1 cv-h1">{c.h1a} <span class="accent">{c.h1b}</span></h1>
         <p class="cn-lead">{c.lead}</p>
@@ -131,6 +132,7 @@ const schema = [{
         <div>
           <h2 class="h2" id="cn-next-title">{T.next[1]} <span class="accent">{T.next[2]}</span></h2>
           <p class="cn-tag" style="margin-top:2rem">{T.nextLabel}</p>
+          {next.logo && <p class="cn-logo"><Image src={next.logo.src} alt={next.logo.alt} width={next.logo.src.width} height={next.logo.src.height} loading="lazy" /></p>}
           <h3 class="cn-next-name">{next.title}</h3>
           <p class="cn-body">{next.type[lang]} · {next.sector[lang]}</p>
           <a class="text-link" href={projectHref(next, lang)} data-event="project_link_click" data-event-location="case_next">{T.open}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>

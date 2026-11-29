@@ -41,3 +41,10 @@ test('services rows (rama 4): accent part, micro-tag and footer CTA', () => {
   const ink = token('--ink');
   for (const c of ['#9A9083', '#FBF6EE']) assert.ok(ratio(c, ink) >= 4.5, `${c} on ink = ${ratio(c, ink).toFixed(2)}`);
 });
+
+test('method (rama 5): vertical list with result line, decorative numbers readable', () => {
+  const m = read('Method.astro');
+  assert.match(m, /class="met-list"/);
+  assert.match(m, /resultLabel/);
+  assert.ok(ratio('#8A8178', token('--ink')) >= 3, 'inactive step numbers (large text) need 3:1 on ink');
+});

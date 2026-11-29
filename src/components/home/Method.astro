@@ -6,15 +6,28 @@ import SectionClose from './SectionClose.astro';
 const { lang } = Astro.props as { lang: Locale };
 const c = homeCopy[lang].method;
 ---
+{/* 06 Method — mockups #5/#83 (desktop) and #63 (mobile): title on the left, vertical step list with a guide line on the right. */}
 <section class="section surface-warm met-warm" id="metodo" aria-labelledby="met-title">
   <span class="rings r-met" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="met-head"><div><Heading n="06" eyebrow={c.eyebrow} a={c.h2a} b={c.h2b} id="met-title" /></div><p class="lead" style="margin:0">{c.intro}</p></div>
-    <ol class="timeline">
-      {c.steps.map((s, i) => (
-        <li class="tl-step"><span class="dot" aria-hidden="true"></span><span class="n" aria-hidden="true">0{i + 1}</span><h3>{s.title}</h3><p>{s.desc}</p><p class="res"><small>{c.resultLabel}</small>{s.result}</p></li>
-      ))}
-    </ol>
+    <p class="met-top" aria-hidden="true">{c.top}</p>
+    <div class="met">
+      <div class="met-side">
+        <Heading n="06" eyebrow={c.eyebrow} a={c.h2a} b={c.h2b} id="met-title" />
+        <span class="met-dash" aria-hidden="true"></span>
+        <p class="lead">{c.intro}</p>
+        <p class="met-note" aria-hidden="true"><span>{c.note[0]}</span><span>{c.note[1]}</span></p>
+      </div>
+      <ol class="met-list">
+        {c.steps.map((s, i) => (
+          <li class:list={['met-step', { first: i === 0 }]}>
+            <span class="n" aria-hidden="true">0{i + 1}</span>
+            <span class="dot" aria-hidden="true"></span>
+            <div class="b"><h3>{s.title}</h3><p>{s.desc}</p><p class="res"><strong>{c.resultLabel}:</strong> {s.result}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
     <SectionClose items={c.close} />
   </div>
 </section>

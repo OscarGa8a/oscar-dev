@@ -61,6 +61,7 @@ const es = {
     h2a: 'De una conversación a una', h2b: 'solución real.',
     intro: 'Un proceso claro para que sepas qué estamos definiendo, diseñando y construyendo en cada etapa.',
     resultLabel: 'Resultado',
+    top: 'De principio a fin', note: ['Menos incertidumbre.', 'Más claridad en cada paso.'],
     close: ['Oscar Dev / Diseño y desarrollo independiente', 'Decisiones claras · Soluciones bien construidas'],
     steps: [
       { title: 'Hablemos de tu negocio', desc: 'Entendemos qué necesitas, qué problema quieres resolver y qué objetivo buscas conseguir.', result: 'Necesidades y prioridades identificadas' },
@@ -168,6 +169,7 @@ const en: HomeCopy = {
     h2a: 'From a conversation to a', h2b: 'real solution.',
     intro: 'A clear process, so you know what we are defining, designing and building at every stage.',
     resultLabel: 'Outcome',
+    top: 'From start to finish', note: ['Less uncertainty.', 'More clarity at every step.'],
     close: ['Oscar Dev / Independent design & development', 'Clear decisions · Well-built solutions'],
     steps: [
       { title: 'Let’s talk about your business', desc: 'We understand what you need, the problem you want to solve and the goal you are after.', result: 'Needs and priorities identified' },

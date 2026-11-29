@@ -182,3 +182,17 @@ Sale de `feat/home-ritmo-fondos` (rama 1), porque 04 Servicios ya es oscuro all�
 
 ### Dudas
 - ¿Se quiere medir el nuevo enlace del pie (`services_footer`) como un CTA más en GA4? Ya lleva `data-event`.
+
+## feat/home-metodo-oscuro — rama 5 del brief (2026-11-28, sin merge)
+
+Sale de `feat/home-servicios-oscuro` (rama 4). Referencias: #5/#83 (desktop) y #63 (móvil, versión izquierda).
+
+### Hecho
+- 06 Método pasa de 4 columnas con círculos a **lista vertical** sobre el fondo oscuro cálido de la rama 1: título a la izquierda («De una conversación a una *solución real.*»), raya naranja, intro y nota al pie «Menos incertidumbre. / Más claridad en cada paso.» (texto de #5; EN traducido por mí). Arriba a la derecha «De principio a fin» (#5).
+- Cada paso: número grande en cursiva serif (01 naranja, el resto gris cálido #8A8178, 5,3:1 sobre `--ink`), punto sobre la línea guía, título, texto y «Resultado: …» en naranja. Mismo copy de producción.
+- Móvil: una columna con la línea guía a la izquierda (como #63).
+- Test ampliado; auditoría de contraste de la sección con Playwright: 0 textos bajo AA en 390 y 1280.
+
+### Decisiones
+- No se usan las variantes #76/#49 (con cifras «+x%»).
+- No se añaden los iconos por paso de la variante derecha de #63.

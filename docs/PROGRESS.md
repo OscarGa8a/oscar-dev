@@ -418,3 +418,5 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 ### Logo real de Duarte's en «Siguiente proyecto» — 28 nov 2026, 11:25 pm (NEXUS, 11:17 pm)
 - El mono de #68 es inventado: no se usa ninguna mascota. Se usa el **logo real** (diamante dorado «DUARTES Auto Detailing»), descargado tal cual de https://duartesautodetailing.com/images/logo.png (226×67 PNG, sin editar) en `src/assets/projects/duartes-logo.png`, más la captura real del sitio que ya había.
 - Campo nuevo `logo` en `PortfolioProject` (solo Duarte's). En el bloque «Siguiente proyecto» del caso ConectaPlay se muestra sobre una ficha oscura, porque el logo es dorado sobre transparente.
+
+- Caso Duarte's (rama 16): el logo real (el mismo PNG sin editar) aparece en el hero oscuro, encima de «01 / Caso de estudio». No se usa ninguna mascota.

@@ -980,3 +980,5 @@ a.mcard:hover .mlink svg { transform: translateX(3px); }
   .op-phone-shot { display: block; width: min(66vw, 16rem); aspect-ratio: 585 / 1266; margin-inline: auto; border: .4rem solid #0b0b0c; border-radius: 1.6rem; overflow: hidden; background: #0b0b0c; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 22px 34px -14px rgba(0,0,0,.6); }
   .op-phone-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 }
+/* Lists of exactly 3 cards (e.g. «Así empezamos» on /contacto and /en/contact) use 3 columns so no empty grid cell shows. */
+@media (min-width: 720px) { .why:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); } }

@@ -12,3 +12,8 @@ test('rama 17: interior pages use the dark hero and keep their SEO inputs', () =
   }
   assert.match(read('ServicePage.astro'), /DeviceShot p=\{p\}/);
 });
+
+test('3-card .why lists (contact «Así empezamos») get 3 columns: no empty cell', () => {
+  const css = readFileSync(new URL('../src/styles/home.css', import.meta.url), 'utf8');
+  assert.match(css, /\.why:has\(> li:nth-child\(3\):last-child\) \{ grid-template-columns: repeat\(3, 1fr\); \}/);
+});

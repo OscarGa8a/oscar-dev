@@ -388,3 +388,9 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 - **03 Cierre** (#72/#105/#18): «No necesitas tenerlo todo resuelto *para empezar.*» + la línea de precios de producción + «Hablemos de tu proyecto» / «Ver precios». Va en marfil y no en naranja porque la banda naranja de contacto («¿Qué tienes en mente?») va justo debajo.
 - Contraste AA: 0 fallos a 390 y 1280 (ES y EN). Test nuevo `tests/services-tabs.test.mjs`.
 - Pendiente: las 6 páginas individuales siguen crema (rama 17).
+
+### Orden de merge actualizado (28 nov 2026, 11:50 pm) — nada mergeado; solo previews
+1. fix/og-y-seo-por-pagina · fix/medicion-cta · fix/hero-contraste · feat/404-v2 → feat/404-ajustes.
+2. Cadena de la home: feat/home-ritmo-fondos → feat/home-servicios-oscuro → feat/home-metodo-oscuro → feat/cta-final-footer → feat/home-faq-ajuste → feat/home-hero-v3 (incluye 65c33fc, hero a sangre) → feat/home-sobre-mi-foto (a0964a5 = cherry-pick de 65c33fc).
+3. feat/home-carrusel-proyectos (023cdad; contiene feat/proyectos-decisiones por cherry-pick) → feat/proyectos-lista-v2 (d68034d) → feat/home-signature-conectaplay (7cc8565) → feat/caso-conectaplay-narrativa (720a814) → feat/caso-optica-narrativa (93454b1) → feat/servicios-pestanas (punta).
+- Como cada rama de 3 contiene a la anterior, basta con mergear la punta (feat/servicios-pestanas) cuando se aprueben todas; si alguna no se aprueba, mergear hasta la anterior a ella.

@@ -9,6 +9,8 @@ import PageHero from './PageHero.astro';
 import PageShell from './PageShell.astro';
 import CaseNarrative from './CaseNarrative.astro';
 import CaseOptica from './CaseOptica.astro';
+import CaseV2 from './CaseV2.astro';
+import { caseScreens } from '../../data/caseScreens';
 import { narratives } from '../../data/caseNarratives';
 interface Props { lang: Locale; slug: string }
 const { lang, slug } = Astro.props;
@@ -28,7 +30,7 @@ const schema = [{
   url: new URL(Astro.url.pathname, site).href, creator: { '@id': `${site}/#person` }, ...(p.externalUrl ? { about: { '@type': 'WebSite', name: p.title, url: p.externalUrl } } : {}),
 }];
 ---
-{slug === 'optica-alemania' ? <CaseOptica lang={lang} /> : useNarrative ? <CaseNarrative lang={lang} slug={slug} /> : (
+{slug === 'optica-alemania' ? <CaseOptica lang={lang} /> : useNarrative ? <CaseNarrative lang={lang} slug={slug} /> : caseScreens[slug] ? <CaseV2 lang={lang} slug={slug} /> : (
 <PageShell lang={lang} title={c.title} description={c.description} crumbs={crumbs} schema={schema}>
   <PageHero lang={lang} eyebrow={`${kindLabel[p.kind][lang]} · ${p.type[lang]}`} h1a={c.h1a} h1b={c.h1b} lead={c.lead} crumbs={[{ href: lang === 'es' ? '/' : '/en/', label: lang === 'es' ? 'Inicio' : 'Home' }, ...crumbs]} cta={false}>
     {p.externalUrl && <p class="visit"><a class="btn btn-orange" href={p.externalUrl} target="_blank" rel="noopener noreferrer" data-event="project_visit_click" data-event-location="case_hero">{L.visit}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a></p>}

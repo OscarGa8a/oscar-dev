@@ -394,3 +394,16 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 2. Cadena de la home: feat/home-ritmo-fondos → feat/home-servicios-oscuro → feat/home-metodo-oscuro → feat/cta-final-footer → feat/home-faq-ajuste → feat/home-hero-v3 (incluye 65c33fc, hero a sangre) → feat/home-sobre-mi-foto (a0964a5 = cherry-pick de 65c33fc).
 3. feat/home-carrusel-proyectos (023cdad; contiene feat/proyectos-decisiones por cherry-pick) → feat/proyectos-lista-v2 (d68034d) → feat/home-signature-conectaplay (7cc8565) → feat/caso-conectaplay-narrativa (720a814) → feat/caso-optica-narrativa (93454b1) → feat/servicios-pestanas (punta).
 - Como cada rama de 3 contiene a la anterior, basta con mergear la punta (feat/servicios-pestanas) cuando se aprueben todas; si alguna no se aprueba, mergear hasta la anterior a ella.
+
+### Rama 16 `feat/casos-narrativa` (desde feat/servicios-pestanas e4641d6) — 29 nov 2026, 12:10 am
+- Oscar (11:10 pm): avanzar 16 y 17 sin esperar aprobaciones parciales; él revisa al final.
+- Casos cubiertos con el patrón de 13/14 (`CaseV2.astro` + `src/data/caseScreens.ts`): **Abogados Lobo, Duarte's Auto Detailing, Upsteppers, La Locura Bar** (ES y EN). Son los únicos casos restantes con página propia: Riplai, los conceptos (con «Concepto / demo») y Statum (tarjeta sin enlace) no tienen página de caso y siguen igual.
+- Estructura: **01 Hero** oscuro con el **H1 publicado** (h1a + h1b en cursiva, sin cambiar palabras), lead, ficha (Relación, Tipo, Sector, Ubicación + datos del caso) y portátil + teléfono con capturas reales. **02 Punto de partida** (Contexto + El reto). **03 La solución** (viñetas publicadas). **04 El trabajo en acción**: pestañas accesibles con las páginas reales del sitio (La Locura es una sola página: portátil + móvil sin pestañas). **05 Cómo está hecha** (viñetas de tecnología + resultado + nota extra si existe). **06 Siguiente proyecto** en ciclo (Óptica → Abogados → ConectaPlay → Duarte's → Upsteppers → La Locura → Óptica) + «El siguiente puede ser el tuyo» con el CTA publicado.
+- Todo el texto sale de `src/data/cases.ts`; solo los títulos de sección son nuevos («Lo que había que resolver.», «Cómo se resolvió.», «Así se ve en línea.», «La tecnología detrás.»). Sin métricas.
+- Capturas: Playwright el 28 nov 2026 a 1440×900 y 390×844 @2x, sin editar. Originales en `/workspace/web_propia/casos_capturas/`.
+  - Abogados: inicio, quiénes somos, divorcio de mutuo acuerdo, blog, contacto.
+  - Duarte's: home, services, about, service area (Bay Area), contact. **Sin la mascota**: no aparece en las capturas (el logo del sitio es el diamante).
+  - Upsteppers: inicio, tienda, colección Elevation, contacto.
+  - La Locura: inicio (escritorio y móvil). Más abajo la página carga sus imágenes en diferido y las capturas completas salían vacías.
+- SEO: title, description, canonical y hreflang de las 4 páginas (ES y EN) son idénticos a producción (comparado contra oscardev.co). Contraste AA: 0 fallos a 390 y 1280. Test nuevo `tests/cases-v2.test.mjs`.
+- Las fotos de personas que aparecen son las que publican los sitios de los clientes (equipo de Abogados Lobo, modelos de Upsteppers).

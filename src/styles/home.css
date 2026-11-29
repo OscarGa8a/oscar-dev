@@ -922,3 +922,16 @@ a.mcard:hover .mlink svg { transform: translateX(3px); }
 @media (min-width: 960px) { .sv-close-grid { grid-template-columns: 1.4fr 1fr; } .sv-close-ctas { justify-self: end; } }
 .sv-close-ctas { display: flex; flex-wrap: wrap; gap: .85rem; }
 @media (max-width: 639px) { .sv-example { padding-left: 0; border-left: 0; } .sv-tablist [role="tab"] { min-height: 3.25rem; } }
+
+/* Rama 16: remaining cases with the pattern of cases 13/14 (CaseV2). The published H1 is longer, so it is set smaller. */
+.cv-h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
+.cv-h1 .accent { font-size: .7em; line-height: 1.05; }
+.cv-points li p { margin-top: .5rem; color: #E6DACB; font-size: 1rem; }
+@media (min-width: 768px) { .cv-points { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .cv-points { grid-template-columns: repeat(3, 1fr); } }
+.cv-stack li { grid-template-columns: auto 1fr; align-items: start; }
+.cv-stack li svg { width: 1.15rem; height: 1.15rem; color: var(--orange); margin-top: .1rem; }
+.cv-stack li p { grid-column: 2; color: #E6DACB; font-size: .9375rem; }
+.cv-single { position: relative; max-width: 52rem; margin: clamp(2rem, 4vw, 3rem) auto 0; padding-bottom: 2rem; }
+.cv-single .op-laptop { width: 88%; }
+.cv-phone { right: 0; bottom: 0; }

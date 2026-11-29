@@ -17,7 +17,10 @@ interface Props {
   schema?: Record<string, unknown>[];
   /** FAQ for FAQPage schema. Defaults to the home FAQ on the home page only. */
   faq?: { q: string; a: string }[];
+  /** Absolute path or URL of the Open Graph / Twitter image (1200×630). Defaults to /og-image.png. */
   ogImage?: string;
+  /** Alt text for the OG image. Defaults to the generic brand alt. */
+  ogImageAlt?: string;
 }
 const {
   lang,
@@ -38,9 +41,9 @@ const pair = alternatesFor(Astro.url.pathname);
 const esHref = pair ? new URL(pair.es, siteUrl).href : undefined;
 const enHref = pair ? new URL(pair.en, siteUrl).href : undefined;
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
-const ogAlt = lang === 'es'
+const ogAlt = Astro.props.ogImageAlt ?? (lang === 'es'
   ? 'OscarDev — soluciones digitales para negocios reales'
-  : 'OscarDev — digital solutions for real businesses';
+  : 'OscarDev — digital solutions for real businesses');
 
 const services = lang === 'es'
   ? ['Sitios web profesionales', 'Tiendas online', 'Aplicaciones web y móviles', 'Plataformas a medida']
@@ -88,7 +91,7 @@ const jsonLd = {
       '@id': `${siteUrl}/#service`,
       name: author.brand,
       url: siteUrl,
-      image: ogImage,
+      image: new URL('/og-image.png', siteUrl).href,
       description,
       founder: { '@id': `${siteUrl}/#person` },
       knowsLanguage: ['es', 'en'],
@@ -184,8 +187,8 @@ const jsonLd = {
       <link rel="alternate" hreflang="x-default" href={esHref} />
     </>}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+    {/* Google Tag Manager: deferred loader (head) */}
     {gtmId && (
-      <!-- Google Tag Manager (High-Performance Deferred Loading) -->
       <script is:inline define:vars={{ gtmId }}>
         window.dataLayer = window.dataLayer || [];
         window._loadGTM = function() {
@@ -208,12 +211,11 @@ const jsonLd = {
           window.addEventListener(evt, window._loadGTM, { once: true, passive: true });
         });
       </script>
-      <!-- End Google Tag Manager -->
     )}
   </head>
   <body class="antialiased v2">
+    {/* Google Tag Manager: noscript fallback */}
     {gtmId && (
-      <!-- Google Tag Manager (noscript) -->
       <noscript>
         <iframe
           src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
@@ -222,7 +224,6 @@ const jsonLd = {
           style="display:none;visibility:hidden"
         ></iframe>
       </noscript>
-      <!-- End Google Tag Manager (noscript) -->
     )}
     <a class="skip-link" href="#contenido-principal">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
     <slot />

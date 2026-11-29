@@ -143,3 +143,31 @@ Rama: `feat/home-v2`. No se hace merge a main ni se despliega a producción desd
 - `robots.txt` ya apuntaba a `https://oscardev.co/sitemap-index.xml`. No hay `sitemap.xml` en `public` ni en el build, pero en vivo `/sitemap.xml` seguía sirviendo el sitemap viejo. Se agregó `public/_redirects` con `/sitemap.xml /sitemap-index.xml 301`.
 - Apps móviles en EN (`/en/services/mobile-apps/`) decía «2–4 weeks» y «no upfront deposit». Se cambió a «Typical delivery: 6–12 weeks. Payment terms: agreed in writing before we start.», igual que en ES (que ya decía 6–12 semanas). Los demás plazos no se tocaron.
 - Se quitaron de este archivo las listas de pendientes duplicadas. La lista vigente es la de «Publicación en producción».
+
+## fix/og-y-seo-por-pagina (2026-11-28, aprobado por Oscar vía NEXUS: rama + preview, sin merge)
+
+### Hecho
+- `og:image` y `og:image:alt` por página:
+  - `BaseLayout` acepta `ogImage` y la nueva prop `ogImageAlt` (por defecto, la imagen y el alt de marca de siempre); `PageShell` las pasa.
+  - Los casos (`CasePage`) usan su propia portada real (ya en el repo), recortada en el build a 1200×630 con `getImage` (jpeg, `position: top`), y su `coverAlt` como alt. No se añadió ningún archivo de imagen al repo.
+  - Casos con imagen propia: Óptica Alemania, Abogados Lobo, Duarte's, Upsteppers y La Locura (ES y EN).
+  - **ConectaPlay conserva la imagen por defecto**: su única captura real es un mapa casi vacío con «Saltar» (se vio en la prueba). La prop está cableada; `ogFromCover: false` en `projects.ts` marca la excepción. Cuando haya mejores capturas, basta quitar ese flag.
+  - Home, servicios, precios, contacto, landings locales y /proyectos/ siguen con `/og-image.png` (no hay imagen específica adecuada; la prop ya está disponible vía `PageShell`/`BaseLayout`).
+  - El `image` del schema ProfessionalService sigue siendo la imagen de marca (no cambia por página).
+- Sitemap: `lastmod` en las 38 URLs = fecha del último commit del build (`git log -1`), con `SITEMAP_LASTMOD` como override y fecha de build si no hay git. Es el mismo valor para todas las URLs: no es la fecha de edición de cada página.
+- HTML público sin comentarios: se quitaron los de desarrollo («Real photo: pass src…» en Hero y About, el bloque «Vendor-neutral event layer» de Analytics) y los de Google Tag Manager (pasan a comentarios de Astro; el script y el noscript no cambian).
+- Test nuevo `pnpm test:dist` (`scripts/check-seo-dist.mjs`, se ejecuta tras el build y ahora forma parte de `pnpm validate`/CI): sin comentarios HTML en ningún `.html`, og:image absoluta y existente en `dist`, alt presente, casos con imagen propia (salvo los marcados), `lastmod` válido en todas las URLs del sitemap.
+- Verificación local: `astro check` 0 errores; build OK (39 páginas); `test:dist` OK.
+
+### Pendiente
+- og:image específica para home, servicios, precios, contacto y landings (hace falta una imagen real adecuada; hoy se mantiene la de marca).
+- Mejor imagen social para ConectaPlay (capturas reales, a la espera de Oscar).
+- Decidir si el og-image de marca (muestra una persona con estética de render) se reemplaza por foto real cuando exista.
+- `lastmod` por página (hoy global).
+
+### Decisiones
+- Recorte en build a 1200×630 de portadas existentes en vez de usar las 1440×900 sin recorte, para que coincida con `og:image:width/height`.
+- El `lastmod` global refleja el despliegue, no la edición de cada página.
+
+### Dudas abiertas
+- ¿Se acepta usar las portadas de los clientes como tarjeta social? (son las mismas imágenes que ya se muestran en el sitio.)

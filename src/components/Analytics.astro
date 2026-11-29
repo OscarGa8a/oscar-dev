@@ -1,8 +1,10 @@
-<!--
+---
+/*
   Vendor-neutral event layer. It does not send data by itself.
   If a future analytics provider exposes `plausible` or `dataLayer`, the same
   attributes become measurable without changing the components again.
--->
+*/
+---
 <script is:inline>
   document.addEventListener('click', (event) => {
     const origin = event.target;

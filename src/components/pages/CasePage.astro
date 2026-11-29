@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import type { Locale } from '../../i18n/index';
 import { cases, caseLabels } from '../../data/cases';
@@ -13,6 +13,9 @@ const c = cases[slug][lang];
 const p = getProject(slug);
 const L = caseLabels[lang];
 const site = 'https://oscardev.co';
+// Open Graph image: the case's own real cover (already in the repo), cropped at build time to 1200×630.
+// Projects with `ogFromCover: false` keep the default card (prop still wired).
+const og = p.ogFromCover === false ? undefined : await getImage({ src: p.cover, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpeg', quality: 82 });
 const crumbs = [{ href: projectsIndexUrl(lang), label: L.crumbs }, { label: p.title }];
 const facts: [string, string][] = [
   [L.kind, kindLabel[p.kind][lang]], [L.type, p.type[lang]], [L.sector, p.sector[lang]], ...(p.city?.[lang] ? [[L.city, p.city[lang]] as [string, string]] : []), ...c.facts,
@@ -24,7 +27,7 @@ const schema = [{
   url: new URL(Astro.url.pathname, site).href, creator: { '@id': `${site}/#person` }, ...(p.externalUrl ? { about: { '@type': 'WebSite', name: p.title, url: p.externalUrl } } : {}),
 }];
 ---
-<PageShell lang={lang} title={c.title} description={c.description} crumbs={crumbs} schema={schema}>
+<PageShell lang={lang} title={c.title} description={c.description} crumbs={crumbs} schema={schema} ogImage={og?.src} ogImageAlt={og ? p.coverAlt[lang] : undefined}>
   <PageHero lang={lang} eyebrow={`${kindLabel[p.kind][lang]} · ${p.type[lang]}`} h1a={c.h1a} h1b={c.h1b} lead={c.lead} crumbs={[{ href: lang === 'es' ? '/' : '/en/', label: lang === 'es' ? 'Inicio' : 'Home' }, ...crumbs]} cta={false}>
     {p.externalUrl && <p class="visit"><a class="btn btn-orange" href={p.externalUrl} target="_blank" rel="noopener noreferrer" data-event="project_visit_click" data-event-location="case_hero">{L.visit}<Icon name="ph:arrow-up-right" aria-hidden="true" /></a></p>}
   </PageHero>

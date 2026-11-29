@@ -12,10 +12,11 @@
     "build": "astro build",
     "assets": "node scripts/generate-brand-assets.mjs",
     "check": "astro check",
-    "validate": "pnpm check && pnpm build",
+    "validate": "pnpm check && pnpm build && pnpm test:dist",
     "audit:lighthouse": "node scripts/run-lighthouse.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test:dist": "node scripts/check-seo-dist.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

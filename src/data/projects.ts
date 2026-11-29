@@ -50,6 +50,8 @@ export interface PortfolioProject {
   published: boolean;
   displayOrder: number;
   heroPreview?: boolean;
+  /** false → the case page keeps the default /og-image.png (the cover is not suitable as a social card). Default: true. */
+  ogFromCover?: boolean;
 }
 
 export const kindLabel: Record<ProjectKind, L> = {
@@ -95,6 +97,8 @@ export const projects: PortfolioProject[] = [
     cover: conectaplay,
     coverAlt: { es: 'Pantalla de ConectaPlay «Encuentra tu próximo partido» con mapa de canchas', en: 'ConectaPlay “Find your next match” screen with a map of pitches' },
     hasCase: true, externalUrl: 'https://app.conectaplay.co/', published: true, displayOrder: 3, heroPreview: true,
+    // The only real capture available is an almost empty map screen: keep the default social card until there are better ones.
+    ogFromCover: false,
   },
   {
     slug: 'duartes-auto-detailing', title: 'Duarte’s Auto Detailing', kind: 'client',

@@ -1,9 +1,13 @@
-<!--
+---
+/*
   Vendor-neutral event layer. It does not send data by itself.
   If a future analytics provider exposes `plausible` or `dataLayer`, the same
   attributes become measurable without changing the components again.
--->
-<script is:inline>
+*/
+import ctaEventSource from '../scripts/cta-event.js?raw';
+// Same source the unit test imports; `export` keywords are removed so it runs as a plain inline script.
+const ctaEvent = ctaEventSource.replace(/^export\s+/gm, '');
+const listener = `
   document.addEventListener('click', (event) => {
     const origin = event.target;
     if (!(origin instanceof Element)) return;
@@ -11,35 +15,23 @@
     const target = origin.closest('[data-event]');
     if (!(target instanceof HTMLAnchorElement)) return;
 
-    const ctaType = target.dataset.event;
-    const location = target.dataset.eventLocation;
-    const label = target.textContent?.trim();
-    const destination = target instanceof HTMLAnchorElement ? target.href : '';
+    const payload = buildCtaPayload(target, window.location.origin);
 
-    const detail = {
-      event: ctaType,
-      location,
-      label,
-      destination,
-    };
-
-    window.dispatchEvent(new CustomEvent('oscar-dev:event', { detail }));
+    window.dispatchEvent(new CustomEvent('oscar-dev:event', {
+      detail: { event: payload.cta_type, location: payload.location, label: payload.label, destination: payload.destination, destination_type: payload.destination_type },
+    }));
 
     if (typeof window.plausible === 'function') {
-      window.plausible('CTA Click', { props: detail });
+      window.plausible('CTA Click', { props: { event: payload.cta_type, location: payload.location, label: payload.label, destination: payload.destination, destination_type: payload.destination_type } });
     }
 
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: 'portfolio_cta_click',
-      cta_type: ctaType,
-      location,
-      label,
-      destination,
-    });
+    window.dataLayer.push({ event: 'portfolio_cta_click', ...payload });
 
     if (typeof window._loadGTM === 'function') {
       window._loadGTM();
     }
   });
-</script>
+`;
+---
+<script is:inline set:html={`(function () {${ctaEvent}${listener}})();`}></script>

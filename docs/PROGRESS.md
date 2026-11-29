@@ -143,3 +143,30 @@ Rama: `feat/home-v2`. No se hace merge a main ni se despliega a producción desd
 - `robots.txt` ya apuntaba a `https://oscardev.co/sitemap-index.xml`. No hay `sitemap.xml` en `public` ni en el build, pero en vivo `/sitemap.xml` seguía sirviendo el sitemap viejo. Se agregó `public/_redirects` con `/sitemap.xml /sitemap-index.xml 301`.
 - Apps móviles en EN (`/en/services/mobile-apps/`) decía «2–4 weeks» y «no upfront deposit». Se cambió a «Typical delivery: 6–12 weeks. Payment terms: agreed in writing before we start.», igual que en ES (que ya decía 6–12 semanas). Los demás plazos no se tocaron.
 - Se quitaron de este archivo las listas de pendientes duplicadas. La lista vigente es la de «Publicación en producción».
+
+## fix/medicion-cta (2026-11-28, aprobado por Oscar vía NEXUS: rama + preview, sin merge)
+
+### Hecho
+- El evento `portfolio_cta_click` ya no envía el correo completo.
+  - Antes (producción, probado con clics reales): `label: "hola@oscardev.co"`, `destination: "mailto:hola@oscardev.co"`.
+  - Ahora: `label: "[email]"` (si el texto visible es el correo; los botones con texto normal, como «Enviar un correo», conservan su texto), `destination: "mailto:@oscardev.co"` (solo dominio) y campo nuevo `destination_type: "email"`.
+  - Un teléfono (`tel:`) enviaría `destination: "tel:"` y el número del texto visible como `[phone]`.
+  - WhatsApp: `destination` = enlace de negocio sin query ni hash (`https://wa.me/message/…`; el texto prellenado ya no viaja) y `destination_type: "whatsapp"`.
+  - Si el clic ocurre antes de que Cloudflare decodifique el correo (href `/cdn-cgi/l/email-protection#<hex>`), se detecta y no se reenvía el hex.
+  - Otros destinos: `internal` / `external` (externos sin query).
+  - Se mantienen `event`, `cta_type`, `location`, `label` y `destination` (los triggers y variables de GTM existentes siguen valiendo).
+- La lógica vive en `src/scripts/cta-event.js` (función pura). `Analytics.astro` la inserta en línea (sin cargar un archivo extra; se quitan los `export` al incrustarla) y el evento personalizado `oscar-dev:event` y Plausible usan el mismo payload ya limpio.
+- Pruebas:
+  - `pnpm test` (`tests/cta-event.test.mjs`, 9 casos con `node:test`; entra en `pnpm validate`/CI).
+  - `pnpm test:cta-e2e [baseUrl]` (Playwright, clic real en correo y WhatsApp en `/contacto/` y `/`, falla si aparece una dirección de correo en el payload). Pasó en local; ver URL de preview en el reporte.
+- No se tocó Cloudflare ni la ofuscación de correo (decisión de Oscar: se queda).
+
+### Pendiente
+- Confirmar en GTM/GA4 que `portfolio_cta_click` llega y que no hay variables que dependan del correo en `label`/`destination` (requiere sesión de Google).
+- Registrar `destination_type` como dimensión en GA4 si se quiere reportar por tipo.
+
+### Decisiones
+- Se envía el dominio del correo (no el usuario) para poder distinguir el canal sin datos personales.
+
+### Dudas abiertas
+- ¿Se quiere quitar también el texto prellenado de WhatsApp del `destination` (ya hecho) o enviarlo como parámetro aparte? Hoy se omite.

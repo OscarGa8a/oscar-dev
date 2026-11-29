@@ -13,7 +13,7 @@ const site = 'https://oscardev.co';
 const schema = [{ '@type': 'ContactPage', name: t.title, url: new URL(Astro.url.pathname, site).href, about: { '@id': `${site}/#service` } }];
 ---
 <PageShell lang={lang} title={t.title} description={t.description} crumbs={[{ label: t.eyebrow }]} schema={schema}>
-  <PageHero lang={lang} eyebrow={t.eyebrow} h1a={t.h1a} h1b={t.h1b} lead={t.lead} crumbs={[{ href: lang === 'es' ? '/' : '/en/', label: lang === 'es' ? 'Inicio' : 'Home' }, { label: t.eyebrow }]} location="contact_page_hero" />
+  <PageHero lang={lang} eyebrow={t.eyebrow} h1a={t.h1a} h1b={t.h1b} lead={t.lead} crumbs={[{ href: lang === 'es' ? '/' : '/en/', label: lang === 'es' ? 'Inicio' : 'Home' }, { label: t.eyebrow }]} location="contact_page_hero" dark />
   <section class="section surface-paper" aria-labelledby="ch-title">
     <div class="wrap">
       <Heading n="01" eyebrow={t.channelsH.eyebrow} a={t.channelsH.a} b={t.channelsH.b} id="ch-title" />

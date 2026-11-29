@@ -6,6 +6,7 @@ import { getProject, concepts as allConcepts } from '../../data/projects';
 import Heading from '../home/Heading.astro';
 import ProjectCard from '../home/ProjectCard.astro';
 import ConceptCard from './ConceptCard.astro';
+import DeviceShot from '../home/DeviceShot.astro';
 import PageHero from './PageHero.astro';
 import PageShell from './PageShell.astro';
 interface Props { lang: Locale; page: keyof typeof localPages }
@@ -29,7 +30,9 @@ const svcLabel = page === 'villavicencio'
   : (lang === 'es' ? 'Ver landing pages' : 'See landing pages');
 ---
 <PageShell lang={lang} title={t.title} description={t.description} crumbs={[{ label: t.eyebrow }]} schema={schema}>
-  <PageHero lang={lang} eyebrow={t.eyebrow} h1a={t.h1a} h1b={t.h1b} lead={t.lead} crumbs={[{ href: lang === 'es' ? '/' : '/en/', label: lang === 'es' ? 'Inicio' : 'Home' }, { label: t.eyebrow }]} location={`local_${page}_hero`} />
+  <PageHero lang={lang} eyebrow={t.eyebrow} h1a={t.h1a} h1b={t.h1b} lead={t.lead} crumbs={[{ href: lang === 'es' ? '/' : '/en/', label: lang === 'es' ? 'Inicio' : 'Home' }, { label: t.eyebrow }]} location={`local_${page}_hero`} dark>
+    <div class="hero-devices" aria-hidden="true">{projects.slice(0, 2).map((p) => <DeviceShot p={p} lang={lang} sizes="(min-width:1024px) 22vw, 46vw" />)}</div>
+  </PageHero>
   <section class="section surface-paper" aria-labelledby="why-title">
     <div class="wrap">
       <Heading n="01" eyebrow={t.whyH.eyebrow} a={t.whyH.a} b={t.whyH.b} id="why-title" />

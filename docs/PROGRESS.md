@@ -407,3 +407,11 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
   - La Locura: inicio (escritorio y móvil). Más abajo la página carga sus imágenes en diferido y las capturas completas salían vacías.
 - SEO: title, description, canonical y hreflang de las 4 páginas (ES y EN) son idénticos a producción (comparado contra oscardev.co). Contraste AA: 0 fallos a 390 y 1280. Test nuevo `tests/cases-v2.test.mjs`.
 - Las fotos de personas que aparecen son las que publican los sitios de los clientes (equipo de Abogados Lobo, modelos de Upsteppers).
+
+### Rama 17 `feat/paginas-internas-sistema` (desde feat/casos-narrativa) — 29 nov 2026, 12:30 am
+- Páginas internas con el sistema V2 (brief: sin mockup propio, reutilizar hero oscuro + etiquetas «0N /» + tarjetas + cierre naranja), ES y EN: **/precios, /contacto, las 6 páginas de servicio** (landing pages, webs para pymes, tiendas online, sistemas de reservas, apps móviles, software a medida) y las **2 landings locales** (diseño web Villavicencio y webs para negocios latinos en EE. UU.). En total, 20 URLs.
+- `PageHero dark` en todas, con los botones adaptados al fondo oscuro (WhatsApp en naranja, correo con borde marfil). En servicios y landings locales el hero muestra, a la derecha, la captura real de 1 o 2 casos del propio servicio (`DeviceShot`, decorativo). Si la página no tiene casos, no se muestra nada (sin huecos). En móvil los dispositivos van debajo de los botones.
+- Resto del patrón: secciones numeradas «01 /…», tarjetas `.why`, banda oscura de precio, FAQ y la banda naranja de contacto del pie, que ya era común. En /precios el plan destacado (Landing) va en tarjeta oscura. En /contacto, los iconos de los canales van en acento.
+- **SEO idéntico a producción** en las 20 URLs (title, description, canonical, hreflang, comparados contra oscardev.co). H1, textos y schema sin cambios. El sitemap no cambia.
+- Contraste AA: 0 fallos en las 15 URLs auditadas a 390 y 1280. Test nuevo `tests/internal-pages.test.mjs`.
+- Ya estaban en el sistema y no se tocaron aquí: /proyectos (rama 11), /servicios (rama 12), los casos (13, 14 y 16) y el 404.

@@ -651,7 +651,7 @@
 .hero-devices { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem; margin-top: 2.5rem; max-width: 44rem; }
 .hero-devices .dev-stage { border-radius: 1rem; border: 1px solid rgba(255,255,255,.07); }
 @media (min-width: 1024px) {
-  .page-hero-dark .wrap { display: grid; grid-template-columns: 1fr minmax(0, 40rem); column-gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+  .page-hero-dark .wrap:has(> .hero-devices) { display: grid; grid-template-columns: 1fr minmax(0, 40rem); column-gap: clamp(2rem, 5vw, 5rem); align-items: end; }
   .page-hero-dark .wrap > * { grid-column: 1; }
   .page-hero-dark .hero-devices { grid-column: 2; grid-row: 1 / span 5; margin-top: 0; align-self: end; }
 }
@@ -935,3 +935,22 @@ a.mcard:hover .mlink svg { transform: translateX(3px); }
 .cv-single { position: relative; max-width: 52rem; margin: clamp(2rem, 4vw, 3rem) auto 0; padding-bottom: 2rem; }
 .cv-single .op-laptop { width: 88%; }
 .cv-phone { right: 0; bottom: 0; }
+
+/* Rama 17: interior pages on the system (dark hero + V2 pattern): /precios, /contacto, 6 service pages, local landings (ES/EN). */
+.page-hero-dark .btn-ink { background: var(--orange); color: var(--ink); }
+.page-hero-dark .btn-ink:hover { background: #FFAA42; }
+.page-hero-dark .btn-line { color: var(--ivory); border-color: rgba(235,221,202,.45); }
+.page-hero-dark .btn-line:hover { background: rgba(235,221,202,.08); }
+.hero-devices:has(> :only-child) { grid-template-columns: 1fr; max-width: 30rem; }
+.page-hero-dark .eyebrow > span { color: var(--orange); }
+.plan.featured { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+.plan.featured .price { color: var(--orange); }
+.plan.featured :is(.price-note, dt) { color: var(--muted-dark); }
+.plan.featured dd { color: #E6DACB; }
+.channels li h3 { display: flex; align-items: center; gap: .5rem; }
+.channels li h3 svg { color: var(--orange-ink); width: 1.3rem; height: 1.3rem; }
+@media (max-width: 1023px) { .page-hero-dark .wrap:has(> .hero-devices) { display: flex; flex-direction: column; } .page-hero-dark .wrap > .hero-devices { order: 9; } }
+@media (min-width: 1024px) {
+  .page-hero-dark .wrap:has(> .hero-devices) { grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); }
+  .page-hero-dark .wrap:has(> .hero-devices) .page-h1 { font-size: clamp(2.75rem, 4.6vw, 4.5rem); }
+}

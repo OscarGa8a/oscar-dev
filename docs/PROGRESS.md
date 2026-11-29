@@ -340,3 +340,14 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 - Pestañas «Jugadores / Propietarios» (#88): **no** (requieren capturas de propietario; pendiente de sesión de Oscar).
 - Contraste: 0 textos bajo AA (390 y 1280). Test nuevo `tests/signature.test.mjs`.
 - Nota de copy: los pasos (Descubrir/Elegir/Inscribirse) y sus descripciones son los de producción; las pantallas son de onboarding, así que ilustran cada etapa pero no son la pantalla exacta de esa función dentro de la app.
+
+### Estado de 16, 17 y 3 (28 nov 2026, 10:40 pm)
+- **16 `feat/casos-restantes`: no iniciada.** El brief la condiciona a 13 y 14 («aplicar el mismo patrón visual… solo tras aprobar Óptica y ConectaPlay»). Ese patrón todavía no existe: 13 está en espera y 14 depende de la sesión de propietario.
+- **17 `feat/paginas-internas-sistema`: no iniciada.** El brief la deja para «después de aprobar la home y 1 página interior». Su alternativa barata (cabecera/CTA/footer compartidos) **ya está en vigor**: todas las páginas internas usan `SiteHeader` y `Contact` (CTA naranja + footer de 4 columnas, rama 2), y `PageHero` acepta `dark` desde la rama 11. Si Oscar aprueba /proyectos v2, el siguiente paso es poner `dark` en los heros de /precios, /contacto, servicios y landings.
+- **3 `feat/marca-cabecera`: no se hace** (Oscar mantiene el logo).
+
+### Orden de merge sugerido (cadena actual)
+1. `fix/og-y-seo-por-pagina` → `fix/medicion-cta` → `fix/hero-contraste`; `feat/404-v2` → `feat/404-ajustes`.
+2. `feat/home-ritmo-fondos` → `feat/home-servicios-oscuro` → `feat/home-metodo-oscuro` → `feat/cta-final-footer` → `feat/home-faq-ajuste` → `feat/home-hero-v3` → `feat/home-sobre-mi-foto`.
+3. `feat/home-carrusel-proyectos` (incluye por cherry-pick `feat/proyectos-decisiones`: no hay que mergear esa por separado) → `feat/proyectos-lista-v2` → `feat/home-signature-conectaplay`.
+   Cada rama contiene a la anterior: mergear la última equivale a mergear toda la cadena 2–3.

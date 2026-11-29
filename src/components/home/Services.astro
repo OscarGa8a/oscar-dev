@@ -9,7 +9,8 @@ const hrefFor = (id: string) => serviceUrl(services.find((s) => s.key === map[id
 const { lang } = Astro.props as { lang: Locale };
 const c = homeCopy[lang].services;
 ---
-<section class="section surface-paper" id="servicios" aria-labelledby="svc-title" style="padding-top:clamp(2rem,4vw,3rem)">
+<section class="section surface-dark" id="servicios" aria-labelledby="svc-title" style="padding-top:clamp(2rem,4vw,3rem)">
+  <span class="rings r-svc" aria-hidden="true"></span>
   <div class="wrap">
     <div class="svc-head">
       <div><Heading n="04" eyebrow={c.eyebrow} a={c.h2a} b={c.h2b} id="svc-title" /><p class="lead" style="margin:1.5rem 0 0">{c.intro}</p></div>

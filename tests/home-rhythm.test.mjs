@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+// Background rhythm of the home (mockup #5) and the colour pairs it relies on (WCAG AA ≥ 4.5:1 for body text).
+const css = readFileSync(new URL('../src/styles/home.css', import.meta.url), 'utf8');
+const read = (f) => readFileSync(new URL(`../src/components/home/${f}`, import.meta.url), 'utf8');
+const hex = (h) => { const n = h.replace('#', ''); const f = n.length === 3 ? n.replace(/./g, '$&$&') : n; return [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16)); };
+const lum = (rgb) => { const [r, g, b] = rgb.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+export const ratio = (a, b) => { const [x, y] = [lum(hex(a)), lum(hex(b))].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const token = (name) => css.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{3,6})`))?.[1];
+
+test('section backgrounds follow mockup #5', () => {
+  assert.match(read('Services.astro'), /class="section surface-dark"[^>]*id="servicios"/);
+  assert.match(read('Signature.astro'), /class="section surface-paper"[^>]*id="experiencia"/);
+  assert.match(read('Method.astro'), /class="section surface-warm[^"]*"[^>]*id="metodo"/);
+  assert.match(read('Manifesto.astro'), /surface-paper/);
+});
+
+test('text colours used on the dark sections pass AA on ink', () => {
+  const ink = token('--ink');
+  for (const t of ['--ivory', '--muted-dark', '--orange']) {
+    const r = ratio(token(t), ink);
+    assert.ok(r >= 4.5, `${t} on --ink = ${r.toFixed(2)}:1`);
+  }
+});
+
+test('text colours used on the light sections pass AA on paper', () => {
+  const paper = token('--paper');
+  for (const c of [token('--ink'), token('--muted-light'), token('--orange-ink'), '#3b3631']) {
+    const r = ratio(c, paper);
+    assert.ok(r >= 4.5, `${c} on --paper = ${r.toFixed(2)}:1`);
+  }
+});

@@ -2,6 +2,7 @@
 import type { Locale } from '../../i18n/index';
 import { homeCopy } from '../../i18n/home';
 import Heading from './Heading.astro';
+import SectionClose from './SectionClose.astro';
 const { lang } = Astro.props as { lang: Locale };
 const c = homeCopy[lang].manifesto;
 ---
@@ -13,4 +14,5 @@ const c = homeCopy[lang].manifesto;
     <div></div>
     <p class="meta-side" aria-hidden="true">{c.meta.map((m) => <span>{m}</span>)}</p>
   </div>
+  <div class="wrap"><SectionClose items={c.close} /></div>
 </section>

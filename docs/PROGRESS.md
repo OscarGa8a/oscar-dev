@@ -143,3 +143,26 @@ Rama: `feat/home-v2`. No se hace merge a main ni se despliega a producción desd
 - `robots.txt` ya apuntaba a `https://oscardev.co/sitemap-index.xml`. No hay `sitemap.xml` en `public` ni en el build, pero en vivo `/sitemap.xml` seguía sirviendo el sitemap viejo. Se agregó `public/_redirects` con `/sitemap.xml /sitemap-index.xml 301`.
 - Apps móviles en EN (`/en/services/mobile-apps/`) decía «2–4 weeks» y «no upfront deposit». Se cambió a «Typical delivery: 6–12 weeks. Payment terms: agreed in writing before we start.», igual que en ES (que ya decía 6–12 semanas). Los demás plazos no se tocaron.
 - Se quitaron de este archivo las listas de pendientes duplicadas. La lista vigente es la de «Publicación en producción».
+
+## feat/home-ritmo-fondos — rama 1 del brief de mockups (2026-11-28, Oscar vía NEXUS: rama + preview, sin merge)
+
+Referencia: `BRIEF_DEV_MOCKUPS.md` §3.1 y la maqueta maestra #5 (`Oscar_Dev_Home_Desktop_Vista_Continua_V1.png`). Sale de `origin/main`.
+
+### Hecho
+- Ritmo de fondos de la home como en #5: 04 Servicios pasa a **oscuro**, 05 «Una idea en acción» pasa a **claro** y 06 Método pasa a **oscuro con brillo cálido** (degradados radiales naranja/marrón sobre `--ink`). 03 Filosofía, 07 Sobre mí y 08 FAQ siguen claros. El CTA final (09) se cambia en la rama 2 (`feat/cta-final-footer`).
+- Colores de cada sección reajustados para su fondo nuevo (filas de servicios, pasos del recorrido, línea de tiempo del método, «Resultado» en naranja como en #5).
+- Líneas de cierre al pie de sección (componente `SectionClose.astro`, decorativo, `aria-hidden`): Filosofía «Soluciones digitales con propósito ——— Oscar Dev» y Método «Oscar Dev / Diseño y desarrollo independiente ··· Decisiones claras · Soluciones bien construidas» (textos de #5; EN traducido por mí).
+- Círculos concéntricos tenues de textura en Servicios y Método (`.rings`).
+- Test `tests/home-rhythm.test.mjs` (`pnpm test`, entra en `pnpm validate`): fondos por sección y contraste AA de los pares de color usados (ivory/muted-dark/orange sobre ink; ink/muted-light/orange-ink/#3b3631 sobre paper).
+- Auditoría de contraste con Playwright de todos los textos de la home: las secciones cambiadas pasan AA. Los únicos fallos son los mismos que en producción (cursiva del H1 en el hero, que arregla `fix/hero-contraste`, y el placeholder «OG» del retrato, que se va con la foto).
+
+### Pendiente
+- El solape redondeado de la franja de proyectos sobre el hero se hace con el hero V3 (rama 8), para no tocar el hero aquí.
+- Detalles de Servicios (micro-etiquetas, pie con CTA) → rama 4; Método en lista vertical → rama 5.
+
+### Decisiones
+- «Seguir los mockups» = seguir el ritmo de #5 (decisión 12 del brief).
+- Copy sin cambios: solo piel.
+
+### Conflictos esperados
+- `package.json` (script `test`) choca de forma trivial con `fix/medicion-cta` y `feat/404-v2`, que también añaden scripts. `docs/PROGRESS.md`: cada rama añade su sección al final.

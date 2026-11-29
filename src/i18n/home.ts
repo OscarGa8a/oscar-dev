@@ -29,6 +29,7 @@ const es = {
     h2a: 'Antes de una pantalla, hay una', h2b: 'decisión.',
     body: 'Cada proyecto comienza con una necesidad concreta y un objetivo claro. La estrategia, el diseño y la tecnología vienen después, para resolver lo que realmente importa.',
     meta: ['Ideas', 'Diseño', 'Tecnología'],
+    close: ['Soluciones digitales con propósito', 'Oscar Dev'],
   },
   services: {
     eyebrow: 'Servicios',
@@ -59,6 +60,7 @@ const es = {
     h2a: 'De una conversación a una', h2b: 'solución real.',
     intro: 'Un proceso claro para que sepas qué estamos definiendo, diseñando y construyendo en cada etapa.',
     resultLabel: 'Resultado',
+    close: ['Oscar Dev / Diseño y desarrollo independiente', 'Decisiones claras · Soluciones bien construidas'],
     steps: [
       { title: 'Hablemos de tu negocio', desc: 'Entendemos qué necesitas, qué problema quieres resolver y qué objetivo buscas conseguir.', result: 'Necesidades y prioridades identificadas' },
       { title: 'Definimos el proyecto', desc: 'Aterrizamos la solución, sus funcionalidades, su alcance y una propuesta de trabajo.', result: 'Alcance y propuesta para revisar' },
@@ -133,6 +135,7 @@ const en: HomeCopy = {
     h2a: 'Before a screen, there is a', h2b: 'decision.',
     body: 'Every project starts with a concrete need and a clear goal. Strategy, design and technology come next, to solve what really matters.',
     meta: ['Ideas', 'Design', 'Technology'],
+    close: ['Digital solutions with purpose', 'Oscar Dev'],
   },
   services: {
     eyebrow: 'Services',
@@ -163,6 +166,7 @@ const en: HomeCopy = {
     h2a: 'From a conversation to a', h2b: 'real solution.',
     intro: 'A clear process, so you know what we are defining, designing and building at every stage.',
     resultLabel: 'Outcome',
+    close: ['Oscar Dev / Independent design & development', 'Clear decisions · Well-built solutions'],
     steps: [
       { title: 'Let’s talk about your business', desc: 'We understand what you need, the problem you want to solve and the goal you are after.', result: 'Needs and priorities identified' },
       { title: 'We define the project', desc: 'We shape the solution, its features, its scope and a work proposal.', result: 'Scope and proposal to review' },

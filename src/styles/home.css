@@ -393,3 +393,40 @@
 .pay-note p:last-child { margin: 0; }
 .about .career, .career { margin-top: 1rem; font-size: .875rem; font-weight: 600; letter-spacing: .02em; opacity: .8; }
 .band-ctas { display: flex; flex-wrap: wrap; gap: .75rem; } .fine a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== Home rhythm (mockup #5): 04 services dark · 05 idea light · 06 method dark-warm ===== */
+.sec-close { display: flex; align-items: center; gap: 1.25rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); padding-top: 1.5rem; border-top: 1px solid rgba(18,18,20,.12); font-size: .6875rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--muted-light); }
+.sec-close i { flex: 1; height: 1px; background: currentColor; opacity: .35; }
+.sec-close span:last-child { white-space: nowrap; }
+.surface-dark .sec-close, .surface-warm .sec-close { border-top-color: rgba(235,221,202,.12); color: var(--muted-dark); }
+@media (max-width: 639px) { .sec-close { flex-direction: column; align-items: flex-start; gap: .5rem; } .sec-close i { display: none; } .sec-close span:last-child { white-space: normal; } }
+.rings { position: absolute; pointer-events: none; border-radius: 50%; border: 1px solid rgba(242,154,46,.16); aspect-ratio: 1; }
+.rings::after { content: ""; position: absolute; inset: 14%; border-radius: 50%; border: 1px solid rgba(242,154,46,.1); }
+.r-svc { width: clamp(28rem, 48vw, 54rem); right: -18rem; top: -14rem; }
+.r-met { width: clamp(30rem, 52vw, 58rem); left: -22rem; bottom: -24rem; }
+.section > .wrap { position: relative; z-index: 1; }
+
+/* 04 Services on dark */
+.surface-dark .svc-list, .surface-dark .svc-row { border-color: rgba(235,221,202,.14); }
+.surface-dark .svc-row .num { color: var(--orange); }
+.surface-dark .svc-row h3 { color: #FBF6EE; }
+.surface-dark .svc-row p { color: var(--muted-dark); }
+.surface-dark .svc-row .round { border-color: var(--orange); color: var(--orange); }
+.surface-dark .svc-row a:hover .round, .surface-dark .svc-row a:focus-visible .round { background: var(--orange); color: var(--ink); }
+.surface-dark .meta-side { color: var(--muted-dark); }
+
+/* 05 Idea in action on light */
+.surface-paper .sig-steps li { border-color: rgba(18,18,20,.14); }
+.surface-paper .sig-steps .n { color: var(--orange-ink); }
+.surface-paper .sig-steps p { color: #3b3631; }
+.surface-paper .sig .shot .frame { border-color: rgba(18,18,20,.12); box-shadow: 0 30px 60px -34px rgba(18,18,20,.45); }
+.surface-paper .sig .shot figcaption { color: var(--muted-light); }
+
+/* 06 Method on dark with a warm glow */
+.met-warm { background: radial-gradient(70% 55% at 0% 100%, rgba(242,154,46,.14) 0%, transparent 70%), radial-gradient(50% 40% at 100% 0%, rgba(152,74,13,.18) 0%, transparent 70%), var(--ink); }
+.surface-warm .tl-step::before { background: rgba(242,154,46,.3); }
+.surface-warm .tl-step .dot { border-color: var(--orange); background: var(--ink); }
+.surface-warm .tl-step .n { color: var(--orange); }
+.surface-warm .tl-step p { color: var(--muted-dark); }
+.surface-warm .tl-step .res { border-top-color: rgba(235,221,202,.14); color: var(--ivory); }
+.surface-warm .tl-step .res small { color: var(--orange); }

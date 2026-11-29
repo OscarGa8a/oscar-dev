@@ -40,3 +40,10 @@ test('start year is 2020 everywhere (never 2019)', () => {
   for (const f of ['src/i18n/home.ts', 'src/data/cases.ts', 'public/llms.txt', 'public/llms-full.txt', 'src/layouts/BaseLayout.astro']) assert.doesNotMatch(read(f), /2019/, f);
   assert.match(home, /desde 2020/);
 });
+
+test('ConectaPlay cover is the real app capture; Statum is an own product without link', () => {
+  assert.match(projects, /import conectaplay from '\.\.\/assets\/projects\/conectaplay-app\.jpg'/);
+  const st = projects.match(/slug: 'statum'[\s\S]*?\} \},/)[0];
+  assert.match(st, /Producto propio en desarrollo/);
+  assert.doesNotMatch(st, /https?:|electoral/i);
+});

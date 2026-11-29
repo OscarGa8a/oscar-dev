@@ -310,3 +310,10 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 
 ### Conflictos esperados
 - `package.json` (script `test`) y `src/styles/home.css` (bloque añadido al final) con la cadena de la home; `src/i18n/home.ts` (línea `career`) no la toca ninguna otra rama.
+
+### Respuestas de Oscar (28 nov 2026, 9:35 pm) aplicadas aquí
+- **Portada ConectaPlay**: captura real de la app (https://app.conectaplay.co), no del landing. La parte pública de la app (antes de iniciar sesión) son el splash y tres pantallas de onboarding; la portada `src/assets/projects/conectaplay-app.jpg` (1600×1200) compone esas tres pantallas reales sobre fondo oscuro. **Las pantallas internas (partidos, reservas, panel) piden iniciar sesión → no se capturaron ni se intentaron credenciales**. Si Oscar quiere una portada con pantallas internas, debe pasarlas él o dar una cuenta demo. Se quitó `conectaplay.png` (la de «Pley»/cifras demo).
+- **Statum**: producto propio en desarrollo, sin enlace. La tarjeta dice «Producto propio» / «Producto propio en desarrollo…». Se retiró «Gestión electoral» (venía del mockup, no confirmado).
+- **Abogados Lobo**: se mantiene el nombre.
+- **«Concepto / demo»**: confirmado para todos los conceptos (ya era la etiqueta única de la sección).
+- Tests: `tests/projects-decisions.test.mjs` cubre portada y Statum.

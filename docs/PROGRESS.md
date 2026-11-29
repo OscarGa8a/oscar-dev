@@ -558,3 +558,15 @@ Rama creada desde fix/integracion-lanzamiento 8db9b5a, con feat/paginas-internas
 - `src/data/projects.ts`: se conservan los dos grupos de campos (`ogFromCover` de og; `phoneShots`, `journey`, `ownerShots` y `logo` de internas).
 - `docs/PROGRESS.md`: se conservan todas las secciones.
 - Validate en verde: astro check 0 errores, tests 42/42, build de 40 páginas, check-seo-dist (10 casos con og:image propia) y check-404-dist. Title, description, canonical y hreflang son idénticos a producción en las 38 URLs del sitemap.
+
+## Publicado en producción (29 nov 2026), con OK de Oscar vía NEXUS
+- main pasó de 714d664 a **800afe0** (release/lanzamiento-v2) con un push fast-forward normal a la 1:09 am (hora de Bogotá). Antes se verificó que origin/main siguiera en 714d664 y que 800afe0 lo contuviera. Sin force-push y sin tocar Cloudflare.
+- Deploy de producción de Pages «portfolio»: **c62c82ec-cff0-4c1e-a1ec-df7061846091**, exitoso a la **1:10:45 am** (hora de Bogotá).
+- Verificación en vivo (https://oscardev.co):
+  - La home responde 200, con la foto real en el hero (la imagen da 200), robots «index, follow» y sin `x-robots-tag`.
+  - Las 38 URLs del sitemap responden 200, cada una con su canonical de oscardev.co y sin noindex. Title, description, canonical y hreflang coinciden con el build.
+  - La 404 es real en español (`/esta-pagina-no-existe/`, «Página no encontrada | OscarDev», noindex, lang=es) y en inglés (`/en/this-page-does-not-exist/`, «Page not found | OscarDev», noindex, lang=en).
+  - Los CTA conservan su `data-event` (home: 9 whatsapp_click, 2 email_click, 11 project_link_click, 4 service_click, 5 social_click, 1 projects_click; /contacto: 7 whatsapp, 4 email, 5 social).
+  - lastmod del sitemap: 2026-11-29T05:56:17Z (12:56 am, hora de Bogotá).
+- Este registro no va en main, para que main quede exactamente en 800afe0. Se anota en esta rama.
+

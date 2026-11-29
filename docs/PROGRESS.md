@@ -143,3 +143,25 @@ Rama: `feat/home-v2`. No se hace merge a main ni se despliega a producción desd
 - `robots.txt` ya apuntaba a `https://oscardev.co/sitemap-index.xml`. No hay `sitemap.xml` en `public` ni en el build, pero en vivo `/sitemap.xml` seguía sirviendo el sitemap viejo. Se agregó `public/_redirects` con `/sitemap.xml /sitemap-index.xml 301`.
 - Apps móviles en EN (`/en/services/mobile-apps/`) decía «2–4 weeks» y «no upfront deposit». Se cambió a «Typical delivery: 6–12 weeks. Payment terms: agreed in writing before we start.», igual que en ES (que ya decía 6–12 semanas). Los demás plazos no se tocaron.
 - Se quitaron de este archivo las listas de pendientes duplicadas. La lista vigente es la de «Publicación en producción».
+
+## fix/hero-contraste (2026-11-28, aprobado por Oscar vía NEXUS: rama + preview, sin merge)
+
+### Hecho
+- La segunda línea del H1 del hero («Villavicencio, Colombia y EE. UU.», cursiva serif) pasa de `#FFF3E2` a `#5A2800` sobre el naranja `#F29A2E`.
+  - Contraste antes: **2,03:1** (falla el mínimo de 3:1 de WCAG para texto grande; el `text-shadow` oscuro que lo compensaba no cuenta para la métrica).
+  - Contraste después: **5,43:1** (cumple AA también para texto normal, 4,5:1).
+  - Se retiró el `text-shadow` (era un parche para el texto claro).
+  - El H1 y su texto no cambian (mismo markup y copy en ES y EN). Medido con Playwright en 390 y 1280 px.
+  - Los demás textos del hero (eyebrow, línea 1, tagline, descripción, botón) ya estaban en `#121214`: 8,41:1.
+- El color queda en el token `--hero-accent` dentro de `.hero` (`src/styles/home.css`).
+- Test `tests/contrast.test.mjs` (`pnpm test`, ahora dentro de `pnpm validate`/CI): falla si el contraste del token con `--orange` baja de 4,5:1 o si la regla vuelve a un color fijo o a `text-shadow`. Se comprobó que falla con el color anterior.
+
+### Pendiente
+- Si se rehace el hero (V2/V3, retrato real), conservar el requisito de ≥ 4,5:1 para cualquier cursiva sobre naranja.
+- Contacto: el mockup lo muestra naranja con «en mente?» crema (falla igual); en producción es marfil con cursiva marrón y no se toca.
+
+### Decisiones
+- Marrón oscuro `#5A2800` (mantiene el carácter cálido de la cursiva) en vez de negro `#121214`, que habría igualado la línea 1 y perdido el contraste tipográfico.
+
+### Dudas abiertas
+- ¿Prefiere negro puro (8,41:1) en vez de marrón (5,43:1)? Es un cambio de una variable.

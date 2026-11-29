@@ -80,3 +80,9 @@ test('hero V3 (rama 8): real photo from one constant, AVIF/WebP, SEO H1 kept, ac
   const copy = readFileSync(new URL('../src/i18n/home.ts', import.meta.url), 'utf8');
   assert.match(copy, /h1a: 'Páginas web, tiendas y sistemas de reservas para negocios en'/);
 });
+
+test('Sobre mí uses the real photo A (same constant as the hero), lazy, with real alt', () => {
+  const a = readFileSync(new URL('../src/components/home/About.astro', import.meta.url), 'utf8');
+  assert.match(a, /<Portrait[^>]*src=\{heroPhoto\}[^>]*lazy/);
+  assert.match(a, /alt=\{heroPhotoAlt\[lang\]\}/);
+});

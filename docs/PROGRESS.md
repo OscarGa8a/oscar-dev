@@ -272,3 +272,8 @@ Sale de `feat/home-faq-ajuste` (punta de la cadena 1 → 4 → 5 → 2 → 6) co
 - *Art direction* con `<picture>`: en < 640 px se sirve un recorte 4:5 de la misma foto (cara y hombros, `src/assets/oscar/hero-oscar-mobile.jpg`, constante `heroPhotoMobile` en `src/config/hero.ts`); en pantallas mayores, la foto 3:4 completa. AVIF + WebP generados con `getImage` y JPEG de respaldo. Sin degradados ni overlays.
 - Móvil a una columna para el texto (eyebrow, «Ideas que funcionan.», **H1 SEO intacto**, párrafo) y última fila con los dos botones a la izquierda y el retrato a la derecha apoyado sobre la franja, como #45.
 - Medido con Playwright (viewport × 844 px): las miniaturas de la franja terminan a 697 px (360), 720 px (375), 725 px (390) y 728 px (414). La franja completa (título, 3 miniaturas y nombres) entra en el primer pantallazo. Botones sin solaparse con la foto desde 360 px. Contraste del hero: 0 textos bajo AA.
+
+### Rama 9 `feat/home-sobre-mi-foto` (desde feat/home-hero-v3) — 28 nov 2026, 9:40 pm
+- Oscar (9:35 pm): **reutilizar la foto A** en «Sobre mí». `About.astro` pasa `heroPhoto`/`heroPhotoAlt` (misma constante que el hero, `src/config/hero.ts`) a `<Portrait>`; `<Picture>` AVIF/WebP, `loading="lazy"` (está bajo el pliegue). Sin overlays. Copy sin cambios (2020, línea de CATO).
+- Oscar aprobó también el **ritmo de fondos** y el botón **«Enviar un correo»** del CTA final (ramas 1 y 2): sin cambios de código.
+- Test nuevo en `tests/home-rhythm.test.mjs`. Contraste de la sección: 0 textos bajo AA.

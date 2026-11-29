@@ -178,3 +178,9 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 - **Abogados Lobo**: se mantiene el nombre.
 - **«Concepto / demo»**: confirmado para todos los conceptos (ya era la etiqueta única de la sección).
 - Tests: `tests/projects-decisions.test.mjs` cubre portada y Statum.
+
+### Portada ConectaPlay con el detalle del partido (28 nov 2026, 10:30 pm)
+- Oscar entregó capturas reales de app.conectaplay.co con su cuenta de jugador (`/workspace/web_propia/conectaplay_capturas/recortes/`) y pidió el **detalle del partido** como pantalla principal. Nuevos assets: `conectaplay-detalle-1.jpg` (foto de la cancha, título, precio, fecha, cupos 4/18) y `conectaplay-detalle-2.jpg` (mapa, organizador, política de cancelación), recortes 421×702 de las capturas (solo encuadre: se quitó la barra de scroll y la barra inferior «Partido no disponible»; no se editó ningún dato).
+- La portada `conectaplay-app.jpg` pasa a: onboarding «Encuentra tu próximo partido» | **detalle del partido (centro, grande)** | detalle 2.
+- **No** se usan `jugador_billetera` ni `jugador_perfil` (saldo, pagos, correo), ni home/Mis partidos (vacías), ni equipos (muestra «Torneos disponibles», módulo retirado).
+- Visible en la captura (no editado): la etiqueta roja «Cancelado» junto a «Abierto», y el organizador «Owner User / Dueño de cancha». Los jugadores aparecen solo como iniciales A–D sin fotos (no hay nombres completos ni fotos de terceros).

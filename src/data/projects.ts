@@ -31,7 +31,8 @@ import cRomvet from '../assets/projects/c-romvet.jpg';
  * - Pley ↔ ConectaPlay: never publish both. «Pley» was ConectaPlay's old name (Oscar, 28 nov 2026): only ConectaPlay is published, as live (not «en desarrollo»).
  * - Covers of Óptica Alemania and Abogados Lobo (abogadosbucaramanga.com) re-captured from the live sites on 28 nov 2026 (authorised by Oscar).
  * - Statum: own product «En desarrollo», no link (Oscar, 28 nov 2026). No capture, URL or description yet → text-only card, see inDevelopment.
- * - ConectaPlay cover: real app screens from app.conectaplay.co onboarding (public, before login); inner screens need login → not captured.
+ * - ConectaPlay cover: real app screens (onboarding + match detail captured by Oscar with his player account, 28 nov 2026).
+ *   Never use the wallet or profile screens (balance, payments, email). No owner panel exists in the captures.
  * - Fuera del Molde is not a project of its own: Oscar worked on its frontend at Grupo Tecnológico CATO (see About).
  */
 export type ProjectKind = 'client' | 'own-product' | 'concept-demo' | 'in-development';
@@ -97,7 +98,7 @@ export const projects: PortfolioProject[] = [
       en: 'Our own product: real-time bookings, payments and an admin dashboard for sports complexes.',
     },
     cover: conectaplay,
-    coverAlt: { es: 'Tres pantallas reales de la app ConectaPlay: «Encuentra tu próximo partido», «Reserva tu cupo en segundos» y «Llega y juega»', en: 'Three real ConectaPlay app screens: “Find your next match”, “Book your spot in seconds” and “Show up and play”' },
+    coverAlt: { es: 'Pantallas reales de la app ConectaPlay: onboarding «Encuentra tu próximo partido» y el detalle de un partido con cancha, precio, fecha, cupos, mapa y política de cancelación', en: 'Real ConectaPlay app screens: the “Find your next match” onboarding and a match detail with pitch, price, date, spots, map and cancellation policy' },
     hasCase: true, externalUrl: 'https://app.conectaplay.co/', published: true, displayOrder: 3, heroPreview: true,
   },
   {

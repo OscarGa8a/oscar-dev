@@ -2,8 +2,8 @@ import type { ImageMetadata } from 'astro';
 import type { Locale } from '../i18n/index';
 import conectaplay from '../assets/projects/conectaplay-app.jpg';
 import cpOnb1 from '../assets/projects/conectaplay-onboarding-1.jpg';
-import cpOnb2 from '../assets/projects/conectaplay-onboarding-2.jpg';
-import cpOnb3 from '../assets/projects/conectaplay-onboarding-3.jpg';
+import cpDetail1 from '../assets/projects/conectaplay-detalle-1.jpg';
+import cpDetail2 from '../assets/projects/conectaplay-detalle-2.jpg';
 import upsteppers from '../assets/projects/upsteppers.png';
 import lalocura from '../assets/projects/lalocura.png';
 import optica from '../assets/projects/optica-alemania.jpg';
@@ -34,7 +34,8 @@ import cRomvet from '../assets/projects/c-romvet.jpg';
  * - Pley ↔ ConectaPlay: never publish both. «Pley» was ConectaPlay's old name (Oscar, 28 nov 2026): only ConectaPlay is published, as live (not «en desarrollo»).
  * - Covers of Óptica Alemania and Abogados Lobo (abogadosbucaramanga.com) re-captured from the live sites on 28 nov 2026 (authorised by Oscar).
  * - Statum: own product «En desarrollo», no link (Oscar, 28 nov 2026). No capture, URL or description yet → text-only card, see inDevelopment.
- * - ConectaPlay cover: real app screens from app.conectaplay.co onboarding (public, before login); inner screens need login → not captured.
+ * - ConectaPlay cover: real app screens (onboarding + match detail captured by Oscar with his player account, 28 nov 2026).
+ *   Never use the wallet or profile screens (balance, payments, email). No owner panel exists in the captures.
  * - Fuera del Molde is not a project of its own: Oscar worked on its frontend at Grupo Tecnológico CATO (see About).
  */
 export type ProjectKind = 'client' | 'own-product' | 'concept-demo' | 'in-development';
@@ -102,11 +103,12 @@ export const projects: PortfolioProject[] = [
       en: 'Our own product: real-time bookings, payments and an admin dashboard for sports complexes.',
     },
     cover: conectaplay,
-    coverAlt: { es: 'Tres pantallas reales de la app ConectaPlay: «Encuentra tu próximo partido», «Reserva tu cupo en segundos» y «Llega y juega»', en: 'Three real ConectaPlay app screens: “Find your next match”, “Book your spot in seconds” and “Show up and play”' },
+    coverAlt: { es: 'Pantallas reales de la app ConectaPlay: onboarding «Encuentra tu próximo partido» y el detalle de un partido con cancha, precio, fecha, cupos, mapa y política de cancelación', en: 'Real ConectaPlay app screens: the “Find your next match” onboarding and a match detail with pitch, price, date, spots, map and cancellation policy' },
+    // Oscar (28 nov 2026, 10:20 pm): the match detail is ConectaPlay's main screen. Real captures from his player account.
     phoneShots: [
-      { src: cpOnb1, alt: { es: 'ConectaPlay: «Encuentra tu próximo partido»', en: 'ConectaPlay: “Find your next match”' } },
-      { src: cpOnb2, alt: { es: 'ConectaPlay: «Reserva tu cupo en segundos»', en: 'ConectaPlay: “Book your spot in seconds”' } },
-      { src: cpOnb3, alt: { es: 'ConectaPlay: «Llega y juega»', en: 'ConectaPlay: “Show up and play”' } },
+      { src: cpDetail1, alt: { es: 'ConectaPlay: detalle de un partido de fútbol 9 con foto de la cancha, precio por jugador, fecha y cupos (4 de 18)', en: 'ConectaPlay: 9-a-side match detail with pitch photo, price per player, date and spots (4 of 18)' } },
+      { src: cpDetail2, alt: { es: 'ConectaPlay: mapa de la cancha, organizador verificado y política de cancelación del partido', en: 'ConectaPlay: pitch map, verified organizer and the match cancellation policy' } },
+      { src: cpOnb1, alt: { es: 'ConectaPlay: onboarding «Encuentra tu próximo partido»', en: 'ConectaPlay onboarding: “Find your next match”' } },
     ],
     hasCase: true, externalUrl: 'https://app.conectaplay.co/', published: true, displayOrder: 3, heroPreview: true,
   },

@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { Locale } from '../i18n/index';
-import conectaplay from '../assets/projects/conectaplay.png';
+import conectaplay from '../assets/projects/conectaplay-app.jpg';
 import upsteppers from '../assets/projects/upsteppers.png';
 import lalocura from '../assets/projects/lalocura.png';
 import optica from '../assets/projects/optica-alemania.jpg';
@@ -30,7 +30,8 @@ import cRomvet from '../assets/projects/c-romvet.jpg';
  * - Concepts are unsolicited design projects, never clients: always labelled «Concepto».
  * - Pley ↔ ConectaPlay: never publish both. «Pley» was ConectaPlay's old name (Oscar, 28 nov 2026): only ConectaPlay is published, as live (not «en desarrollo»).
  * - Covers of Óptica Alemania and Abogados Lobo (abogadosbucaramanga.com) re-captured from the live sites on 28 nov 2026 (authorised by Oscar).
- * - Statum: «En desarrollo» (Oscar, 28 nov 2026). No capture, URL or description yet → text-only card, see inDevelopment.
+ * - Statum: own product «En desarrollo», no link (Oscar, 28 nov 2026). No capture, URL or description yet → text-only card, see inDevelopment.
+ * - ConectaPlay cover: real app screens from app.conectaplay.co onboarding (public, before login); inner screens need login → not captured.
  * - Fuera del Molde is not a project of its own: Oscar worked on its frontend at Grupo Tecnológico CATO (see About).
  */
 export type ProjectKind = 'client' | 'own-product' | 'concept-demo' | 'in-development';
@@ -96,7 +97,7 @@ export const projects: PortfolioProject[] = [
       en: 'Our own product: real-time bookings, payments and an admin dashboard for sports complexes.',
     },
     cover: conectaplay,
-    coverAlt: { es: 'Pantalla de ConectaPlay «Encuentra tu próximo partido» con mapa de canchas', en: 'ConectaPlay “Find your next match” screen with a map of pitches' },
+    coverAlt: { es: 'Tres pantallas reales de la app ConectaPlay: «Encuentra tu próximo partido», «Reserva tu cupo en segundos» y «Llega y juega»', en: 'Three real ConectaPlay app screens: “Find your next match”, “Book your spot in seconds” and “Show up and play”' },
     hasCase: true, externalUrl: 'https://app.conectaplay.co/', published: true, displayOrder: 3, heroPreview: true,
   },
   {
@@ -153,8 +154,9 @@ export const projects: PortfolioProject[] = [
 /** Projects Oscar confirmed but that are not live yet: text-only card, no invented description or capture. */
 export interface InDevelopment { slug: string; title: string; sector: L; note: L }
 export const inDevelopment: InDevelopment[] = [
-  { slug: 'statum', title: 'Statum', sector: { es: 'Gestión electoral', en: 'Electoral management' },
-    note: { es: 'Plataforma en desarrollo. Publicaré capturas y detalles cuando esté lista.', en: 'Platform in development. Screenshots and details will be published when it is ready.' } },
+  // Oscar (28 nov 2026, 9:35 pm): own product, in development, no public link. The sector shown in the mockups is not confirmed → not published.
+  { slug: 'statum', title: 'Statum', sector: { es: 'Producto propio', en: 'Own product' },
+    note: { es: 'Producto propio en desarrollo. Publicaré capturas y detalles cuando esté listo.', en: 'Own product in development. Screenshots and details will be published when it is ready.' } },
 ];
 
 export interface Concept { slug: string; title: string; sector: L; city: string; shows: L; cover: ImageMetadata }

@@ -36,8 +36,8 @@ const fallback = await getImage({ src: heroPhoto, width: 720, format: 'jpeg', qu
     </div>
     <div class="hero-photo">
       <picture>
-        <source media="(max-width: 639px)" type="image/avif" srcset={m.avif} sizes="40vw" />
-        <source media="(max-width: 639px)" type="image/webp" srcset={m.webp} sizes="40vw" />
+        <source media="(max-width: 639px)" type="image/avif" srcset={m.avif} sizes="52vw" />
+        <source media="(max-width: 639px)" type="image/webp" srcset={m.webp} sizes="52vw" />
         <source type="image/avif" srcset={d.avif} sizes="(min-width:1024px) 34vw, 44vw" />
         <source type="image/webp" srcset={d.webp} sizes="(min-width:1024px) 34vw, 44vw" />
         <img src={fallback.src} alt={heroPhotoAlt[lang]} width={heroPhoto.width} height={heroPhoto.height} loading="eager" fetchpriority="high" decoding="async" />

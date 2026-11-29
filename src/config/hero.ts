@@ -9,7 +9,7 @@ import heroOscarMobile from '../assets/oscar/hero-oscar-mobile.jpg';
  * Rule: no gradients or overlays on top of the photo.
  */
 export const heroPhoto: ImageMetadata = heroOscar;
-/** Mobile art direction (< 640 px): tighter 4:5 crop of the same photo (face and shoulders) so the projects strip fits in the first screen. */
+/** Mobile art direction (< 640 px): taller, tighter crop of the same photo (786×1100, face to crossed arms) so the projects strip fits in the first screen. */
 export const heroPhotoMobile: ImageMetadata = heroOscarMobile;
 export const heroPhotoAlt = {
   es: 'Oscar García, desarrollador web, con sudadera negra y los brazos cruzados sobre un fondo oscuro',

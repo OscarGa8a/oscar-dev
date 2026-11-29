@@ -16,6 +16,10 @@ import servicios from '../../assets/projects/optica/optica-servicios.jpg';
 import procedimientos from '../../assets/projects/optica/optica-procedimientos.jpg';
 import contacto from '../../assets/projects/optica/optica-contacto.jpg';
 import inicioMovil from '../../assets/projects/optica/optica-inicio-movil.jpg';
+import nosotrosMovil from '../../assets/projects/optica/optica-nosotros-movil.jpg';
+import serviciosMovil from '../../assets/projects/optica/optica-servicios-movil.jpg';
+import procedimientosMovil from '../../assets/projects/optica/optica-procedimientos-movil.jpg';
+import contactoMovil from '../../assets/projects/optica/optica-contacto-movil.jpg';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const slug = 'optica-alemania';
@@ -26,6 +30,9 @@ const L = caseLabels[lang];
 const site = 'https://oscardev.co';
 const crumbs = [{ href: projectsIndexUrl(lang), label: L.crumbs }, { label: p.title }];
 const shots: Record<string, typeof inicio> = { inicio, nosotros, servicios, procedimientos, contacto };
+// Real 390 px captures of opticaalemania.co (Playwright, 28 nov 2026, unedited): shown instead of the laptop on phones.
+const mobileShots: Record<string, typeof inicio> = { inicio: inicioMovil, nosotros: nosotrosMovil, servicios: serviciosMovil, procedimientos: procedimientosMovil, contacto: contactoMovil };
+const mobileSuffix = lang === 'es' ? ' (versión móvil)' : ' (mobile version)';
 const next = getProject(n.next.slug);
 const pad = (i: number) => String(i).padStart(2, '0');
 const facts: [string, string][] = [[L.kind, kindLabel[p.kind][lang]], [L.sector, p.sector[lang]], [L.city, p.city?.[lang] ?? '']];
@@ -104,6 +111,7 @@ const total = pad(n.work.pages.length);
         {n.work.pages.map((pg, i) => (
           <div class="op-panel" role="tabpanel" id={`op-panel-${pg.key}`} aria-labelledby={`op-tab-${pg.key}`} tabindex="0">
             <div class="op-laptop"><div class="screen"><Image src={shots[pg.key]} alt={pg.alt} widths={[480, 720, 960, 1280]} sizes="(min-width:1024px) 62vw, 92vw" loading="lazy" /></div><div class="base" aria-hidden="true"></div></div>
+            <div class="op-phone-shot"><Image src={mobileShots[pg.key]} alt={pg.alt + mobileSuffix} widths={[280, 420, 585]} sizes="(max-width:767px) 66vw, 1px" loading="lazy" /></div>
             <p class="op-desc"><span class="n">{pad(i + 1)} / {total}</span> {pg.desc}</p>
           </div>
         ))}

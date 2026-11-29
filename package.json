@@ -12,10 +12,12 @@
     "build": "astro build",
     "assets": "node scripts/generate-brand-assets.mjs",
     "check": "astro check",
-    "validate": "pnpm check && pnpm build && pnpm test:dist",
+    "validate": "pnpm check && pnpm test && pnpm build && pnpm test:dist",
     "audit:lighthouse": "node scripts/run-lighthouse.mjs",
     "preview": "astro preview",
     "astro": "astro",
+    "test": "node --test tests/*.test.mjs",
+    "test:cta-e2e": "node scripts/test-cta-event-e2e.mjs",
     "test:dist": "node scripts/check-seo-dist.mjs"
   },
   "dependencies": {

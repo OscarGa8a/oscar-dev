@@ -407,3 +407,6 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
   - La Locura: inicio (escritorio y móvil). Más abajo la página carga sus imágenes en diferido y las capturas completas salían vacías.
 - SEO: title, description, canonical y hreflang de las 4 páginas (ES y EN) son idénticos a producción (comparado contra oscardev.co). Contraste AA: 0 fallos a 390 y 1280. Test nuevo `tests/cases-v2.test.mjs`.
 - Las fotos de personas que aparecen son las que publican los sitios de los clientes (equipo de Abogados Lobo, modelos de Upsteppers).
+### Logo real de Duarte's en «Siguiente proyecto» — 28 nov 2026, 11:25 pm (NEXUS, 11:17 pm)
+- El mono de #68 es inventado: no se usa ninguna mascota. Se usa el **logo real** (diamante dorado «DUARTES Auto Detailing»), descargado tal cual de https://duartesautodetailing.com/images/logo.png (226×67 PNG, sin editar) en `src/assets/projects/duartes-logo.png`, más la captura real del sitio que ya había.
+- Campo nuevo `logo` en `PortfolioProject` (solo Duarte's). En el bloque «Siguiente proyecto» del caso ConectaPlay se muestra sobre una ficha oscura, porque el logo es dorado sobre transparente.

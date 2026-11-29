@@ -14,3 +14,9 @@ test('ConectaPlay case narrative: confirmed stack, in operation, no invented dat
   assert.match(c, /p\.phoneShots/); assert.doesNotMatch(c, /billetera|perfil|wallet|profile/i);
   assert.match(read('src/components/pages/CasePage.astro'), /narratives\[slug\]/);
 });
+
+test('Duarte’s next-project block uses the real logo, never a mascot', () => {
+  const p = readFileSync(new URL('../src/data/projects.ts', import.meta.url), 'utf8');
+  assert.match(p, /import duartesLogo from '\.\.\/assets\/projects\/duartes-logo\.png'/);
+  assert.doesNotMatch(p, /mascot|mascota|monkey|\bmono\b/i);
+});

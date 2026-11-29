@@ -1,6 +1,9 @@
 import type { ImageMetadata } from 'astro';
 import type { Locale } from '../i18n/index';
 import conectaplay from '../assets/projects/conectaplay-app.jpg';
+import cpOnb1 from '../assets/projects/conectaplay-onboarding-1.jpg';
+import cpOnb2 from '../assets/projects/conectaplay-onboarding-2.jpg';
+import cpOnb3 from '../assets/projects/conectaplay-onboarding-3.jpg';
 import upsteppers from '../assets/projects/upsteppers.png';
 import lalocura from '../assets/projects/lalocura.png';
 import optica from '../assets/projects/optica-alemania.jpg';
@@ -54,6 +57,8 @@ export interface PortfolioProject {
   published: boolean;
   displayOrder: number;
   heroPreview?: boolean;
+  /** Real phone screens (public part of the app). When present, device cards show phones instead of a laptop. */
+  phoneShots?: { src: ImageMetadata; alt: L }[];
 }
 
 export const kindLabel: Record<ProjectKind, L> = {
@@ -98,6 +103,11 @@ export const projects: PortfolioProject[] = [
     },
     cover: conectaplay,
     coverAlt: { es: 'Tres pantallas reales de la app ConectaPlay: «Encuentra tu próximo partido», «Reserva tu cupo en segundos» y «Llega y juega»', en: 'Three real ConectaPlay app screens: “Find your next match”, “Book your spot in seconds” and “Show up and play”' },
+    phoneShots: [
+      { src: cpOnb1, alt: { es: 'ConectaPlay: «Encuentra tu próximo partido»', en: 'ConectaPlay: “Find your next match”' } },
+      { src: cpOnb2, alt: { es: 'ConectaPlay: «Reserva tu cupo en segundos»', en: 'ConectaPlay: “Book your spot in seconds”' } },
+      { src: cpOnb3, alt: { es: 'ConectaPlay: «Llega y juega»', en: 'ConectaPlay: “Show up and play”' } },
+    ],
     hasCase: true, externalUrl: 'https://app.conectaplay.co/', published: true, displayOrder: 3, heroPreview: true,
   },
   {

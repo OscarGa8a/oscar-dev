@@ -2,7 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import type { Locale } from '../../i18n/index';
 import { homeCopy } from '../../i18n/home';
-import { publishedProjects, projectsIndexUrl } from '../../data/projects';
+import { publishedProjects, projectsIndexUrl, inDevelopment, kindLabel } from '../../data/projects';
 import ProjectCard from './ProjectCard.astro';
 import Heading from './Heading.astro';
 interface Props { lang: Locale }
@@ -24,27 +24,42 @@ const c = homeCopy[lang].projects;
     <ul class="track" id="proj-track" tabindex="0">
       {publishedProjects.map((p) => (
         <li>
-          <ProjectCard p={p} lang={lang} location="projects_carousel" />
+          <ProjectCard p={p} lang={lang} location="projects_carousel" device />
+        </li>
+      ))}
+      {inDevelopment.map((d) => (
+        <li>
+          {/* Statum (Oscar, 28 nov 2026): own product in development, no link and no capture → text-only card. */}
+          <div class="card dev dev-card" id={`carrusel-${d.slug}`}>
+            <div class="dev-stage is-empty" aria-hidden="true"><span>{d.title}</span></div>
+            <div class="body">
+              <span class="type">{d.sector[lang]}</span>
+              <h3>{d.title}</h3>
+              <p>{d.note[lang]}</p>
+              <span class="kind">{kindLabel['in-development'][lang]}</span>
+            </div>
+          </div>
         </li>
       ))}
     </ul>
   </div>
   <div class="wrap proj-foot">
-    <div class="progress" role="presentation"><i id="proj-progress"></i></div>
+    <div class="progress segs" role="presentation" id="proj-progress">{[...publishedProjects, ...inDevelopment].map(() => <i></i>)}</div>
     <span class="swipe" aria-hidden="true">{c.swipe}</span>
     <a class="text-link proj-all" href={projectsIndexUrl(lang)}>{c.all}<Icon name="ph:arrow-right" aria-hidden="true" /></a>
   </div>
 </section>
 <script>
   const track = document.getElementById('proj-track')!;
-  const bar = document.getElementById('proj-progress')!;
+  const segs = [...document.querySelectorAll<HTMLElement>('#proj-progress i')];
   const prev = document.querySelector<HTMLButtonElement>('.carousel-btns .prev')!;
   const next = document.querySelector<HTMLButtonElement>('.carousel-btns .next')!;
   const update = () => {
     const max = track.scrollWidth - track.clientWidth;
-    const ratio = track.clientWidth / track.scrollWidth;
-    const pos = max > 0 ? track.scrollLeft / max : 1;
-    bar.style.width = `${(ratio + (1 - ratio) * pos) * 100}%`;
+    // Segmented bar (mockup #79): one segment per card; the ones in view are lit.
+    const cards = [...track.children] as HTMLElement[];
+    const l = track.scrollLeft, r = l + track.clientWidth;
+    cards.forEach((c, i) => segs[i]?.classList.toggle('on', c.offsetLeft + c.offsetWidth * .5 > l && c.offsetLeft + c.offsetWidth * .5 < r + 1));
     prev.disabled = track.scrollLeft <= 2;
     next.disabled = track.scrollLeft >= max - 2;
   };

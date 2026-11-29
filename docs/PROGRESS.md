@@ -317,3 +317,11 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 - **Abogados Lobo**: se mantiene el nombre.
 - **«Concepto / demo»**: confirmado para todos los conceptos (ya era la etiqueta única de la sección).
 - Tests: `tests/projects-decisions.test.mjs` cubre portada y Statum.
+
+### Rama 7 `feat/home-carrusel-proyectos` (desde feat/home-sobre-mi-foto + cherry-pick de feat/proyectos-decisiones) — 28 nov 2026, 10:10 pm
+- Base: `feat/home-sobre-mi-foto` + cherry-pick de los 2 commits de `feat/proyectos-decisiones` (conflictos solo en `home.css`/`PROGRESS.md` por bloques añadidos al final; resueltos conservando ambos).
+- Tarjetas con **composición de dispositivo** (#79/#62): portátil dibujado en CSS con la captura real dentro (Óptica, Abogados Lobo, Duarte's, Upsteppers, La Locura, Riplai) y, para ConectaPlay, **dos teléfonos con pantallas reales del onboarding público** de app.conectaplay.co (`src/assets/projects/conectaplay-onboarding-1..3.jpg`, nuevo campo `phoneShots`). Solo marcos CSS; ninguna imagen generada.
+- **Statum** al final del carrusel: tarjeta de solo texto «Producto propio · En desarrollo», **sin enlace** ni captura.
+- Barra de progreso **segmentada** (un segmento por tarjeta, se encienden las visibles) y en móvil a todo el ancho, como #62. Flechas sin cambios (ya existían).
+- No se usan Los Ángeles Glamping (concepto, no proyecto) ni las etiquetas del mockup («Contenido digital», «Concept demo»): se mantienen las reales (Sitio web / Web app, Cliente / Producto propio).
+- Test nuevo `tests/carousel.test.mjs`.

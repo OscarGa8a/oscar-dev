@@ -420,3 +420,11 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 - Campo nuevo `logo` en `PortfolioProject` (solo Duarte's). En el bloque «Siguiente proyecto» del caso ConectaPlay se muestra sobre una ficha oscura, porque el logo es dorado sobre transparente.
 
 - Caso Duarte's (rama 16): el logo real (el mismo PNG sin editar) aparece en el hero oscuro, encima de «01 / Caso de estudio». No se usa ninguna mascota.
+## «Así se vive»: pestaña Propietarios (mockups #88/#11/#41/#42), 28 nov 2026
+
+- «Así se vive» del caso ConectaPlay ahora tiene pestañas accesibles **Jugadores / Propietarios** (WAI-ARIA: activación automática, ←/→, Inicio/Fin; sin JS se ven las dos vistas).
+- Propietarios usa SOLO 4 capturas reales que aprobó Oscar (cuenta de prueba «Owner User»): `propietario_lugares.png`, `propietario_espacios.png`, `propietario_espacio_detalle.png` ($160.000/h, $8.889 por jugador, «Crear partido») y `propietario_partidos_historial.png`. Los JPG optimizados están en `src/assets/projects/conectaplay-owner-*.jpg`, con alt descriptivo ES/EN.
+- **Prohibidas y sin usar:** `propietario_ganancias.png`, `propietario_perfil.png`, `propietario_partidos_proximos.png` (lo asegura un test).
+- Edición mínima, sin cambiar datos. En lugares y espacio-detalle solo se tapó el puntero del mouse. Espacios se recortó sin la barra inferior (el puntero estaba sobre un ícono). Historial se recortó sin las pestañas (el puntero tapaba «HISTORIAL»), sin la franja «6 partidos organizados / $0 ingresos» (para no mostrar métricas) y sin la barra inferior. Se conservan las insignias «CANCELADO» y los totales tal cual.
+- No se usaron en el recorrido de la home: ese recorrido es el flujo del jugador (Descubrir → Elegir → Inscribirse) y las pantallas de propietario no corresponden.
+- Contraste AA: 0 fallos a 390/1280.

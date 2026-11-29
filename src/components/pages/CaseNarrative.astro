@@ -21,6 +21,7 @@ const crumbs = [{ href: projectsIndexUrl(lang), label: L.crumbs }, { label: p.ti
 const shots = p.phoneShots ?? [];
 const live = (p.journey ?? shots.map((_, i) => i)).map((i) => shots[i]).filter(Boolean);
 const next = getProject(n.next.slug);
+const owners = p.ownerShots ?? [];
 const pad = (i: number) => String(i).padStart(2, '0');
 const schema = [{
   '@type': 'CreativeWork', '@id': new URL(Astro.url.pathname, site).href + '#case',
@@ -89,13 +90,29 @@ const schema = [{
           <p class="cn-eyebrow"><span class="num">04</span> / {n.live.eyebrow}</p>
           <h2 class="h2" id="cn-live-title">{n.live.h2a} <span class="accent">{n.live.h2b}</span></h2>
           <p class="cn-body">{n.live.body}</p>
-          <p class="cn-pill"><Icon name="ph:users-three" aria-hidden="true" />{n.live.tab}</p>
         </div>
       </div>
-      <ol class="cn-screens">
-        {live.map((s, i) => <li><div class="cn-phone"><Image src={s.src} alt={s.alt[lang]} widths={[260, 390, 520]} sizes="(min-width:1024px) 17rem, 70vw" loading="lazy" /></div><p><span>{pad(i + 1)}</span> {n.live.screens[i]}</p></li>)}
-      </ol>
-      <p class="cn-caption">{n.live.caption}</p>
+      <div class="cn-views" data-cn-tabs>
+        <div class="cn-tablist" role="tablist" aria-label={n.live.tabsLabel}>
+          <button type="button" role="tab" id="cn-tab-players" aria-controls="cn-panel-players" aria-selected="true" tabindex="0"><Icon name="ph:users-three" aria-hidden="true" />{n.live.tab}</button>
+          {owners.length > 0 && <button type="button" role="tab" id="cn-tab-owners" aria-controls="cn-panel-owners" aria-selected="false" tabindex="-1"><Icon name="ph:storefront" aria-hidden="true" />{n.live.ownerTab}</button>}
+        </div>
+        <div class="cn-panel" role="tabpanel" id="cn-panel-players" aria-labelledby="cn-tab-players" tabindex="0">
+          <ol class="cn-screens">
+            {live.map((s, i) => <li><div class="cn-phone"><Image src={s.src} alt={s.alt[lang]} widths={[260, 390, 520]} sizes="(min-width:1024px) 17rem, 70vw" loading="lazy" /></div><p><span>{pad(i + 1)}</span> {n.live.screens[i]}</p></li>)}
+          </ol>
+          <p class="cn-caption">{n.live.caption}</p>
+        </div>
+        {owners.length > 0 && (
+          <div class="cn-panel" role="tabpanel" id="cn-panel-owners" aria-labelledby="cn-tab-owners" tabindex="0">
+            <p class="cn-body cn-owner-body">{n.live.ownerBody}</p>
+            <ol class="cn-screens is-four">
+              {owners.map((s, i) => <li><div class:list={["cn-phone", { fit: s.src.width / s.src.height > 0.55 }]}><Image src={s.src} alt={s.alt[lang]} widths={[260, 390]} sizes="(min-width:1024px) 14rem, 70vw" loading="lazy" /></div><p><span>{pad(i + 1)}</span> {n.live.ownerScreens[i]}</p></li>)}
+            </ol>
+            <p class="cn-caption">{n.live.ownerCaption}</p>
+          </div>
+        )}
+      </div>
     </div>
   </section>
 
@@ -143,3 +160,27 @@ const schema = [{
     </div>
   </section>
 </PageShell>
+
+<script>
+  // Jugadores / Propietarios tabs (WAI-ARIA, automatic activation; ←/→, Home/End). Without JS both views stay visible.
+  document.querySelectorAll<HTMLElement>('[data-cn-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    if (tabs.length < 2) return;
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+    let idx = 0;
+    const select = (i: number, focus = false) => {
+      idx = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => { const on = k === idx; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
+      if (focus) tabs[idx].focus();
+    };
+    root.classList.add('is-js');
+    select(0);
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => select(k));
+      t.addEventListener('keydown', (e) => {
+        const map: Record<string, number> = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: tabs.length - 1 };
+        if (e.key in map) { e.preventDefault(); select(map[e.key], true); }
+      });
+    });
+  });
+</script>

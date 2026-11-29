@@ -20,3 +20,11 @@ test('Duarte’s next-project block uses the real logo, never a mascot', () => {
   assert.match(p, /import duartesLogo from '\.\.\/assets\/projects\/duartes-logo\.png'/);
   assert.doesNotMatch(p, /mascot|mascota|monkey|\bmono\b/i);
 });
+
+test('ConectaPlay owner tab: only the 4 approved captures, accessible tabs', () => {
+  const p = readFileSync(new URL('../src/data/projects.ts', import.meta.url), 'utf8');
+  for (const f of ['lugares', 'espacios', 'espacio-detalle', 'historial']) assert.match(p, new RegExp(`conectaplay-owner-${f}\\.jpg`));
+  assert.doesNotMatch(p.replace(/\/\/ Not used on purpose:[^\n]*/, ''), /ganancias|propietario_perfil|partidos_proximos|owner-(ganancias|perfil|proximos)/);
+  const c = readFileSync(new URL('../src/components/pages/CaseNarrative.astro', import.meta.url), 'utf8');
+  for (const x of ['role="tablist"', 'id="cn-tab-owners"', 'role="tabpanel"', 'aria-controls="cn-panel-owners"']) assert.ok(c.includes(x), x);
+});

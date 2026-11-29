@@ -366,3 +366,9 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 - **Huecos documentados (no publicados):** vista de propietarios / panel (sin capturas: pestaña «Propietarios» de #88 sin hacer); PostGIS y Cloudflare (salen en #46, no confirmados); métricas (ninguna); mascota de Duarte's (#68, falta permiso).
 - **Para revisar antes de producción:** en las capturas se ve el organizador «Owner User / Dueño de cancha» (parece un nombre genérico o de prueba) y la etiqueta «Cancelado» junto a «Abierto» en el detalle del partido. No hay nombres completos ni fotos de otros jugadores (solo iniciales A–D).
 - Contraste: 0 textos bajo AA (390 y 1280, ES y EN). Test nuevo `tests/case-conectaplay.test.mjs`.
+
+### Hero de escritorio a sangre (#124) — 28 nov 2026, 11:05 pm (decisión de Oscar, 10:53 pm)
+- ≥1024 px: la foto A deja de ser una tarjeta. Va a sangre: pegada al borde derecho de la ventana (también por encima de 1680 px), sin esquinas redondeadas, y apoyada en la franja de proyectos (entra 1,75rem por debajo de la esquina redondeada de la franja). `object-fit: cover`, encuadre 50% 18% (cara y brazos cruzados a 1280×800).
+- Sin degradados ni overlays: ningún texto queda encima de la foto. El H1 SEO no cambia. Contraste AA: 0 fallos a 390 y 1280.
+- Mismos AVIF/WebP responsive (`sizes` pasa a 47vw en escritorio). Límite: el original mide 864 px de ancho, así que a 1920 px se muestra a ~1050 px (un poco ampliada). Si Oscar tiene la foto A en mayor resolución, basta con reemplazar `src/assets/oscar/hero-oscar.jpg`.
+- Móvil (<640 px) sin cambios: la franja empieza en y≈585 a 390×844.

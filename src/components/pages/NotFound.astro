@@ -16,7 +16,7 @@ const t = {
     eyebrow: 'Error / 404',
     h1a: 'Parece que nos salimos', h1b: 'de la ruta.',
     body: 'La página que buscas no existe, cambió de dirección o todavía no está disponible. Pero hay otros caminos que podemos explorar.',
-    home: 'Volver al inicio', projects: 'Explorar proyectos',
+    home: 'Volver al inicio', projects: 'Explorar proyectos', whatsapp: 'Escríbeme por WhatsApp',
     tagline: 'Diseño y desarrollo digital.', social: 'Redes sociales',
   },
   en: {
@@ -25,7 +25,7 @@ const t = {
     eyebrow: 'Error / 404',
     h1a: 'Looks like we went', h1b: 'off the route.',
     body: 'The page you are looking for does not exist, has moved or is not available yet. But there are other paths we can explore.',
-    home: 'Back to home', projects: 'Explore projects',
+    home: 'Back to home', projects: 'Explore projects', whatsapp: 'Message me on WhatsApp',
     tagline: 'Digital design and development.', social: 'Social media',
   },
 }[lang];
@@ -56,6 +56,8 @@ const socials = [
       <div class="nf-ctas">
         <a class="btn btn-orange" href={homeHref}><Icon name="ph:arrow-left" aria-hidden="true" />{t.home}</a>
         <a class="btn btn-line" href={projectsHref}>{t.projects}</a>
+        {/* Visible WhatsApp CTA (Oscar, 28 nov 2026, 9:35 pm), measured like every other WhatsApp link. */}
+        <a class="btn btn-wa" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-location="404_cta"><Icon name="ph:whatsapp-logo" aria-hidden="true" />{t.whatsapp}</a>
       </div>
     </div>
     <footer class="nf-footer">
@@ -80,6 +82,9 @@ const socials = [
   .nf-copy { grid-area: copy; }
   .nf-ctas { grid-area: ctas; display: flex; flex-wrap: wrap; gap: .85rem; align-content: flex-start; }
   .nf-ctas .btn { min-height: 3.5rem; padding-inline: 1.7rem; font-size: 1.0625rem; }
+  .nf-ctas .btn-wa { border: 1.5px solid rgba(235,221,202,.28); color: var(--ivory); background: transparent; }
+  .nf-ctas .btn-wa :global(svg) { color: #25D366; width: 1.3em; height: 1.3em; }
+  .nf-ctas .btn-wa:hover { background: rgba(235,221,202,.08); }
   @media (max-width: 639px) { .nf-ctas { flex-direction: column; } .nf-ctas .btn { width: 100%; } .nf-foot { flex-direction: column; align-items: flex-start; } }
   .nf .btn-line { color: var(--ivory); }
   .nf-art { grid-area: art; position: relative; min-height: 16rem; display: grid; place-items: center; overflow: hidden; }

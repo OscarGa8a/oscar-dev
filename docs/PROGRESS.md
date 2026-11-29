@@ -186,3 +186,7 @@ Sale de `feat/404-v2` (9fa3d42); no modifica esa rama. Referencias: #86 (desktop
 
 ### Conflictos esperados
 - Ninguno con la cadena de la home (toca solo `NotFound.astro` y el script de 404). Fusionar después de `feat/404-v2` (es su continuación directa).
+
+### Respuestas de Oscar (28 nov 2026, 9:35 pm) aplicadas aquí
+- **Texto EN de la 404: aprobado** tal cual («Looks like we went off the route.»).
+- **Botón de WhatsApp visible** en ES («Escríbeme por WhatsApp») y EN («Message me on WhatsApp»), junto a los otros dos CTA, con el enlace corto de siempre (`whatsappUrl`) y medido: `data-event="whatsapp_click" data-event-location="404_cta"` (el icono del pie sigue midiendo con `location=404`). Copys reutilizados de la página de contacto, no inventados. `scripts/check-404-dist.mjs` exige ahora el CTA medido en las dos 404.

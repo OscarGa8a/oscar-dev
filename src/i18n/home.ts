@@ -99,11 +99,14 @@ const es = {
     h2a: '¿Qué tienes', h2b: 'en mente?',
     body: 'Cuéntame qué quieres crear, mejorar o solucionar en tu negocio. Revisamos juntos qué solución digital tiene sentido para tu proyecto.',
     cta: 'Cuéntame tu proyecto', email: 'Enviar un correo',
+    top: 'Oscar Dev · Contacto', mark: ['Diseño, desarrollo', 'y soluciones digitales'],
   },
   footer: {
     tagline: 'Soluciones digitales', home: 'Inicio', faq: 'Preguntas frecuentes', local: 'Diseño web en Villavicencio', usa: 'Negocios latinos en EE. UU.',
     made: 'Desarrollado con pasión desde Colombia', rights: 'Todos los derechos reservados.',
     social: 'Redes sociales',
+    about: 'Diseño y desarrollo digital independiente, con soluciones pensadas para negocios reales.',
+    explore: 'Explorar', contactCol: 'Contacto', socialCol: 'En redes',
   },
 };
 
@@ -207,11 +210,14 @@ const en: HomeCopy = {
     h2a: 'What do you', h2b: 'have in mind?',
     body: 'Tell me what you want to create, improve or solve in your business. Together we’ll work out which digital solution makes sense for your project.',
     cta: 'Tell me about your project', email: 'Send an email',
+    top: 'Oscar Dev · Contact', mark: ['Design, development', 'and digital solutions'],
   },
   footer: {
     tagline: 'Digital solutions', home: 'Home', faq: 'FAQ', local: 'Web design in Villavicencio', usa: 'Hispanic businesses in the US',
     made: 'Built with passion in Colombia', rights: 'All rights reserved.',
     social: 'Social media',
+    about: 'Independent digital design and development, with solutions built for real businesses.',
+    explore: 'Explore', contactCol: 'Contact', socialCol: 'Social',
   },
 };
 

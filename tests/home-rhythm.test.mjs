@@ -48,3 +48,13 @@ test('method (rama 5): vertical list with result line, decorative numbers readab
   assert.match(m, /resultLabel/);
   assert.ok(ratio('#8A8178', token('--ink')) >= 3, 'inactive step numbers (large text) need 3:1 on ink');
 });
+
+test('final CTA (rama 2): orange band, accent and text readable on orange, footer keeps NAP and local landings', () => {
+  const c = read('Contact.astro');
+  assert.match(c, /class="section surface-orange"/);
+  const orange = token('--orange');
+  assert.ok(ratio(token('--accent-on-orange'), orange) >= 4.5, 'accent on orange');
+  assert.ok(ratio(token('--ink'), orange) >= 4.5, 'ink on orange');
+  for (const k of ['phoneDisplay', 'hours', 'city', 'f.local', 'f.usa', 'hola@oscardev.co']) assert.ok(c.includes(k), `footer keeps ${k}`);
+  assert.doesNotMatch(c, /youtube/i);
+});

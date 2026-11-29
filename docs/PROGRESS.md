@@ -196,3 +196,22 @@ Sale de `feat/home-servicios-oscuro` (rama 4). Referencias: #5/#83 (desktop) y #
 ### Decisiones
 - No se usan las variantes #76/#49 (con cifras «+x%»).
 - No se añaden los iconos por paso de la variante derecha de #63.
+
+## feat/cta-final-footer — rama 2 del brief (2026-11-28, sin merge)
+
+Sale de `feat/home-metodo-oscuro` (cadena 1 → 4 → 5 → 2) para que `home.css` no choque entre ramas. Referencias: #73/#1 (desktop) y #2/#59/#50 (móvil).
+
+### Hecho
+- 09 CTA final pasa de crema con círculo naranja a **banda naranja completa** con arcos finos, «Oscar Dev · Contacto» arriba a la derecha y la marca «Diseño, desarrollo / y soluciones digitales» abajo a la derecha (textos de #1).
+- «¿Qué tienes *en mente?*»: la cursiva va en **marrón `--accent-on-orange` #5A2800 (5,43:1 sobre naranja)**, no en crema como el mockup (~2:1). Es el mismo valor que `--hero-accent` de `fix/hero-contraste`: al fusionar ambas se puede unificar el token.
+- Botón principal negro «Cuéntame tu proyecto ↗» (WhatsApp, ancho completo en móvil como #2) y se **conserva** el secundario «Enviar un correo» de producción.
+- Footer en 4 columnas como #1: marca (logo actual + descripción del mockup + «Villavicencio, Meta · Colombia»), Explorar (Inicio, Proyectos, Servicios, Precios, Sobre mí, Preguntas frecuentes, Contacto y, separadas, las 2 landings locales), Contacto (Cuéntame tu proyecto, WhatsApp con el número real, correo, horario) y En redes (Instagram, TikTok, Facebook, LinkedIn, GitHub como enlaces de texto). **Sin YouTube.** Se mantienen todos los datos NAP y enlaces de producción; «WhatsApp Business» sin número del mockup se sustituye por el número real.
+- Afecta también a las páginas internas (el CTA y el footer son el componente compartido `Contact.astro`).
+- Todos los `data-event` siguen (final_cta, footer, footer_nap, social_click).
+- Test ampliado; auditoría de contraste con Playwright: CTA y footer sin textos bajo AA en 390 y 1280.
+
+### Decisiones
+- No se pone «Colombia · Trabajo remoto» ni «Diseño con intención» del mockup: lo primero no está confirmado; se usa la ciudad real del NAP.
+
+### Dudas
+- ¿Se mantiene el botón «Enviar un correo» en la banda (el mockup solo tiene WhatsApp)? Lo dejé porque producción lo tiene y se mide.

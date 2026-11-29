@@ -809,3 +809,41 @@ a.mcard:hover .mlink svg { transform: translateX(3px); }
 .cn-yours p { margin: 0; max-width: 36rem; }
 .cn-yours-ctas { display: flex; flex-wrap: wrap; gap: .6rem; }
 .cn-yours .btn-line { border-color: rgba(235,221,202,.4); color: var(--ivory); }
+
+/* Case study narrative: Óptica Alemania (#34/#35, #39, #91, #40, #10). Real captures in CSS laptop/phone frames. */
+.op-chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.op-chips li { padding: .4rem .85rem; border-radius: 999px; border: 1px solid rgba(235,221,202,.28); font-size: .8125rem; font-weight: 600; color: var(--ivory); }
+.op-hero-devices { position: relative; padding: 0 0 2.5rem; }
+.op-laptop .screen { aspect-ratio: 16 / 10; border: .5rem solid #0b0b0c; border-bottom-width: .8rem; border-radius: .8rem .8rem 0 0; overflow: hidden; background: #0b0b0c; box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+.op-laptop .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.op-laptop .base { height: .65rem; margin-inline: -6%; border-radius: 0 0 .8rem .8rem; background: linear-gradient(180deg, #3a3a3e 0%, #1c1c1f 100%); box-shadow: 0 22px 34px -14px rgba(0,0,0,.6); }
+.op-laptop .base::before { content: ""; display: block; width: 18%; height: 40%; margin: 0 auto; border-radius: 0 0 .5rem .5rem; background: #121214; }
+.op-hero .op-laptop { width: 92%; }
+.op-phone { position: absolute; right: 0; bottom: 0; width: clamp(5.5rem, 24%, 9.5rem); aspect-ratio: 585 / 1266; border: .35rem solid #0b0b0c; border-radius: 1.1rem; overflow: hidden; background: #0b0b0c; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 20px 34px -14px rgba(0,0,0,.8); }
+.op-phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.op-items { list-style: none; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding: 1.75rem 0 0; border-top: 1px solid rgba(18,18,20,.14); display: grid; gap: 1.5rem; }
+@media (min-width: 768px) { .op-items { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+.op-items .n { font-family: var(--serif); font-style: italic; font-size: 2rem; line-height: 1; color: var(--orange-ink); }
+.op-items h3 { margin: .5rem 0 0; font-size: 1.0625rem; font-weight: 700; }
+.op-items p { margin: .4rem 0 0; font-size: .9375rem; line-height: 1.5; color: var(--muted-light); }
+.op-tabs { margin-top: clamp(2rem, 4vw, 3rem); display: grid; gap: 1.5rem; }
+.op-tablist { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .25rem; }
+.op-tablist::-webkit-scrollbar { display: none; }
+.op-tablist [role="tab"] { flex: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1.1rem; border-radius: 999px; border: 1px solid rgba(18,18,20,.22); background: transparent; color: var(--ink); font: inherit; font-weight: 600; font-size: .9375rem; cursor: pointer; }
+.op-tablist [role="tab"] .n { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--orange-ink); }
+.op-tablist [role="tab"][aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--ivory); }
+.op-tablist [role="tab"][aria-selected="true"] .n { color: var(--orange); }
+.op-tablist [role="tab"]:focus-visible, .op-arrow:focus-visible, .op-panel:focus-visible { outline: 2px solid var(--orange-ink); outline-offset: 3px; }
+.op-tabs:not(.is-js) .op-nav { display: none; }
+.op-tabs:not(.is-js) .op-panel + .op-panel { margin-top: 2rem; }
+.op-panel { max-width: 52rem; width: 100%; margin-inline: auto; }
+.op-panel[hidden] { display: none; }
+.op-desc { margin: 1.5rem 0 0; font-size: 1rem; line-height: 1.5; color: var(--muted-light); text-align: center; }
+.op-desc .n { font-weight: 700; color: var(--orange-ink); margin-right: .35rem; }
+.op-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.op-arrow { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid rgba(18,18,20,.3); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.op-arrow:hover { background: var(--ink); color: var(--ivory); }
+.op-count { font-size: .875rem; color: var(--muted-light); } .op-count b { color: var(--ink); }
+.op-pill { display: inline-flex; align-items: center; gap: .5rem; margin: 1.5rem 0 0; padding: .5rem 1rem; border-radius: 999px; background: var(--orange); color: var(--ink); font-weight: 700; font-size: .875rem; }
+.op-delivery .cn-infra { margin-top: 2rem; }
+@media (max-width: 959px) { .op-hero-devices { max-width: 34rem; margin-inline: auto; width: 100%; } }

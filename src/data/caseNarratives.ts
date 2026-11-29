@@ -127,3 +127,115 @@ export const narratives: Record<string, Record<Locale, Narrative>> = {
     },
   },
 };
+
+/**
+ * Óptica Alemania (brief §3.5, mockups #34/#35 hero, #39/#64 desafío, #91/#99 solución, #40/#61 trabajo en acción,
+ * #10/#51 entrega). Decisions by Oscar (28 nov 2026): label «Cliente»; name Sanity as the admin the client uses to
+ * change the site's photos and videos; «Sin un sitio web propio» is NOT published. Facts from src/data/cases.ts.
+ * Screens: real captures of opticaalemania.co taken with Playwright on 28 nov 2026 (unedited). No metrics.
+ */
+export interface OpticaNarrative {
+  tagline: string; chips: string[]; explore: string; visit: string;
+  challenge: { eyebrow: string; h2a: string; h2b: string; items: { title: string; desc: string }[] };
+  solution: { eyebrow: string; h2a: string; h2b: string; body: string; points: { title: string; desc: string }[] };
+  work: { eyebrow: string; h2a: string; h2b: string; body: string; tabsLabel: string; prev: string; next: string; pages: { key: string; label: string; desc: string; alt: string }[]; caption: string };
+  delivery: { eyebrow: string; h2a: string; h2b: string; pill: string; cols: { title: string; desc: string }[]; stackLabel: string; stack: string[] };
+  next: { eyebrow: string; h2a: string; h2b: string; label: string; slug: string; open: string; yoursEyebrow: string; yoursA: string; yoursB: string };
+}
+
+export const opticaNarrative: Record<Locale, OpticaNarrative> = {
+  es: {
+    tagline: 'La atención también empieza antes de llegar.',
+    chips: ['Sitio web institucional', 'Responsive', 'Proyecto entregado'],
+    explore: 'Explorar el caso', visit: 'Visitar el sitio',
+    challenge: {
+      eyebrow: 'El desafío', h2a: 'La confianza ya existía.', h2b: 'Faltaba un lugar para contarla.',
+      items: [
+        { title: 'Una sede en Barzal', desc: 'Atención optométrica, evaluaciones especializadas y venta de monturas en Barzal, Villavicencio.' },
+        { title: 'Servicios poco conocidos', desc: 'La mayoría de la gente no conoce por su nombre los servicios clínicos de una óptica: había que explicarlos con lenguaje claro y responsable.' },
+        { title: 'Consultas con contexto', desc: 'Cada consulta debía llegar a WhatsApp sabiendo qué la motivó.' },
+      ],
+    },
+    solution: {
+      eyebrow: 'La solución', h2a: 'Un sitio claro, cercano y', h2b: 'fácil de mantener.',
+      body: 'Inicio con una propuesta directa —«Cuidamos tu visión con experiencia y tecnología»— y botón para consultar por WhatsApp.',
+      points: [
+        { title: 'Información bien organizada', desc: 'Servicios explicados uno a uno, procedimientos con la tecnología en acción, atención visual infantil, monturas y la sede con «Cómo llegar» y horarios.' },
+        { title: 'Experiencia adaptable', desc: 'Páginas estáticas en Astro que cargan rápido en el celular y se adaptan a cualquier pantalla.' },
+        { title: 'Multimedia administrable', desc: 'El equipo de Óptica Alemania cambia las fotos y los videos de la web desde Sanity, su administrador de contenido.' },
+      ],
+    },
+    work: {
+      eyebrow: 'El trabajo en acción', h2a: 'Cinco páginas,', h2b: 'una misma experiencia.',
+      body: 'Recorre el sitio tal como está publicado en opticaalemania.co.', tabsLabel: 'Páginas del sitio', prev: 'Página anterior', next: 'Página siguiente',
+      pages: [
+        { key: 'inicio', label: 'Inicio', desc: 'Propuesta directa y consulta por WhatsApp desde el primer pantallazo.', alt: 'Inicio de opticaalemania.co: «Óptica Alemania: tu óptica en el Barzal, Villavicencio»' },
+        { key: 'nosotros', label: 'Nosotros', desc: 'Su historia y el compromiso con el cuidado de la salud visual.', alt: 'Página Nosotros de opticaalemania.co: «personas detrás de cada mirada»' },
+        { key: 'servicios', label: 'Servicios', desc: 'Optometría especializada, lentes de contacto, presión intraocular, ojo seco y urgencias oculares.', alt: 'Página Servicios de opticaalemania.co: «Servicios de optometría y óptica en Villavicencio»' },
+        { key: 'procedimientos', label: 'Procedimientos', desc: 'Procedimientos visuales en video, con la tecnología en acción.', alt: 'Página Procedimientos de opticaalemania.co: «Procedimientos visuales en video: así evaluamos tu visión»' },
+        { key: 'contacto', label: 'Contacto', desc: 'Cómo llegar, horarios y contacto directo por WhatsApp o llamada.', alt: 'Página Contacto de opticaalemania.co: «Contacto y cómo llegar a Óptica Alemania en Villavicencio»' },
+      ],
+      caption: 'Capturas reales de opticaalemania.co (28 nov 2026).',
+    },
+    delivery: {
+      eyebrow: 'La entrega', h2a: 'Lo que quedó', h2b: 'en línea.', pill: 'Proyecto entregado',
+      cols: [
+        { title: 'Sitio de cinco páginas', desc: 'Inicio, nosotros, servicios, procedimientos y contacto, cada una con title y descripción propios, sitemap activo y robots abierto.' },
+        { title: 'Contenido audiovisual administrable', desc: 'Fotos y videos que el equipo actualiza desde Sanity; los textos viven en el código.' },
+        { title: 'Información y contacto accesibles', desc: 'Sede con galería, «Cómo llegar», horarios, beneficios del Club Descuentos Cofrem y unas 14 variantes de WhatsApp según la intención de cada consulta.' },
+      ],
+      stackLabel: 'Tecnología', stack: ['Astro', 'Sanity'],
+    },
+    next: {
+      eyebrow: 'Siguiente proyecto', h2a: 'Las buenas ideas no terminan', h2b: 'aquí.', label: 'Siguiente caso', slug: 'abogados-lobo', open: 'Explorar proyecto',
+      yoursEyebrow: 'Tu proyecto puede ser el siguiente', yoursA: 'El siguiente puede ser', yoursB: 'el tuyo.',
+    },
+  },
+  en: {
+    tagline: 'Care also starts before you arrive.',
+    chips: ['Business website', 'Responsive', 'Delivered project'],
+    explore: 'Explore the case', visit: 'Visit the site',
+    challenge: {
+      eyebrow: 'The challenge', h2a: 'The trust was already there.', h2b: 'It needed a place to be told.',
+      items: [
+        { title: 'A location in Barzal', desc: 'Eye exams, specialized evaluations and frames in Barzal, Villavicencio.' },
+        { title: 'Little-known services', desc: 'Most people don’t know clinical eye services by name: they had to be explained clearly and responsibly.' },
+        { title: 'Inquiries with context', desc: 'Every inquiry had to reach WhatsApp knowing what triggered it.' },
+      ],
+    },
+    solution: {
+      eyebrow: 'The solution', h2a: 'A clear, approachable site that’s', h2b: 'easy to maintain.',
+      body: 'A direct homepage promise — “We care for your vision with experience and technology” — with a WhatsApp button.',
+      points: [
+        { title: 'Well-organized information', desc: 'Services explained one by one, procedures showing the technology in action, children’s eye care, frames and the location with directions and opening hours.' },
+        { title: 'Adaptive experience', desc: 'Static Astro pages that load fast on mobile and adapt to any screen.' },
+        { title: 'Manageable media', desc: 'The Óptica Alemania team changes the site’s photos and videos from Sanity, their content admin.' },
+      ],
+    },
+    work: {
+      eyebrow: 'The work in action', h2a: 'Five pages,', h2b: 'one experience.',
+      body: 'Browse the site as it is published at opticaalemania.co.', tabsLabel: 'Site pages', prev: 'Previous page', next: 'Next page',
+      pages: [
+        { key: 'inicio', label: 'Home', desc: 'A direct promise and a WhatsApp inquiry from the first screen.', alt: 'opticaalemania.co homepage: “Óptica Alemania: your optician in Barzal, Villavicencio” (in Spanish)' },
+        { key: 'nosotros', label: 'About', desc: 'Their story and their commitment to eye care.', alt: 'opticaalemania.co About page (in Spanish)' },
+        { key: 'servicios', label: 'Services', desc: 'Specialized optometry, contact lenses, eye pressure, dry eye and eye emergencies.', alt: 'opticaalemania.co Services page (in Spanish)' },
+        { key: 'procedimientos', label: 'Procedures', desc: 'Eye procedures on video, with the technology in action.', alt: 'opticaalemania.co Procedures page (in Spanish)' },
+        { key: 'contacto', label: 'Contact', desc: 'Directions, opening hours and direct contact by WhatsApp or phone.', alt: 'opticaalemania.co Contact page (in Spanish)' },
+      ],
+      caption: 'Real screenshots of opticaalemania.co (28 Nov 2026).',
+    },
+    delivery: {
+      eyebrow: 'The delivery', h2a: 'What went', h2b: 'live.', pill: 'Delivered project',
+      cols: [
+        { title: 'A five-page site', desc: 'Home, about, services, procedures and contact, each with its own title and description, an active sitemap and open robots.txt.' },
+        { title: 'Manageable audiovisual content', desc: 'Photos and videos the team updates from Sanity; the copy lives in the code.' },
+        { title: 'Accessible information and contact', desc: 'Location with gallery, directions, opening hours, the Cofrem discount club and about 14 pre-filled WhatsApp messages by intent.' },
+      ],
+      stackLabel: 'Technology', stack: ['Astro', 'Sanity'],
+    },
+    next: {
+      eyebrow: 'Next project', h2a: 'Good ideas don’t end', h2b: 'here.', label: 'Next case', slug: 'abogados-lobo', open: 'Explore project',
+      yoursEyebrow: 'Your project could be next', yoursA: 'The next one could be', yoursB: 'yours.',
+    },
+  },
+};

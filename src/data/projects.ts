@@ -4,6 +4,12 @@ import conectaplay from '../assets/projects/conectaplay-app.jpg';
 import cpOnb1 from '../assets/projects/conectaplay-onboarding-1.jpg';
 import cpDetail1 from '../assets/projects/conectaplay-detalle-1.jpg';
 import cpDetail2 from '../assets/projects/conectaplay-detalle-2.jpg';
+// Owner panel (test account «Owner User», approved by Oscar 28 nov 2026). Only the mouse pointer was covered; nothing else edited.
+// Not used on purpose: propietario_ganancias, propietario_perfil, propietario_partidos_proximos.
+import cpOwnLugares from '../assets/projects/conectaplay-owner-lugares.jpg';
+import cpOwnEspacios from '../assets/projects/conectaplay-owner-espacios.jpg';
+import cpOwnEspacio from '../assets/projects/conectaplay-owner-espacio-detalle.jpg';
+import cpOwnHistorial from '../assets/projects/conectaplay-owner-historial.jpg';
 import upsteppers from '../assets/projects/upsteppers.png';
 import lalocura from '../assets/projects/lalocura.png';
 import optica from '../assets/projects/optica-alemania.jpg';
@@ -64,6 +70,8 @@ export interface PortfolioProject {
   phoneShots?: { src: ImageMetadata; alt: L }[];
   /** One real screen per stage of the home journey «Una idea en acción» (index into phoneShots). */
   journey?: number[];
+  /** Real owner-panel screens (case study «Así se vive», Propietarios tab). */
+  ownerShots?: { src: ImageMetadata; alt: L }[];
   /** Client's real logo (downloaded unchanged from its site). Shown on a dark chip where the project is presented. */
   logo?: { src: ImageMetadata; alt: string };
 }
@@ -118,6 +126,12 @@ export const projects: PortfolioProject[] = [
     ],
     // Descubrir = onboarding · Elegir = match detail · Inscribirse = detail 2 (cancellation policy, organizer).
     journey: [2, 0, 1],
+    ownerShots: [
+      { src: cpOwnLugares, alt: { es: 'Panel de propietario de ConectaPlay: «Mis lugares» con la Cancha Sintetica Tiro Libre, sus espacios y partidos de hoy', en: 'ConectaPlay owner panel: “My places” with the Cancha Sintetica Tiro Libre venue, its spaces and today’s games' } },
+      { src: cpOwnEspacios, alt: { es: 'Panel de propietario: «Mis espacios» con filtros por deporte y el espacio Futbol 9 activo, sus amenidades y precio por hora', en: 'Owner panel: “My spaces” with sport filters and the active 9-a-side space, its amenities and hourly price' } },
+      { src: cpOwnEspacio, alt: { es: 'Panel de propietario: «Mi espacio» Futbol 9 con la tarifa de $160.000 por hora, el estimado de $8.889 por jugador y el botón «Crear partido»', en: 'Owner panel: “My space” 9-a-side with the COP 160,000 hourly rate, the COP 8,889 estimate per player and the “Create game” button' } },
+      { src: cpOwnHistorial, alt: { es: 'Panel de propietario: historial de partidos de noviembre de 2026 con su estado, jugadores inscritos y total de los inscritos', en: 'Owner panel: November 2026 game history with status, players signed up and the total from sign-ups' } },
+    ],
     hasCase: true, externalUrl: 'https://app.conectaplay.co/', published: true, displayOrder: 3, heroPreview: true,
   },
   {

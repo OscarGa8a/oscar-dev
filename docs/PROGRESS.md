@@ -153,13 +153,13 @@ Rama: `feat/home-v2`. No se hace merge a main ni se despliega a producción desd
   - El WhatsApp del 404 anterior pasa al icono del pie (conserva `data-event`).
 - Versión EN en `src/pages/en/404.astro` («Looks like we went **off the route.**», «Back to home», «Explore projects»). Ambas páginas comparten `src/components/pages/NotFound.astro`.
   - El texto EN es una traducción mía del mockup; conviene que Oscar la apruebe.
-- **/en/xx muestra la 404 EN**: Cloudflare Pages sirve el `404.html` más cercano subiendo por el árbol de directorios (doc oficial «Serving Pages › Not Found behavior»). Astro emite `en/404/index.html`, y Pages solo reconoce un archivo llamado `404.html`, así que una mini-integración en `astro.config.mjs` (hook `astro:build:done`) lo mueve a `dist/en/404.html` y elimina `dist/en/404/`. Así `/en/404/` ya no responde 200: queda como cualquier ruta inexistente (404).
+- **/en/xx muestra la 404 EN**: Cloudflare Pages sirve el `404.html` más cercano subiendo por el árbol de directorios (doc oficial «Serving Pages › Not Found behavior»). Astro emite `en/404/index.html`, y Pages solo reconoce un archivo llamado `404.html`, así que una mini-integración en `astro.config.mjs` (hook `astro:build:done`) lo mueve a `dist/en/404.html` y elimina `dist/en/404/`. Verificado en el preview: `/en/no-existe-xyz` y `/en/projects/xx/` responden 404 real con la página EN; las rutas no `/en/` responden 404 con la ES. La URL literal `/en/404` responde 200 (con noindex), igual que `/404` hoy en producción.
 - Se mantiene 404 real (HTTP 404, lo sirve Pages para rutas inexistentes), `noindex, follow` y fuera del sitemap (el filtro existente `!page.includes('/404')`).
-- Test `pnpm test:404` (`scripts/check-404-dist.mjs`; entra en `pnpm validate`/CI): existen `404.html` y `en/404.html`, `lang` correcto, noindex, un solo `<h1>`, landmark main, sin enlaces a YouTube, no existe `en/404/index.html`, el sitemap no contiene /404.
+- Test `pnpm test:404` (`scripts/check-404-dist.mjs`; entra en `pnpm validate`/CI): existen `404.html` y `en/404.html`, `lang` correcto, noindex, un solo `<h1>`, landmark main, sin enlaces a YouTube, no existe `en/404/index.html` (queda `en/404.html`), el sitemap no contiene /404.
 - `astro check` 0 errores; build OK.
 
 ### Pendiente
-- Verificar en el preview de Pages el status y el contenido de una ruta ES y una EN inexistentes (ver reporte).
+- Nada técnico; falta la revisión visual de Oscar.
 - `/404` (la URL literal) sigue respondiendo 200 con noindex, como hoy; no es una ruta enlazada ni está en el sitemap. No se fuerza para no depender de reglas del hosting.
 
 ### Decisiones

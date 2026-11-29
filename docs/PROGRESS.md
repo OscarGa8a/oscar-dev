@@ -429,7 +429,7 @@ Sale de `origin/main`. Es la parte de «proyectos» del brief que no depende de 
 - No se usaron en el recorrido de la home: ese recorrido es el flujo del jugador (Descubrir → Elegir → Inscribirse) y las pantallas de propietario no corresponden.
 - Contraste AA: 0 fallos a 390/1280.
 
-### Orden de merge actualizado (29 nov 2026, 12:20 am): nada mergeado, solo previews
+### Orden de merge actualizado (28 nov 2026, 11:26 pm): nada mergeado, solo previews
 1. fix/og-y-seo-por-pagina · fix/medicion-cta · fix/hero-contraste · feat/404-v2 → feat/404-ajustes.
 2. Cadena de la home: feat/home-ritmo-fondos → … → feat/home-hero-v3 (65c33fc) → feat/home-sobre-mi-foto (a0964a5).
 3. Cadena de proyectos y páginas: feat/home-carrusel-proyectos (023cdad) → feat/proyectos-lista-v2 (d68034d) → feat/home-signature-conectaplay (7cc8565) → feat/caso-conectaplay-narrativa (a75ccd8 logo Duarte's + 60187dd Propietarios) → feat/caso-optica-narrativa (f24c927) → feat/servicios-pestanas (8ece032) → feat/casos-narrativa (7ea41ab) → **feat/paginas-internas-sistema (punta)**.

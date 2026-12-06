@@ -29,5 +29,8 @@ export const author = {
   // Legal name of the person who operates OscarDev (shown in every footer and as schema legalName; Meta business verification).
   legalName: 'GARCIA OCHOA OSCAR DUVAN',
   operatedBy: { es: 'OscarDev es operado por', en: 'OscarDev is operated by' },
+  // Business address approved by Oscar (6 dic 2026, vía NEXUS): visible in every footer and in the ProfessionalService schema.
+  streetAddress: 'Calle 5A # 29A-21, Barrio Comuneros',
+  addressDisplay: 'Calle 5A # 29A-21, Barrio Comuneros, Villavicencio, Meta, Colombia',
 } as const;
 

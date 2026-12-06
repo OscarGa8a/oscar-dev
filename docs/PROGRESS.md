@@ -599,13 +599,13 @@ Rama creada desde fix/integracion-lanzamiento 8db9b5a, con feat/paginas-internas
 ## fix/nombre-legal-meta (6 dic 2026, pedido de Oscar vía NEXUS: solo vista previa, sin merge)
 Para verificar el portafolio «OscarDev» en Meta, el nombre legal tiene que verse en el sitio.
 - En el pie de todas las páginas (ES/EN), incluida la 404, hay una línea nueva (`src/components/LegalLine.astro`, datos en `src/config/site.ts`):
-  - ES: «OscarDev es operado por **GARCIA OCHOA OSCAR DUVAN** · hola@oscardev.co · Tel./WhatsApp +57 318 020 9851»
-  - EN: «OscarDev is operated by **GARCIA OCHOA OSCAR DUVAN** · hola@oscardev.co · Phone/WhatsApp +57 318 020 9851»
-  - El correo es un `mailto:` medido como `email_click`. El teléfono abre el mismo enlace de WhatsApp del sitio y se mide como `whatsapp_click`, con location `footer_legal` / `404_legal`. Sin dirección ni formulario. AA: 0 fallos a 390 y 1280.
+  - ES: «OscarDev es operado por **GARCIA OCHOA OSCAR DUVAN** · Calle 5A # 29A-21, Barrio Comuneros, Villavicencio, Meta, Colombia · hola@oscardev.co · Tel./WhatsApp +57 318 020 9851»
+  - EN: «OscarDev is operated by **GARCIA OCHOA OSCAR DUVAN** · Calle 5A # 29A-21, Barrio Comuneros, Villavicencio, Meta, Colombia · hola@oscardev.co · Phone/WhatsApp +57 318 020 9851»
+  - El correo es un `mailto:` medido como `email_click`. El teléfono abre el mismo enlace de WhatsApp del sitio y se mide como `whatsapp_click`, con location `footer_legal` / `404_legal`. La dirección se agregó por un ajuste de Oscar (6 dic, 1:19 am, vía NEXUS); es la misma de Riplai e igual en EN. Sin formulario. AA: 0 fallos a 390 y 1280.
 - Teléfono: es el que ya usa el sitio, +57 318 020 9851, sin inventar ninguno:
   - `src/config/site.ts`: líneas 23 (`phone: '+573180209851'`) y 26 (`phoneDisplay`).
   - El JSON-LD (`telephone`) en producción.
   - El enlace corto `wa.me/message/YXFZES54VJ2IK1`, que al abrirse muestra 573180209851.
   - Es el mismo número que el WhatsApp de la tienda del catálogo de lencería: los dos proyectos son de Oscar y comparten número.
-- JSON-LD: `legalName: "GARCIA OCHOA OSCAR DUVAN"` en `Person` y en `ProfessionalService` (`BaseLayout`). Los 40 bloques JSON-LD del dist parsean bien.
+- JSON-LD: `legalName: "GARCIA OCHOA OSCAR DUVAN"` en `Person` y en `ProfessionalService` (`BaseLayout`). El `PostalAddress` de `ProfessionalService` ahora lleva `streetAddress: "Calle 5A # 29A-21, Barrio Comuneros"`, con Villavicencio / Meta / CO; el de `Person` sigue solo con el país. Los 40 bloques JSON-LD del dist parsean bien.
 - Test nuevo: `tests/legal-name.test.mjs`.

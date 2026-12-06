@@ -19,3 +19,11 @@ test('schema Person and ProfessionalService carry legalName', () => {
   const b = read('src/layouts/BaseLayout.astro');
   assert.equal((b.match(/legalName: author\.legalName/g) || []).length, 2);
 });
+
+test('address: same text in the footer line and the business schema', () => {
+  const s = read('src/config/site.ts');
+  assert.ok(s.includes("streetAddress: 'Calle 5A # 29A-21, Barrio Comuneros'"));
+  assert.ok(s.includes("addressDisplay: 'Calle 5A # 29A-21, Barrio Comuneros, Villavicencio, Meta, Colombia'"));
+  assert.ok(read('src/components/LegalLine.astro').includes('{author.addressDisplay}'));
+  assert.ok(read('src/layouts/BaseLayout.astro').includes("streetAddress: author.streetAddress, addressLocality: 'Villavicencio', addressRegion: 'Meta', addressCountry: 'CO'"));
+});

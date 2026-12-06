@@ -26,5 +26,8 @@ export const author = {
   phoneDisplay: '+57 318 020 9851',
   hours: { es: 'Lun–sáb, 8:00–18:00', en: 'Mon–Sat, 8:00–18:00' },
   city: 'Villavicencio, Meta',
+  // Legal name of the person who operates OscarDev (shown in every footer and as schema legalName; Meta business verification).
+  legalName: 'GARCIA OCHOA OSCAR DUVAN',
+  operatedBy: { es: 'OscarDev es operado por', en: 'OscarDev is operated by' },
 } as const;
 

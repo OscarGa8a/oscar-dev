@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import type { Locale } from '../../i18n/index';
 import { homeCopy, homeBase } from '../../i18n/home';
 import Heading from './Heading.astro';
+import LegalLine from '../LegalLine.astro';
 import { whatsappUrl, contact, author } from '../../config/site';
 const { lang, n: num = '09' } = Astro.props as { lang: Locale; n?: string };
 const c = homeCopy[lang].contact;
@@ -77,6 +78,7 @@ const local = [
         </ul>
       </div>
     </div>
+    <LegalLine lang={lang} location="footer_legal" />
     <div class="bottom"><span>© {year} OscarDev. {f.rights}</span><span>{f.made}</span></div>
   </div>
 </footer>

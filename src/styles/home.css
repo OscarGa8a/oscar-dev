@@ -986,3 +986,12 @@ a.mcard:hover .mlink svg { transform: translateX(3px); }
    --muted-dark (8.5:1 on --ink) to #D8CEC0 (12:1) and the current page to ivory (14:1), above AA with a clearer hierarchy. */
 .page-hero-dark .crumbs [aria-current], .cn-hero .crumbs [aria-current], .sv-hero .crumbs [aria-current] { color: var(--ivory); }
 .page-hero-dark .crumbs a, .cn-hero .crumbs a, .sv-hero .crumbs a { color: #D8CEC0; }
+
+/* Legal identification line (Meta business verification): operator's legal name, email and phone in every footer. */
+.legal-line { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .6rem; margin: 0; padding-top: 1.5rem; font-size: .875rem; line-height: 1.5; color: var(--muted-dark); }
+.legal-line strong { color: var(--ivory); font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+.legal-line a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ivory); text-decoration: underline; text-decoration-color: rgba(235,221,202,.35); text-underline-offset: .3em; }
+.legal-line a:hover { color: var(--orange); }
+.legal-line .sep { color: var(--muted-dark); }
+@media (max-width: 639px) { .legal-line { flex-direction: column; align-items: flex-start; } .legal-line .sep { display: none; } }
+.nf-legal { padding-top: 0; }

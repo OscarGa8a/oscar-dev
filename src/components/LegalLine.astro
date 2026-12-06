@@ -1,0 +1,15 @@
+---
+// Legal identification line for every footer (ES/EN): operator's legal name, email and phone/WhatsApp.
+// Same data as the schema (src/config/site.ts). No address, no form.
+import type { Locale } from '../i18n/index';
+import { author, contact, whatsappUrl } from '../config/site';
+interface Props { lang: Locale; location: string; class?: string }
+const { lang, location, class: cls } = Astro.props;
+---
+<p class:list={['legal-line', cls]}>
+  <span>{author.operatedBy[lang]} <strong>{author.legalName}</strong></span>
+  <span class="sep" aria-hidden="true">·</span>
+  <a href={contact.email} data-event="email_click" data-event-location={location}>{author.email}</a>
+  <span class="sep" aria-hidden="true">·</span>
+  <a href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-location={location}>{lang === 'es' ? 'Tel./WhatsApp' : 'Phone/WhatsApp'} {author.phoneDisplay}</a>
+</p>

@@ -134,9 +134,12 @@ Rama: `feat/home-v2`. No se hace merge a main ni se despliega a producción desd
 - Capturas de producción en `/workspace/home-v2-compare/prod/` (fuera del repo).
 
 ### Pendiente
-- `www.oscardev.co` no existe (NXDOMAIN). Hay que decidir si se crea el registro con un redirect 301 a `https://oscardev.co`.
 - Falta la foto real de Oscar.
 - Falta el perfil de Google Business.
+- Search Console (propiedad oscardev.co + sitemap) y confirmación de recepción en GA4 (G-4GJ9T2SLLQ / GTM-5L5Z4KV6): pendientes de sesión de navegador con Google.
+
+### Cloudflare www (2026-11-06, verificado en vivo)
+- CNAME `www` → `oscardev.co` proxied; redirección 301 `https://www.oscardev.co/` → `https://oscardev.co/` (conserva ruta/query); Always Use HTTPS; apex 200.
 
 ## Hotfix SEO (2026-11-05)
 
@@ -581,3 +584,28 @@ Rama creada desde fix/integracion-lanzamiento 8db9b5a, con feat/paginas-internas
 5. Migas:
    - Medido antes del cambio, «Inicio > Contacto» ya pasaba AA: #B8AD9E sobre #121214 = 8.47:1, a 390 y 1280. Las migas de las demás páginas también pasaban.
    - Aun así se subió el contraste: en todos los heroes oscuros (`.page-hero-dark`, `.cn-hero`, `.sv-hero`) la página actual va en ivory (#EBDDCA, 14:1) y los enlaces («Inicio») pasan a #D8CEC0 (12:1), porque el texto fino se veía apagado.
+
+## Publicación del pulido (29 nov 2026, 12:40 pm, hora de Bogotá). Nota local, no commiteada
+- Oscar lo aprobó vía NEXUS a las 12:39 pm. main avanzó en fast-forward de 800afe0 a **9033fe9** (fix/pulido-post-lanzamiento) con `git push origin 9033fe9:main`, sin force. Antes se verificó que origin/main estuviera en 800afe0, que la rama apuntara a 9033fe9 y que 800afe0 fuera ancestro.
+- Deploy de producción de Pages «portfolio»: **aceb2b31-9e46-40b4-9915-64096d846676**, exitoso a las **12:40:56 pm** (hora de Bogotá).
+- Verificación en vivo (https://oscardev.co):
+  - /servicios y /en/services: la pestaña Apps muestra el detalle del partido 1 y 2 (jugador). Plataformas muestra el panel de propietario («Mis lugares» y «Mi espacio»). No aparecen ganancias, perfil, partidos_proximos ni billetera.
+  - Landing EE. UU.: «Páginas web para negocios latinos en EE. UU. | OscarDev» y «Websites for Hispanic Businesses in the US | OscarDev», con su canonical correcto.
+  - 404 ES y EN: status 404 real, noindex, sin canonical ni og:url. El botón de idioma dice «EN — English home page» (lleva a /en/) y «ES — Inicio en español» (lleva a /).
+  - Migas en heroes oscuros: «Inicio» en #D8CEC0 y la página actual en #EBDDCA. 0 fallos AA en /contacto, /servicios, el caso ConectaPlay y /en/pricing.
+  - Las 38 URLs del sitemap responden 200, con su canonical correcto y sin noindex ni x-robots-tag.
+- Capturas: `/workspace/oscar-dev-shots/v2/pub2_servicios_apps_plataformas_{1280,390}.jpg`, `pub2_404_es_en.jpg` y `pub2_migas_contacto.jpg`.
+
+## fix/nombre-legal-meta (6 dic 2026, pedido de Oscar vía NEXUS: solo vista previa, sin merge)
+Para verificar el portafolio «OscarDev» en Meta, el nombre legal tiene que verse en el sitio.
+- En el pie de todas las páginas (ES/EN), incluida la 404, hay una línea nueva (`src/components/LegalLine.astro`, datos en `src/config/site.ts`):
+  - ES: «OscarDev es operado por **GARCIA OCHOA OSCAR DUVAN** · hola@oscardev.co · Tel./WhatsApp +57 318 020 9851»
+  - EN: «OscarDev is operated by **GARCIA OCHOA OSCAR DUVAN** · hola@oscardev.co · Phone/WhatsApp +57 318 020 9851»
+  - El correo es un `mailto:` medido como `email_click`. El teléfono abre el mismo enlace de WhatsApp del sitio y se mide como `whatsapp_click`, con location `footer_legal` / `404_legal`. Sin dirección ni formulario. AA: 0 fallos a 390 y 1280.
+- Teléfono: es el que ya usa el sitio, +57 318 020 9851, sin inventar ninguno:
+  - `src/config/site.ts`: líneas 23 (`phone: '+573180209851'`) y 26 (`phoneDisplay`).
+  - El JSON-LD (`telephone`) en producción.
+  - El enlace corto `wa.me/message/YXFZES54VJ2IK1`, que al abrirse muestra 573180209851.
+  - Es el mismo número que el WhatsApp de la tienda del catálogo de lencería: los dos proyectos son de Oscar y comparten número.
+- JSON-LD: `legalName: "GARCIA OCHOA OSCAR DUVAN"` en `Person` y en `ProfessionalService` (`BaseLayout`). Los 40 bloques JSON-LD del dist parsean bien.
+- Test nuevo: `tests/legal-name.test.mjs`.

@@ -7,6 +7,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../home/SiteHeader.astro';
 import type { Locale } from '../../i18n/index';
 import { contact, whatsappUrl } from '../../config/site';
+import LegalLine from '../LegalLine.astro';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = {
@@ -67,6 +68,7 @@ const socials = [
           {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} data-event={s.event ?? 'social_click'} data-event-location="404"><Icon name={s.icon} aria-hidden="true" /></a></li>)}
         </ul>
       </div>
+      <div class="wrap"><LegalLine lang={lang} location="404_legal" class="nf-legal" /></div>
     </footer>
   </main>
 </BaseLayout>
@@ -99,7 +101,7 @@ const socials = [
   .nf-art .plus::before, .nf-art .plus::after { content: ""; position: absolute; background: var(--orange); }
   .nf-art .plus::before { left: 50%; top: 0; bottom: 0; width: 1.5px; transform: translateX(-50%); }
   .nf-art .plus::after { top: 50%; left: 0; right: 0; height: 1.5px; transform: translateY(-50%); }
-  .nf-footer { border-top: 1px solid #45413E; }
+  .nf-footer { border-top: 1px solid #45413E; padding-bottom: 1.25rem; }
   .nf-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.5rem; }
   .nf-brand { display: flex; align-items: center; gap: 1rem; margin: 0; flex-wrap: wrap; }
   .nf-brand .wm { display: block; min-height: 2.75rem; display: flex; align-items: center; }
